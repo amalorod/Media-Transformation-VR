@@ -23,6 +23,7 @@ public static class Tag1CueIds
     public const string DoorLock = "tag1.door.lock";
     public const string RoomSnap = "tag1.room.snap";
     public const string PuppetPlace = "tag1.puppet.place";
+    public const string MacaroonBurn = "tag1.macaroons.burn";
 
     /// <summary>Alle bekannten IDs – praktisch für die Inspector-Vorbelegung.</summary>
     public static readonly string[] All =
@@ -40,7 +41,8 @@ public static class Tag1CueIds
         EchoMinor,
         DoorLock,
         RoomSnap,
-        PuppetPlace
+        PuppetPlace,
+        MacaroonBurn
     };
 }
 

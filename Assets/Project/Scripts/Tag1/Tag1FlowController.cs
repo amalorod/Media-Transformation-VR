@@ -98,7 +98,7 @@ public class Tag1FlowController : MonoBehaviour
         "Open the door and carry the bags to the living room",     // 1
         "Place the office module on the mini house",               // 2
         "Put the Torvald doll into the office module",             // 3
-        "Choose: Eat / Burn / Hide the macaroons",                 // 4
+        "Eat, burn, or hide the macaroons",                         // 4
         "Place the children's room module",                        // 5
         "Part 1 complete: the house is ready",                     // 6
         "Place the kitchen module on the mini house",              // 7
