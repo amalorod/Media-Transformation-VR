@@ -21,6 +21,7 @@ public class Tag1ObjectiveDisplay : MonoBehaviour
     private string lastBody = "";
     private bool requestedVisible;
     private bool appliedVisible;
+    private bool dialogPrioritySuppressed;
 
     private void Awake()
     {
@@ -49,9 +50,16 @@ public class Tag1ObjectiveDisplay : MonoBehaviour
         requestedVisible = visible;
     }
 
+    /// <summary>Temporarily gives an open dialogue priority without changing objective text or flow state.</summary>
+    public void SetDialogPrioritySuppressed(bool suppressed)
+    {
+        dialogPrioritySuppressed = suppressed;
+        SetApplied(requestedVisible && Tag1InformationMode.Active && !dialogPrioritySuppressed);
+    }
+
     private void LateUpdate()
     {
-        SetApplied(requestedVisible && Tag1InformationMode.Active);
+        SetApplied(requestedVisible && Tag1InformationMode.Active && !dialogPrioritySuppressed);
     }
 
     private void SetApplied(bool visible)

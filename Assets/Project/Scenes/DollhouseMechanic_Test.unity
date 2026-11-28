@@ -15310,6 +15310,18 @@ MonoBehaviour:
   - {fileID: 506115716}
   - {fileID: 43312284}
   headTransform: {fileID: 1297243502}
+  xrOriginTransform: {fileID: 1155196863}
+  objectiveDisplay: {fileID: 1523521788}
+  distanceFromPlayer: 1.3
+  verticalOffset: -0.12
+  keepUpright: 1
+  minimumDistance: 0.9
+  maximumDistance: 1.8
+  obstructionSphereRadius: 0.05
+  obstructionClearance: 0.1
+  obstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
   flow: {fileID: 1392758721}
   audioCues: {fileID: 452617903}
   defaultDuration: 5

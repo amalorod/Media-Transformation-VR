@@ -98,7 +98,6 @@ public sealed class Tag1DialogueController : MonoBehaviour
         greetingStarted = true;
         if (presenter != null)
         {
-            presenter.PositionForConversation();
             presenter.PresentLine(opening.speaker, opening.text, opening.audioCueId);
         }
         else
