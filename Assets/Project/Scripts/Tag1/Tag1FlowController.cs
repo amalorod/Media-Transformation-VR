@@ -13,6 +13,8 @@ public class Tag1FlowController : MonoBehaviour
     [SerializeField] private DollhouseRoom officeModule;
     [SerializeField] private DollhouseRoom childrenModule;
     [SerializeField] private Transform torvaldPuppet;
+    [SerializeField] private DollhousePuppetSocket torvaldPuppetSocket;
+    [SerializeField] private Tag1DialogueController dialogueController;
     [SerializeField] private Transform[] shoppingBags;
     [SerializeField] private Tag1_BagDropZone bagDropZone;
     [SerializeField] private float puppetDistance = 0.3f;
@@ -230,8 +232,10 @@ public class Tag1FlowController : MonoBehaviour
                 break;
 
             case 3:
-                if (Near(torvaldPuppet, officeModule != null ? officeModule.transform : null, puppetDistance))
-                    Complete("Torvald im Büro. Seine Stimme aus dem Büro: \"Is my little lark chirping out there?\"");
+                if (officeModule != null && officeModule.IsPlacedOnGrid &&
+                    torvaldPuppetSocket != null && torvaldPuppetSocket.Occupied &&
+                    dialogueController != null)
+                    dialogueController.TryStartGreeting(this, officeModule, torvaldPuppetSocket);
                 break;
 
             case 5:
@@ -320,6 +324,9 @@ public class Tag1FlowController : MonoBehaviour
     public void Report(string id)
     {
         if (string.IsNullOrEmpty(id))
+            return;
+
+        if (dialogueController != null && dialogueController.BlocksGameplay)
             return;
 
         // Ehering ist eine optionale Entscheidung innerhalb der Schatulle, ohne Schrittwechsel.
@@ -545,6 +552,15 @@ public class Tag1FlowController : MonoBehaviour
         }
         stepIndex++;
         stepTimer = 0f;
+    }
+
+    /// <summary>Called after the first Torvald greeting and its selected response complete.</summary>
+    public void CompleteTorvaldGreeting(string selectedChoiceId)
+    {
+        if (stepIndex != 3 || string.IsNullOrEmpty(selectedChoiceId))
+            return;
+
+        Complete("Torvald greeting completed.");
     }
 
     private void LateUpdate()

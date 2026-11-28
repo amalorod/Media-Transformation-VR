@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 /// <summary>
 /// Zentrale, austauschbare Text-/Dialoganzeige für Tag 1.
@@ -45,6 +47,11 @@ public class Tag1DialoguePresenter : MonoBehaviour
     [SerializeField] private CanvasGroup panel;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text lineText;
+    [SerializeField] private Canvas worldCanvas;
+    [SerializeField] private CanvasGroup choiceGroup;
+    [SerializeField] private Button[] choiceButtons = new Button[0];
+    [SerializeField] private TMP_Text[] choiceButtonLabels = new TMP_Text[0];
+    [SerializeField] private Transform headTransform;
 
     [Header("Verhalten")]
     [Tooltip("Tag1FlowController, dessen StepIndex beobachtet wird. Optional.")]
@@ -68,12 +75,50 @@ public class Tag1DialoguePresenter : MonoBehaviour
     private TMP_Text runtimeSpeaker;
     private TMP_Text runtimeLine;
     private CanvasGroup runtimeGroup;
+    private Action<int> choiceSelected;
+    private bool choiceListenersBound;
+    private UnityAction[] choiceButtonActions = new UnityAction[0];
 
     private bool HasAssignedUi => lineText != null || speakerText != null;
 
     private void Awake()
     {
+        BindChoiceButtons();
         HideImmediate();
+    }
+
+    private void OnDestroy()
+    {
+        if (choiceButtons == null)
+            return;
+        for (int i = 0; i < choiceButtonActions.Length && i < choiceButtons.Length; i++)
+        {
+            if (choiceButtons[i] != null)
+                choiceButtons[i].onClick.RemoveListener(choiceButtonActions[i]);
+        }
+    }
+
+    private void BindChoiceButtons()
+    {
+        if (choiceListenersBound || choiceButtons == null)
+            return;
+
+        choiceButtonActions = new UnityAction[choiceButtons.Length];
+        for (int i = 0; i < choiceButtons.Length; i++)
+        {
+            int buttonIndex = i;
+            if (choiceButtons[i] != null)
+            {
+                choiceButtonActions[i] = () => OnChoiceButton(buttonIndex);
+                choiceButtons[i].onClick.AddListener(choiceButtonActions[i]);
+            }
+        }
+        choiceListenersBound = true;
+    }
+
+    private void OnChoiceButton(int index)
+    {
+        choiceSelected?.Invoke(index);
     }
 
     private void OnEnable()
@@ -138,6 +183,99 @@ public class Tag1DialoguePresenter : MonoBehaviour
             hideRoutine = StartCoroutine(HideAfter(effective));
     }
 
+    /// <summary>Positions the authored world-space display in front of the current headset once.</summary>
+    public void PositionForConversation()
+    {
+        if (worldCanvas == null)
+            return;
+
+        Transform head = headTransform;
+        if (head == null && Camera.main != null)
+            head = Camera.main.transform;
+        if (head == null)
+            return;
+
+        Vector3 forward = Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized;
+        if (forward.sqrMagnitude < 0.001f)
+            forward = Vector3.forward;
+
+        Vector3 position = head.position + forward * 1.65f + Vector3.down * 0.28f;
+        worldCanvas.transform.SetPositionAndRotation(position, Quaternion.LookRotation(head.position - position, Vector3.up));
+    }
+
+    /// <summary>Shows a line without timeout; the dialogue controller owns sequence timing.</summary>
+    public void PresentLine(string speaker, string line, string cueId = "")
+    {
+        if (hideRoutine != null)
+        {
+            StopCoroutine(hideRoutine);
+            hideRoutine = null;
+        }
+
+        if (!string.IsNullOrEmpty(cueId))
+        {
+            if (audioCues != null)
+                audioCues.Play(cueId);
+            else
+                Tag1AudioCue.PlayCue(cueId);
+        }
+
+        if (!TryDisplay(speaker, line, cueId))
+            Debug.Log($"[Tag1DialoguePresenter] {speaker}: {line} (cue '{cueId}')", this);
+    }
+
+    public void ShowChoices(IReadOnlyList<string> labels, Action<int> onSelected)
+    {
+        BindChoiceButtons();
+        choiceSelected = onSelected;
+        if (choiceButtons == null || choiceButtonLabels == null || choiceGroup == null)
+        {
+            Debug.LogWarning("[Tag1DialoguePresenter] Choice UI references are incomplete.", this);
+            return;
+        }
+
+        for (int i = 0; i < choiceButtons.Length; i++)
+        {
+            bool valid = labels != null && i < labels.Count && choiceButtons[i] != null;
+            if (choiceButtons[i] != null)
+            {
+                choiceButtons[i].gameObject.SetActive(valid);
+                choiceButtons[i].interactable = valid;
+            }
+            if (i < choiceButtonLabels.Length && choiceButtonLabels[i] != null)
+                choiceButtonLabels[i].text = valid ? labels[i] : string.Empty;
+        }
+
+        choiceGroup.alpha = 1f;
+        choiceGroup.interactable = true;
+        choiceGroup.blocksRaycasts = true;
+    }
+
+    public void HideChoices()
+    {
+        choiceSelected = null;
+        if (choiceButtons != null)
+        {
+            foreach (Button button in choiceButtons)
+            {
+                if (button != null)
+                    button.interactable = false;
+            }
+        }
+        if (choiceGroup != null)
+        {
+            choiceGroup.alpha = 0f;
+            choiceGroup.interactable = false;
+            choiceGroup.blocksRaycasts = false;
+        }
+    }
+
+    public void CloseConversation()
+    {
+        HideChoices();
+        Clear();
+    }
+
     /// <summary>Blendet die Anzeige aus.</summary>
     public void Clear()
     {
@@ -197,6 +335,8 @@ public class Tag1DialoguePresenter : MonoBehaviour
 
         if (runtimeGroup != null)
             runtimeGroup.alpha = 0f;
+
+        HideChoices();
     }
 
     private StepLine Find(int stepIndex)

@@ -10,6 +10,11 @@ using UnityEngine;
 public static class Tag1CueIds
 {
     public const string TorvaldLark = "tag1.torvald.lark";
+    public const string GreetingNoraLark = "tag1.greeting.nora.lark";
+    public const string GreetingNoraHome = "tag1.greeting.nora.home";
+    public const string GreetingTorvaldSilent = "tag1.greeting.torvald.silent";
+    public const string GreetingTorvaldLark = "tag1.greeting.torvald.lark";
+    public const string GreetingTorvaldHome = "tag1.greeting.torvald.home";
     public const string KrogstadConfrontation = "tag1.krogstad.confrontation";
     public const string ChoiceConfirm = "tag1.choice.confirm";
     public const string ObjectiveComplete = "tag1.objective.complete";
@@ -23,6 +28,11 @@ public static class Tag1CueIds
     public static readonly string[] All =
     {
         TorvaldLark,
+        GreetingNoraLark,
+        GreetingNoraHome,
+        GreetingTorvaldSilent,
+        GreetingTorvaldLark,
+        GreetingTorvaldHome,
         KrogstadConfrontation,
         ChoiceConfirm,
         ObjectiveComplete,
