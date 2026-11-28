@@ -4089,7 +4089,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 452617899}
-  - {fileID: 439190891}
   - {fileID: 476323814}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -15010,17 +15009,17 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439190890}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_LocalPosition: {x: 0, y: 0, z: 1.25}
+  m_LocalScale: {x: 0.0009, y: 0.0009, z: 0.0009}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 638205306}
   - {fileID: 720735083}
-  m_Father: {fileID: 99776219}
+  m_Father: {fileID: 1297243502}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.12}
   m_SizeDelta: {x: 900, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &439190892
@@ -15061,7 +15060,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439190890}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 2
   m_Camera: {fileID: 1268316799}
@@ -15309,19 +15308,7 @@ MonoBehaviour:
   - {fileID: 391149095}
   - {fileID: 506115716}
   - {fileID: 43312284}
-  headTransform: {fileID: 1297243502}
-  xrOriginTransform: {fileID: 1155196863}
   objectiveDisplay: {fileID: 1523521788}
-  distanceFromPlayer: 1.3
-  verticalOffset: -0.12
-  keepUpright: 1
-  minimumDistance: 0.9
-  maximumDistance: 1.8
-  obstructionSphereRadius: 0.05
-  obstructionClearance: 0.1
-  obstructionLayers:
-    serializedVersion: 2
-    m_Bits: 4294967291
   flow: {fileID: 1392758721}
   audioCues: {fileID: 452617903}
   defaultDuration: 5
@@ -27063,6 +27050,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7917674758326848202, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2076733268}
+    - targetCorrespondingSourceObject: {fileID: 7917674758326848202, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 439190891}
     - targetCorrespondingSourceObject: {fileID: 1871916905115650005, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: 0
       addedObject: {fileID: 1741599800}

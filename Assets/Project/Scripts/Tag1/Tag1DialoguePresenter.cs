@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
 /// Zentrale, austauschbare Text-/Dialoganzeige für Tag 1.
@@ -44,7 +43,7 @@ public class Tag1DialoguePresenter : MonoBehaviour
     }
 
     [Header("Anzeige-Referenzen (optional)")]
-    [Tooltip("Optional. Bleibt das leer, baut der Presenter eine schlichte Weltraum-Anzeige.")]
+    [Tooltip("Optional. Bleibt das leer, sucht der Presenter die vorhandene Szenenanzeige.")]
     [SerializeField] private CanvasGroup panel;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text lineText;
@@ -52,19 +51,7 @@ public class Tag1DialoguePresenter : MonoBehaviour
     [SerializeField] private CanvasGroup choiceGroup;
     [SerializeField] private Button[] choiceButtons = new Button[0];
     [SerializeField] private TMP_Text[] choiceButtonLabels = new TMP_Text[0];
-    [SerializeField] private Transform headTransform;
-    [SerializeField] private Transform xrOriginTransform;
     [SerializeField] private Tag1ObjectiveDisplay objectiveDisplay;
-
-    [Header("World-Space-Platzierung")]
-    [SerializeField, Min(0.1f)] private float distanceFromPlayer = 1.3f;
-    [SerializeField] private float verticalOffset = -0.12f;
-    [SerializeField] private bool keepUpright = true;
-    [SerializeField, Min(0.1f)] private float minimumDistance = 0.9f;
-    [SerializeField, Min(0.1f)] private float maximumDistance = 1.8f;
-    [SerializeField, Min(0f)] private float obstructionSphereRadius = 0.05f;
-    [SerializeField, Min(0f)] private float obstructionClearance = 0.10f;
-    [SerializeField] private LayerMask obstructionLayers = Physics.DefaultRaycastLayers;
 
     [Header("Verhalten")]
     [Tooltip("Tag1FlowController, dessen StepIndex beobachtet wird. Optional.")]
@@ -91,8 +78,6 @@ public class Tag1DialoguePresenter : MonoBehaviour
     private Action<int> choiceSelected;
     private bool choiceListenersBound;
     private UnityAction[] choiceButtonActions = new UnityAction[0];
-    private Vector3 lastHorizontalForward = Vector3.forward;
-    private bool hasLastHorizontalForward;
     private bool objectiveSuppressed;
 
     private bool HasAssignedUi => lineText != null || speakerText != null;
@@ -189,7 +174,7 @@ public class Tag1DialoguePresenter : MonoBehaviour
         }
 
         SetObjectiveSuppressed(true);
-        PositionInFrontOfPlayer();
+        SetDialogCanvasVisible(true);
         if (!TryDisplay(speaker, line, cueId))
             Debug.Log($"[Tag1DialoguePresenter] {speaker}: {line} (cue '{cueId}')", this);
 
@@ -199,129 +184,6 @@ public class Tag1DialoguePresenter : MonoBehaviour
         float effective = duration > 0f ? duration : defaultDuration;
         if (effective > 0f)
             hideRoutine = StartCoroutine(HideAfter(effective));
-    }
-
-    /// <summary>Compatibility alias for older callers.</summary>
-    public void PositionForConversation()
-    {
-        PositionInFrontOfPlayer();
-    }
-
-    /// <summary>Places the canvas before the current camera, accounting for nearby room geometry.</summary>
-    public void PositionInFrontOfPlayer()
-    {
-        if (worldCanvas == null)
-            return;
-
-        Transform head = headTransform;
-        if (head == null && Camera.main != null)
-            head = Camera.main.transform;
-        if (head == null)
-            return;
-
-        Vector3 forward = head.forward;
-        if (keepUpright)
-            forward = Vector3.ProjectOnPlane(forward, Vector3.up);
-
-        if (forward.sqrMagnitude < 0.0001f)
-        {
-            Vector3 fallback = hasLastHorizontalForward ? lastHorizontalForward : Vector3.zero;
-            if (fallback.sqrMagnitude < 0.0001f && xrOriginTransform != null)
-                fallback = xrOriginTransform.forward;
-            if (fallback.sqrMagnitude < 0.0001f && head.root != null)
-                fallback = head.root.forward;
-            forward = keepUpright ? Vector3.ProjectOnPlane(fallback, Vector3.up) : fallback;
-        }
-        if (forward.sqrMagnitude < 0.0001f)
-            forward = Vector3.forward;
-        forward.Normalize();
-
-        if (keepUpright)
-        {
-            lastHorizontalForward = forward;
-            hasLastHorizontalForward = true;
-        }
-
-        float minDistance = Mathf.Max(0.1f, minimumDistance);
-        float maxDistance = Mathf.Max(minDistance, maximumDistance);
-        float distance = Mathf.Clamp(distanceFromPlayer, minDistance, maxDistance);
-        Vector3 desiredPosition = head.position + forward * distance + Vector3.up * verticalOffset;
-        distance = AvoidRoomGeometry(head, desiredPosition, forward, distance, minDistance, maxDistance);
-
-        Vector3 position = head.position + forward * distance + Vector3.up * verticalOffset;
-        Vector3 canvasForward;
-        Vector3 canvasUp;
-        if (keepUpright)
-        {
-            canvasForward = -forward;
-            canvasUp = Vector3.up;
-        }
-        else
-        {
-            canvasForward = head.position - position;
-            canvasUp = head.up;
-        }
-
-        if (canvasForward.sqrMagnitude < 0.0001f)
-            canvasForward = -forward;
-        worldCanvas.transform.SetPositionAndRotation(position, Quaternion.LookRotation(canvasForward.normalized, canvasUp));
-    }
-
-    private float AvoidRoomGeometry(Transform head, Vector3 desiredPosition, Vector3 forward,
-        float requestedDistance, float minDistance, float maxDistance)
-    {
-        Vector3 toCanvas = desiredPosition - head.position;
-        float rayDistance = toCanvas.magnitude;
-        if (rayDistance <= 0.01f)
-            return requestedDistance;
-
-        RaycastHit[] hits = Physics.SphereCastAll(
-            head.position,
-            obstructionSphereRadius,
-            toCanvas / rayDistance,
-            rayDistance,
-            obstructionLayers,
-            QueryTriggerInteraction.Ignore);
-        Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
-
-        foreach (RaycastHit hit in hits)
-        {
-            Collider blocker = hit.collider;
-            if (blocker == null || !BlocksCanvasView(blocker, head))
-                continue;
-
-            float safeDistance = hit.distance - obstructionClearance;
-            if (safeDistance >= minDistance)
-                return Mathf.Clamp(safeDistance, minDistance, Mathf.Min(requestedDistance, maxDistance));
-
-            // When the minimum cannot fit before a nearby obstacle, favor visibility over distance.
-            return Mathf.Max(0.2f, safeDistance);
-        }
-
-        return requestedDistance;
-    }
-
-    private bool BlocksCanvasView(Collider candidate, Transform head)
-    {
-        Transform hitTransform = candidate.transform;
-        if (candidate.isTrigger ||
-            hitTransform == head || hitTransform.IsChildOf(head) ||
-            (head.root != null && (hitTransform == head.root || hitTransform.IsChildOf(head.root))) ||
-            (xrOriginTransform != null && (hitTransform == xrOriginTransform || hitTransform.IsChildOf(xrOriginTransform))) ||
-            (worldCanvas != null && (hitTransform == worldCanvas.transform || hitTransform.IsChildOf(worldCanvas.transform))) ||
-            candidate.GetComponentInParent<CharacterController>() != null)
-            return false;
-
-        float size = candidate.bounds.size.magnitude;
-        bool largeRoomGeometry = size >= 0.9f;
-        XRBaseInteractable interactable = candidate.GetComponentInParent<XRBaseInteractable>();
-        if (interactable != null && !largeRoomGeometry)
-            return false;
-
-        if (candidate.attachedRigidbody != null && !candidate.attachedRigidbody.isKinematic && !largeRoomGeometry)
-            return false;
-
-        return candidate.gameObject.isStatic || largeRoomGeometry;
     }
 
     /// <summary>Shows a line without timeout; the dialogue controller owns sequence timing.</summary>
@@ -342,7 +204,7 @@ public class Tag1DialoguePresenter : MonoBehaviour
         }
 
         SetObjectiveSuppressed(true);
-        PositionInFrontOfPlayer();
+        SetDialogCanvasVisible(true);
         if (!TryDisplay(speaker, line, cueId))
             Debug.Log($"[Tag1DialoguePresenter] {speaker}: {line} (cue '{cueId}')", this);
     }
@@ -375,7 +237,7 @@ public class Tag1DialoguePresenter : MonoBehaviour
         }
 
         SetObjectiveSuppressed(true);
-        PositionInFrontOfPlayer();
+        SetDialogCanvasVisible(true);
         choiceGroup.alpha = 1f;
         choiceGroup.interactable = true;
         choiceGroup.blocksRaycasts = true;
@@ -467,7 +329,14 @@ public class Tag1DialoguePresenter : MonoBehaviour
             runtimeGroup.alpha = 0f;
 
         HideChoices();
+        SetDialogCanvasVisible(false);
         SetObjectiveSuppressed(false);
+    }
+
+    private void SetDialogCanvasVisible(bool visible)
+    {
+        if (worldCanvas != null && worldCanvas.enabled != visible)
+            worldCanvas.enabled = visible;
     }
 
     private void SetObjectiveSuppressed(bool suppressed)
@@ -509,27 +378,33 @@ public class Tag1DialoguePresenter : MonoBehaviour
 
         try
         {
-            if (TMP_Settings.defaultFontAsset == null)
+            if (worldCanvas == null)
+            {
+                GameObject existingCanvas = GameObject.Find("Tag1DialogueCanvas");
+                if (existingCanvas != null)
+                    worldCanvas = existingCanvas.GetComponent<Canvas>();
+            }
+
+            if (worldCanvas == null)
+            {
+                Debug.LogWarning("[Tag1DialoguePresenter] The scene dialogue canvas is missing; no replacement was created.", this);
                 return;
+            }
 
-            GameObject canvasObject = new GameObject("Tag1DialogueCanvas");
-            canvasObject.transform.SetParent(transform, false);
+            TMP_Text[] existingText = worldCanvas.GetComponentsInChildren<TMP_Text>(true);
+            if (speakerText == null)
+                foreach (TMP_Text text in existingText)
+                    if (text.name == "Speaker") { speakerText = text; break; }
+            if (lineText == null)
+                foreach (TMP_Text text in existingText)
+                    if (text.name == "DialogueText" || text.name == "Line") { lineText = text; break; }
+            if (panel == null)
+                foreach (CanvasGroup group in worldCanvas.GetComponentsInChildren<CanvasGroup>(true))
+                    if (group.name == "DialoguePanel") { panel = group; break; }
 
-            Canvas canvas = canvasObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace;
-
-            runtimeGroup = canvasObject.AddComponent<CanvasGroup>();
-            runtimeGroup.alpha = 0f;
-            runtimeGroup.interactable = false;
-            runtimeGroup.blocksRaycasts = false;
-
-            RectTransform canvasRect = canvasObject.GetComponent<RectTransform>();
-            canvasRect.sizeDelta = new Vector2(420f, 140f);
-            canvasObject.transform.localScale = Vector3.one * 0.0012f;
-            canvasObject.transform.localPosition = new Vector3(0f, -0.25f, 1.1f);
-
-            runtimeSpeaker = CreateText(canvasObject.transform, "Speaker", new Vector2(0f, 34f), 30f, FontStyles.Bold);
-            runtimeLine = CreateText(canvasObject.transform, "Line", new Vector2(0f, -12f), 26f, FontStyles.Normal);
+            runtimeGroup = panel;
+            runtimeSpeaker = speakerText;
+            runtimeLine = lineText;
         }
         catch (Exception exception)
         {
@@ -538,24 +413,5 @@ public class Tag1DialoguePresenter : MonoBehaviour
             runtimeLine = null;
             Debug.LogWarning($"[Tag1DialoguePresenter] Laufzeit-Anzeige konnte nicht erstellt werden: {exception.Message}", this);
         }
-    }
-
-    private TMP_Text CreateText(Transform parent, string name, Vector2 anchoredPosition, float fontSize, FontStyles style)
-    {
-        GameObject textObject = new GameObject(name);
-        textObject.transform.SetParent(parent, false);
-
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        text.font = TMP_Settings.defaultFontAsset;
-        text.fontSize = fontSize;
-        text.fontStyle = style;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = new Color(1f, 0.96f, 0.9f, 1f);
-        text.raycastTarget = false;
-
-        RectTransform rect = textObject.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(400f, 60f);
-        rect.anchoredPosition = anchoredPosition;
-        return text;
     }
 }
