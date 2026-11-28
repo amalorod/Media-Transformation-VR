@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -22,8 +23,6 @@ public sealed class DollhousePuppetSocket : MonoBehaviour
     private bool originalIsKinematic;
     private bool originalUseGravity;
     private bool originalGrabEnabled;
-    private Vector3 originalLinearVelocity;
-    private Vector3 originalAngularVelocity;
     private bool hasOriginalState;
     private bool held;
     private bool occupied;
@@ -57,8 +56,6 @@ public sealed class DollhousePuppetSocket : MonoBehaviour
         originalIsKinematic = puppetRigidbody.isKinematic;
         originalUseGravity = puppetRigidbody.useGravity;
         originalGrabEnabled = puppetGrab.enabled;
-        originalLinearVelocity = puppetRigidbody.linearVelocity;
-        originalAngularVelocity = puppetRigidbody.angularVelocity;
         hasOriginalState = true;
 
         puppetGrab.selectEntered.AddListener(OnPuppetGrabbed);
@@ -105,12 +102,27 @@ public sealed class DollhousePuppetSocket : MonoBehaviour
         held = false;
         if (Vector3.Distance(acceptedPuppet.position, transform.position) <= snapRadius)
         {
-            PlacePuppet();
+            StartCoroutine(PlacePuppetAfterSelectExit());
             return;
         }
 
         RestorePhysicsForFreePuppet();
         RefreshMarker();
+    }
+
+    private IEnumerator PlacePuppetAfterSelectExit()
+    {
+        // Let XRI finish its detach/throw work before the socket makes the body
+        // kinematic and reparents it. This avoids a kinematic-throw conflict.
+        yield return new WaitForEndOfFrame();
+
+        if (occupied || !IsAcceptedPuppet() || puppetGrab.isSelected)
+            yield break;
+
+        if (Vector3.Distance(acceptedPuppet.position, transform.position) <= snapRadius)
+            PlacePuppet();
+        else
+            RestorePhysicsForFreePuppet();
     }
 
     private bool IsAcceptedPuppet()
@@ -146,23 +158,10 @@ public sealed class DollhousePuppetSocket : MonoBehaviour
         if (!hasOriginalState || acceptedPuppet == null)
             return;
 
+        // Called when a placed puppet is picked up. XRI owns Rigidbody movement
+        // for the duration of the selection; only remove the socket parent here.
         acceptedPuppet.SetParent(originalParent, true);
         SetWorldScale(originalWorldScale);
-
-        puppetRigidbody.isKinematic = originalIsKinematic;
-        puppetRigidbody.useGravity = originalUseGravity;
-        if (!originalIsKinematic)
-        {
-            puppetRigidbody.linearVelocity = originalLinearVelocity;
-            puppetRigidbody.angularVelocity = originalAngularVelocity;
-        }
-        else
-        {
-            puppetRigidbody.linearVelocity = Vector3.zero;
-            puppetRigidbody.angularVelocity = Vector3.zero;
-        }
-
-        puppetGrab.enabled = originalGrabEnabled;
     }
 
     private void RestorePhysicsForFreePuppet()
@@ -172,11 +171,6 @@ public sealed class DollhousePuppetSocket : MonoBehaviour
 
         puppetRigidbody.isKinematic = originalIsKinematic;
         puppetRigidbody.useGravity = originalUseGravity;
-        if (!originalIsKinematic)
-        {
-            puppetRigidbody.linearVelocity = Vector3.zero;
-            puppetRigidbody.angularVelocity = Vector3.zero;
-        }
         puppetGrab.enabled = originalGrabEnabled;
     }
 

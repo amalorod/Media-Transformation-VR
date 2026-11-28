@@ -197,18 +197,14 @@ public class DollhouseRoom : MonoBehaviour
                 worldRoom.gameObject.SetActive(false);
         }
 
-        // Stoppt eine vorherige Fallbewegung, bevor XR die Kontrolle übernimmt.
-        roomRigidbody.isKinematic = true;
-        roomRigidbody.useGravity = false;
-        roomRigidbody.linearVelocity = Vector3.zero;
-        roomRigidbody.angularVelocity = Vector3.zero;
+        // XRGrabInteractable switches the Rigidbody to its configured movement type.
+        // Do not compete with that transition while the object is selected.
         HasValidPlacementPreview = false;
 
         if (grid != null && isPlacedOnGrid)
         {
             grid.ClearRoom(this);
             isPlacedOnGrid = false;
-            DetachFromBoard();
         }
 
         CheckDoorConnections();
@@ -232,6 +228,12 @@ public class DollhouseRoom : MonoBehaviour
                 grid.ClearRoom(this);
 
             isPlacedOnGrid = false;
+            if (grid != null && grid.transform.parent != null &&
+                transform.parent == grid.transform.parent)
+            {
+                DetachFromBoard();
+            }
+
             SetOffGridPhysics();
 
             if (hideWorldRoomWhenOffGrid && worldRoom != null)
@@ -658,8 +660,6 @@ public class DollhouseRoom : MonoBehaviour
     {
         roomRigidbody.useGravity = false;
         roomRigidbody.isKinematic = true;
-        roomRigidbody.linearVelocity = Vector3.zero;
-        roomRigidbody.angularVelocity = Vector3.zero;
     }
 
     private void SetOffGridPhysics()

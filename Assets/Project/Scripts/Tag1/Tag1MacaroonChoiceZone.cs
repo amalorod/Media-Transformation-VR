@@ -111,7 +111,8 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
     {
         if (candidate != macaroon || isCanceled || state == null || !state.IsChoiceStepActive ||
             !candidate.WasHeldThisGrab || selectingInteractor == null ||
-            selectingInteractor != candidate.SelectingInteractor || sequence != candidate.GrabSequenceId)
+            selectingInteractor != candidate.SelectingInteractor || sequence != candidate.GrabSequenceId ||
+            !(selectingInteractor is NearFarInteractor) && !(selectingInteractor is XRDirectInteractor))
             return;
 
         Physics.SyncTransforms();
@@ -139,11 +140,40 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
             Tag1InteractionPrompt.Instance.Hide();
     }
 
-    internal bool CanAcceptRelease(Tag1MacaroonChoiceItem candidate)
+    internal bool TryGetReleaseOverlap(Tag1MacaroonChoiceItem candidate, out float penetrationDepth)
     {
-        return candidate == macaroon && isActiveAndEnabled && triggerCollider != null &&
-               triggerCollider.enabled && state != null && !state.ChoiceCompleted &&
-               state.IsChoiceStepActive && IsOverlappingMacaroons(candidate);
+        penetrationDepth = 0f;
+        if (candidate != macaroon || !isActiveAndEnabled || triggerCollider == null ||
+            !triggerCollider.enabled || state == null || state.ChoiceCompleted ||
+            !state.IsChoiceStepActive || candidate.IsHeld)
+            return false;
+
+        Physics.SyncTransforms();
+        Collider[] colliders = candidate.GetComponentsInChildren<Collider>(true);
+        bool foundOverlap = false;
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            Collider objectCollider = colliders[i];
+            if (objectCollider == null || !objectCollider.enabled ||
+                !objectCollider.gameObject.activeInHierarchy || objectCollider.isTrigger)
+                continue;
+
+            if (Physics.ComputePenetration(
+                objectCollider,
+                objectCollider.transform.position,
+                objectCollider.transform.rotation,
+                triggerCollider,
+                triggerCollider.transform.position,
+                triggerCollider.transform.rotation,
+                out _,
+                out float depth))
+            {
+                penetrationDepth = Mathf.Max(penetrationDepth, depth);
+                foundOverlap = true;
+            }
+        }
+
+        return foundOverlap;
     }
 
     internal bool IsOverlappingMacaroons(Tag1MacaroonChoiceItem candidate)
@@ -151,6 +181,7 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
         if (candidate == null || triggerCollider == null || !triggerCollider.enabled)
             return false;
 
+        Physics.SyncTransforms();
         Collider[] colliders = candidate.GetComponentsInChildren<Collider>(true);
         foreach (Collider objectCollider in colliders)
         {
@@ -158,7 +189,15 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
                 !objectCollider.gameObject.activeInHierarchy || objectCollider.isTrigger)
                 continue;
 
-            if (triggerCollider.bounds.Intersects(objectCollider.bounds))
+            if (Physics.ComputePenetration(
+                objectCollider,
+                objectCollider.transform.position,
+                objectCollider.transform.rotation,
+                triggerCollider,
+                triggerCollider.transform.position,
+                triggerCollider.transform.rotation,
+                out _,
+                out _))
                 return true;
         }
 
@@ -239,6 +278,7 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
 
             if (zone.triggerCollider != null) zone.triggerCollider.enabled = false;
             if (zone.marker != null) zone.marker.SetActive(false);
+            zone.enabled = false;
         }
     }
 

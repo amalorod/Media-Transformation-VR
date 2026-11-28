@@ -6556,8 +6556,6 @@ GameObject:
   - component: {fileID: 169047329}
   - component: {fileID: 169047328}
   - component: {fileID: 169047334}
-  - component: {fileID: 169047336}
-  - component: {fileID: 169047335}
   m_Layer: 0
   m_Name: Linde_Puppe
   m_TagString: Untagged
@@ -6647,7 +6645,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -6684,8 +6682,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -6832,39 +6830,6 @@ MonoBehaviour:
   labelText: Mrs. Linde Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &169047335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 169047327}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &169047336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 169047327}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &172793271
 GameObject:
   m_ObjectHideFlags: 0
@@ -8069,7 +8034,7 @@ Transform:
   m_GameObject: {fileID: 204043361}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.58, y: 0.9, z: 0.07}
+  m_LocalPosition: {x: 1.222, y: 0.844, z: -3.515}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10276,7 +10241,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -10313,8 +10278,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -14559,7 +14524,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -14596,8 +14561,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -15995,6 +15960,8 @@ GameObject:
   - component: {fileID: 452617905}
   - component: {fileID: 452617904}
   - component: {fileID: 452617906}
+  - component: {fileID: 452617908}
+  - component: {fileID: 452617907}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -16287,6 +16254,34 @@ MonoBehaviour:
   choiceCompleted: 0
   facade: 0
   despair: 0
+--- !u!114 &452617907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452617896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05b700670d6f81248b7fa1d1109b05b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XRGrabbableWorldSafety
+  killPlaneMargin: 8
+  fallbackKillY: -20
+  checksPerSecond: 10
+  registryRefreshInterval: 1
+--- !u!114 &452617908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452617896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b54f1011553c96438e7450ba227e741, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XRGlobalGrabSelectFilter
 --- !u!1 &456473485
 GameObject:
   m_ObjectHideFlags: 0
@@ -24504,8 +24499,6 @@ GameObject:
   - component: {fileID: 716557893}
   - component: {fileID: 716557892}
   - component: {fileID: 716557899}
-  - component: {fileID: 716557901}
-  - component: {fileID: 716557900}
   m_Layer: 0
   m_Name: Beine_Teil
   m_TagString: Untagged
@@ -24609,7 +24602,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -24646,7 +24639,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -24792,39 +24785,6 @@ MonoBehaviour:
   labelText: Leg Piece
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &716557900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 716557891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &716557901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 716557891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &716828980
 GameObject:
   m_ObjectHideFlags: 0
@@ -35760,8 +35720,6 @@ GameObject:
   - component: {fileID: 1065652289}
   - component: {fileID: 1065652288}
   - component: {fileID: 1065652295}
-  - component: {fileID: 1065652297}
-  - component: {fileID: 1065652296}
   m_Layer: 0
   m_Name: Schuldschein
   m_TagString: Untagged
@@ -35865,7 +35823,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -35902,7 +35860,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -36048,39 +36006,6 @@ MonoBehaviour:
   labelText: Promissory Note
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1065652296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065652287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1065652297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065652287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1069972398
 GameObject:
   m_ObjectHideFlags: 0
@@ -38151,8 +38076,6 @@ GameObject:
   - component: {fileID: 1123150578}
   - component: {fileID: 1123150577}
   - component: {fileID: 1123150576}
-  - component: {fileID: 1123150583}
-  - component: {fileID: 1123150582}
   m_Layer: 0
   m_Name: Arm_Puppe_Teil
   m_TagString: Untagged
@@ -38272,7 +38195,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -38309,7 +38232,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -38424,39 +38347,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123150574}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1123150582
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1123150574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1123150583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1123150574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1126251743
 GameObject:
   m_ObjectHideFlags: 0
@@ -39066,7 +38956,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -39103,8 +38993,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -41473,8 +41363,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201030592}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.015, z: 0.31}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.004999995, z: 0}
   m_LocalScale: {x: 0.22, y: 0.015, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43577,8 +43467,6 @@ GameObject:
   - component: {fileID: 1248993640}
   - component: {fileID: 1248993639}
   - component: {fileID: 1248993638}
-  - component: {fileID: 1248993645}
-  - component: {fileID: 1248993644}
   m_Layer: 0
   m_Name: Kopf_Puppe_Teil
   m_TagString: Untagged
@@ -43698,7 +43586,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -43735,7 +43623,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -43850,39 +43738,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1248993636}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1248993644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248993636}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1248993645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248993636}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1252676318
 GameObject:
   m_ObjectHideFlags: 0
@@ -44634,7 +44489,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -44652,7 +44507,7 @@ MonoBehaviour:
   m_SmoothScale: 0
   m_SmoothScaleAmount: 8
   m_TightenScale: 0.1
-  m_ThrowOnDetach: 0
+  m_ThrowOnDetach: 1
   m_ThrowSmoothingDuration: 0.25
   m_ThrowSmoothingCurve:
     serializedVersion: 2
@@ -44671,8 +44526,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -48862,8 +48717,6 @@ GameObject:
   - component: {fileID: 1443112136}
   - component: {fileID: 1443112135}
   - component: {fileID: 1443112141}
-  - component: {fileID: 1443112143}
-  - component: {fileID: 1443112142}
   m_Layer: 0
   m_Name: Bob_Puppe
   m_TagString: Untagged
@@ -48953,7 +48806,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -48990,8 +48843,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -49138,39 +48991,6 @@ MonoBehaviour:
   labelText: Bob Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1443112142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1443112134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1443112143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1443112134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1446356790
 GameObject:
   m_ObjectHideFlags: 0
@@ -49617,7 +49437,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -49654,8 +49474,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -55591,8 +55411,6 @@ GameObject:
   - component: {fileID: 1621847544}
   - component: {fileID: 1621847545}
   - component: {fileID: 1621847546}
-  - component: {fileID: 1621847548}
-  - component: {fileID: 1621847547}
   m_Layer: 0
   m_Name: Torvald_Puppe
   m_TagString: Untagged
@@ -55805,7 +55623,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -55842,8 +55660,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
-  m_RetainTransformParent: 1
+  m_ForceGravityOnDetach: 1
+  m_RetainTransformParent: 0
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
@@ -55867,39 +55685,6 @@ MonoBehaviour:
   labelText: Torvald Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1621847547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621847539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1621847548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621847539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1626265324
 GameObject:
   m_ObjectHideFlags: 0
@@ -60298,8 +60083,6 @@ GameObject:
   - component: {fileID: 1797678466}
   - component: {fileID: 1797678465}
   - component: {fileID: 1797678464}
-  - component: {fileID: 1797678463}
-  - component: {fileID: 1797678462}
   m_Layer: 0
   m_Name: Tag1_Macaroons
   m_TagString: Untagged
@@ -60324,39 +60107,6 @@ Transform:
   - {fileID: 1212590699}
   m_Father: {fileID: 614806515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1797678462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1797678460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  restoreOnRelease: 1
---- !u!114 &1797678463
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1797678460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 1
 --- !u!114 &1797678464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60510,7 +60260,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -61504,8 +61254,6 @@ GameObject:
   - component: {fileID: 1815361136}
   - component: {fileID: 1815361137}
   - component: {fileID: 1815361138}
-  - component: {fileID: 1815361140}
-  - component: {fileID: 1815361139}
   m_Layer: 0
   m_Name: Shopping_Bag_A
   m_TagString: Untagged
@@ -61716,7 +61464,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -61753,7 +61501,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -61778,39 +61526,6 @@ MonoBehaviour:
   labelText: Shopping Bag
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1815361139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1815361131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1815361140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1815361131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1818991448
 GameObject:
   m_ObjectHideFlags: 0
@@ -62700,8 +62415,6 @@ GameObject:
   - component: {fileID: 1853050322}
   - component: {fileID: 1853050321}
   - component: {fileID: 1853050328}
-  - component: {fileID: 1853050330}
-  - component: {fileID: 1853050329}
   m_Layer: 0
   m_Name: Torso_Teil
   m_TagString: Untagged
@@ -62805,7 +62518,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -62842,7 +62555,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -62988,39 +62701,6 @@ MonoBehaviour:
   labelText: Torso Piece
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1853050329
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1853050320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1853050330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1853050320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1853061655
 GameObject:
   m_ObjectHideFlags: 0
@@ -63339,8 +63019,6 @@ GameObject:
   - component: {fileID: 1861756860}
   - component: {fileID: 1861756861}
   - component: {fileID: 1861756862}
-  - component: {fileID: 1861756864}
-  - component: {fileID: 1861756863}
   m_Layer: 0
   m_Name: Shopping_Bag_B
   m_TagString: Untagged
@@ -63551,7 +63229,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -63588,7 +63266,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -63613,39 +63291,6 @@ MonoBehaviour:
   labelText: Shopping Bag
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &1861756863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861756855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &1861756864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861756855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1862846797
 GameObject:
   m_ObjectHideFlags: 0
@@ -66498,8 +66143,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1929181781}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.27471444, z: 0, w: 0.96152586}
-  m_LocalPosition: {x: 75.042, y: 0.48, z: -4.369}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 74.49, y: 1.74, z: -4.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -68090,8 +67735,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981420963}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0.43000007}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.16999817, y: 2.01, z: -0.13000011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -68140,7 +67785,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 0.82, y: 0.72, z: 0.82}
+  m_Size: {x: 0.9, y: 1.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1982207274
 GameObject:
@@ -70734,8 +70379,6 @@ GameObject:
   - component: {fileID: 2072991791}
   - component: {fileID: 2072991790}
   - component: {fileID: 2072991797}
-  - component: {fileID: 2072991799}
-  - component: {fileID: 2072991798}
   m_Layer: 0
   m_Name: Papas_Taschenuhr
   m_TagString: Untagged
@@ -70839,7 +70482,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -70876,7 +70519,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   m_ThrowVelocityScale: 1.5
   m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 0
+  m_ForceGravityOnDetach: 1
   m_RetainTransformParent: 1
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
@@ -71022,39 +70665,6 @@ MonoBehaviour:
   labelText: Pocket Watch
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
---- !u!114 &2072991798
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2072991789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
-  minimumFloorY: 0.02
-  recoveryHeight: 0.08
-  checkInterval: 0.1
-  floorLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  restoreOnRelease: 1
---- !u!114 &2072991799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2072991789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
-  maximumDistance: 0.5
-  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &2076733267
 GameObject:
   m_ObjectHideFlags: 0
@@ -71880,7 +71490,7 @@ Transform:
   m_GameObject: {fileID: 2100668312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.9, z: 0}
+  m_LocalPosition: {x: 1.224, y: 0.836, z: -3.458}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.34}
   m_ConstrainProportionsScale: 0
   m_Children: []
