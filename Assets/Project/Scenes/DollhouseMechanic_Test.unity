@@ -1363,7 +1363,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39734358}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -3157,18 +3157,14 @@ GameObject:
   m_Component:
   - component: {fileID: 85619253}
   - component: {fileID: 85619252}
-  - component: {fileID: 85619251}
   - component: {fileID: 85619250}
-  - component: {fileID: 85619254}
-  - component: {fileID: 85619255}
-  - component: {fileID: 85619256}
   m_Layer: 0
   m_Name: Tag1_Choice_Verbrennen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &85619250
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3218,27 +3214,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &85619251
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85619249}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &85619252
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -3256,116 +3231,13 @@ Transform:
   m_GameObject: {fileID: 85619249}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 78.02, y: 0.9000001, z: -8.430002}
+  m_LocalPosition: {x: 74.49, y: 1.74, z: -4.18}
   m_LocalScale: {x: 0.4, y: 0.3, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 778461634}
   m_Father: {fileID: 1256894014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &85619254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85619249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
-  m_InteractionManager: {fileID: 0}
-  m_Colliders: []
-  m_InteractionLayers:
-    m_Bits: 1
-  m_DistanceCalculationMode: 1
-  m_SelectMode: 0
-  m_FocusMode: 1
-  m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 0
-  m_AllowGazeSelect: 0
-  m_OverrideGazeTimeToSelect: 0
-  m_GazeTimeToSelect: 0.5
-  m_OverrideTimeToAutoDeselectGaze: 0
-  m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
-  m_FirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstFocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastFocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Activated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Deactivated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_StartingInteractionStrengthFilters: []
-  m_AutoFindParentInteractableInHierarchy: 0
-  m_ParentInteractableObject: {fileID: 0}
---- !u!114 &85619255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85619249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1Choice
-  flow: {fileID: 1392758721}
-  choiceId: Verbrennen
---- !u!114 &85619256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85619249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Burn
-  actionText: "Grab \xB7 Grip"
-  heightOffset: 0.2
 --- !u!1 &86801117
 GameObject:
   m_ObjectHideFlags: 0
@@ -4320,18 +4192,14 @@ GameObject:
   m_Component:
   - component: {fileID: 102124007}
   - component: {fileID: 102124006}
-  - component: {fileID: 102124005}
   - component: {fileID: 102124004}
-  - component: {fileID: 102124008}
-  - component: {fileID: 102124009}
-  - component: {fileID: 102124010}
   m_Layer: 0
   m_Name: Tag1_Choice_Verstecken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &102124004
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4381,27 +4249,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &102124005
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 102124003}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &102124006
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -4419,116 +4266,13 @@ Transform:
   m_GameObject: {fileID: 102124003}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 78.02, y: 0.9000001, z: -9.430002}
+  m_LocalPosition: {x: 77.03, y: 2.01, z: -4.13}
   m_LocalScale: {x: 0.4, y: 0.3, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1766957993}
   m_Father: {fileID: 1256894014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &102124008
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 102124003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
-  m_InteractionManager: {fileID: 0}
-  m_Colliders: []
-  m_InteractionLayers:
-    m_Bits: 1
-  m_DistanceCalculationMode: 1
-  m_SelectMode: 0
-  m_FocusMode: 1
-  m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 0
-  m_AllowGazeSelect: 0
-  m_OverrideGazeTimeToSelect: 0
-  m_GazeTimeToSelect: 0.5
-  m_OverrideTimeToAutoDeselectGaze: 0
-  m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
-  m_FirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstFocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastFocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Activated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Deactivated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_StartingInteractionStrengthFilters: []
-  m_AutoFindParentInteractableInHierarchy: 0
-  m_ParentInteractableObject: {fileID: 0}
---- !u!114 &102124009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 102124003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1Choice
-  flow: {fileID: 1392758721}
-  choiceId: Verstecken
---- !u!114 &102124010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 102124003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Hide
-  actionText: "Grab \xB7 Grip"
-  heightOffset: 0.2
 --- !u!1 &104914002
 GameObject:
   m_ObjectHideFlags: 0
@@ -4952,7 +4696,7 @@ Transform:
   m_GameObject: {fileID: 118936932}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.015, z: 0.31}
+  m_LocalPosition: {x: -0.08, y: 0.015, z: 0.02}
   m_LocalScale: {x: 0.22, y: 0.015, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6438,7 +6182,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 163622478}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -7120,6 +6864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &172793271
 GameObject:
   m_ObjectHideFlags: 0
@@ -9829,7 +9574,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225996679}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -10699,7 +10444,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 259867625}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -13466,7 +13211,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 370596014}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -15115,6 +14860,7 @@ GameObject:
   - component: {fileID: 418129545}
   - component: {fileID: 418129544}
   - component: {fileID: 418129550}
+  - component: {fileID: 418129551}
   m_Layer: 0
   m_Name: Linde_Wahl_Andeuten
   m_TagString: Untagged
@@ -15311,7 +15057,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 418129543}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -15319,6 +15065,20 @@ MonoBehaviour:
   labelText: Hint
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &418129551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418129543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 19
 --- !u!1 &418546591
 GameObject:
   m_ObjectHideFlags: 0
@@ -15782,6 +15542,7 @@ GameObject:
   - component: {fileID: 438729791}
   - component: {fileID: 438729790}
   - component: {fileID: 438729796}
+  - component: {fileID: 438729797}
   m_Layer: 0
   m_Name: Linde_Wahl_Schweigen
   m_TagString: Untagged
@@ -15978,7 +15739,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 438729789}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -15986,6 +15747,20 @@ MonoBehaviour:
   labelText: Stay Silent
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &438729797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438729789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 19
 --- !u!1 &439190890
 GameObject:
   m_ObjectHideFlags: 0
@@ -16505,10 +16280,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1MacaroonState
   flow: {fileID: 1392758721}
-  legacyChoiceObjects:
-  - {fileID: 1219044012}
-  - {fileID: 85619249}
-  - {fileID: 102124003}
   selectedChoice: 0
   selectedChoiceId: 
   hideLocationId: 
@@ -21846,6 +21617,7 @@ GameObject:
   - component: {fileID: 625778773}
   - component: {fileID: 625778772}
   - component: {fileID: 625778778}
+  - component: {fileID: 625778779}
   m_Layer: 0
   m_Name: Luege_Wahl
   m_TagString: Untagged
@@ -22042,7 +21814,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 625778771}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -22050,6 +21822,20 @@ MonoBehaviour:
   labelText: Lie
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &625778779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625778771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 29
 --- !u!1 &626208002
 GameObject:
   m_ObjectHideFlags: 0
@@ -23266,6 +23052,7 @@ GameObject:
   - component: {fileID: 653252994}
   - component: {fileID: 653252993}
   - component: {fileID: 653252999}
+  - component: {fileID: 653253000}
   m_Layer: 0
   m_Name: Haltung_Flehend
   m_TagString: Untagged
@@ -23462,7 +23249,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 653252992}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -23470,6 +23257,20 @@ MonoBehaviour:
   labelText: Pleading
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &653253000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653252992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 25
 --- !u!1 &657613484
 GameObject:
   m_ObjectHideFlags: 0
@@ -23854,7 +23655,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 663108429}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -23944,7 +23745,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 671031297}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -25023,6 +24824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &716828980
 GameObject:
   m_ObjectHideFlags: 0
@@ -25650,7 +25452,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 725153880}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -26491,6 +26293,7 @@ GameObject:
   - component: {fileID: 751499175}
   - component: {fileID: 751499174}
   - component: {fileID: 751499180}
+  - component: {fileID: 751499181}
   m_Layer: 0
   m_Name: Haltung_Trotzig
   m_TagString: Untagged
@@ -26687,7 +26490,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 751499173}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -26695,6 +26498,20 @@ MonoBehaviour:
   labelText: Defiant
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &751499181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751499173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 25
 --- !u!1 &756177712
 GameObject:
   m_ObjectHideFlags: 0
@@ -26825,7 +26642,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 759271062}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -30851,6 +30668,7 @@ GameObject:
   - component: {fileID: 891631083}
   - component: {fileID: 891631082}
   - component: {fileID: 891631088}
+  - component: {fileID: 891631089}
   m_Layer: 0
   m_Name: Haltung_Schweigend
   m_TagString: Untagged
@@ -31047,7 +30865,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 891631081}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -31055,6 +30873,20 @@ MonoBehaviour:
   labelText: Silent
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &891631089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891631081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 25
 --- !u!1 &892161742
 GameObject:
   m_ObjectHideFlags: 0
@@ -31677,14 +31509,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914634755}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 68.05, y: 0, z: -11.35}
+  m_LocalRotation: {x: 0, y: 0.8710853, z: 0, w: 0.49113187}
+  m_LocalPosition: {x: 74.47, y: 0, z: -4.03}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2101625604}
   m_Father: {fileID: 316137990}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 121.17, z: 0}
 --- !u!1 &921576809
 GameObject:
   m_ObjectHideFlags: 0
@@ -32800,7 +32632,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 960665983}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -34028,7 +33860,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 997337019}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -36248,6 +36080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1069972398
 GameObject:
   m_ObjectHideFlags: 0
@@ -36320,7 +36153,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1071304855}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -38623,6 +38456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1126251743
 GameObject:
   m_ObjectHideFlags: 0
@@ -40613,7 +40447,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166217668}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -41012,7 +40846,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1171618829}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -42114,6 +41948,37 @@ Transform:
   - {fileID: 1742106140}
   m_Father: {fileID: 78512390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1212590698
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1212590699}
+  m_Layer: 0
+  m_Name: AttachTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1212590699
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1212590698}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1797678461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1214663516
 GameObject:
   m_ObjectHideFlags: 0
@@ -42187,7 +42052,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1215568389}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -42252,6 +42117,7 @@ GameObject:
   - component: {fileID: 1216829335}
   - component: {fileID: 1216829334}
   - component: {fileID: 1216829340}
+  - component: {fileID: 1216829341}
   m_Layer: 0
   m_Name: Wahrheit_Wahl
   m_TagString: Untagged
@@ -42448,7 +42314,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216829333}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -42456,6 +42322,20 @@ MonoBehaviour:
   labelText: Truth
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1216829341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216829333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 29
 --- !u!1 &1217351609
 GameObject:
   m_ObjectHideFlags: 0
@@ -42646,18 +42526,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1219044016}
   - component: {fileID: 1219044015}
-  - component: {fileID: 1219044014}
   - component: {fileID: 1219044013}
-  - component: {fileID: 1219044017}
-  - component: {fileID: 1219044018}
-  - component: {fileID: 1219044019}
   m_Layer: 0
   m_Name: Tag1_Choice_Essen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &1219044013
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42707,27 +42583,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1219044014
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219044012}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &1219044015
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -42745,116 +42600,13 @@ Transform:
   m_GameObject: {fileID: 1219044012}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 78.02, y: 0.9000001, z: -7.430002}
+  m_LocalPosition: {x: 70.44, y: 1.69, z: -7.9}
   m_LocalScale: {x: 0.4, y: 0.3, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1746532062}
   m_Father: {fileID: 1256894014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1219044017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219044012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
-  m_InteractionManager: {fileID: 0}
-  m_Colliders: []
-  m_InteractionLayers:
-    m_Bits: 1
-  m_DistanceCalculationMode: 1
-  m_SelectMode: 0
-  m_FocusMode: 1
-  m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 0
-  m_AllowGazeSelect: 0
-  m_OverrideGazeTimeToSelect: 0
-  m_GazeTimeToSelect: 0.5
-  m_OverrideTimeToAutoDeselectGaze: 0
-  m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
-  m_FirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstFocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastFocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Activated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Deactivated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_StartingInteractionStrengthFilters: []
-  m_AutoFindParentInteractableInHierarchy: 0
-  m_ParentInteractableObject: {fileID: 0}
---- !u!114 &1219044018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219044012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1Choice
-  flow: {fileID: 1392758721}
-  choiceId: Essen
---- !u!114 &1219044019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219044012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Eat
-  actionText: "Grab \xB7 Grip"
-  heightOffset: 0.2
 --- !u!1 &1227101671
 GameObject:
   m_ObjectHideFlags: 0
@@ -42895,7 +42647,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1227101671}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -43549,7 +43301,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1240328203}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -44130,6 +43882,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1252676318
 GameObject:
   m_ObjectHideFlags: 0
@@ -45747,7 +45500,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1324070641}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -46718,7 +46471,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1355114612}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -48752,7 +48505,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1424940545}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -48957,7 +48710,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427322457}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -49417,6 +49170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1446356790
 GameObject:
   m_ObjectHideFlags: 0
@@ -51760,7 +51514,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492266946}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -52638,7 +52392,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1518046278}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -53381,7 +53135,7 @@ Transform:
   m_GameObject: {fileID: 1535888272}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 70.76, y: 0, z: -7.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -53407,8 +53161,9 @@ MonoBehaviour:
   macaroon: {fileID: 1797678465}
   hideAnchor: {fileID: 0}
   triggerCollider: {fileID: 1535888275}
-  marker: {fileID: 118936932}
+  marker: {fileID: 1219044012}
   headTransform: {fileID: 1297243502}
+  markerTint: {r: 0.76, g: 0.68, b: 0.42, a: 1}
 --- !u!65 &1535888275
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -53794,7 +53549,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541855376}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -54368,7 +54123,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1555529497}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -56144,6 +55899,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1626265324
 GameObject:
   m_ObjectHideFlags: 0
@@ -56850,7 +56606,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1652897465}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -57315,7 +57071,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1665950538}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -58975,7 +58731,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1742952830}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -60121,7 +59877,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1780710481}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -60565,6 +60321,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 202969779}
+  - {fileID: 1212590699}
   m_Father: {fileID: 614806515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1797678462
@@ -60599,6 +60356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 1
 --- !u!114 &1797678464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60631,6 +60389,7 @@ MonoBehaviour:
   audioCue: {fileID: 452617903}
   visualRoot: {fileID: 202969779}
   crumbsAnchor: {fileID: 568882096}
+  tableSupportCollider: {fileID: 120658321}
 --- !u!114 &1797678466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60644,7 +60403,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1797678467}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -60705,7 +60465,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  m_AttachTransform: {fileID: 0}
+  m_AttachTransform: {fileID: 1212590699}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
@@ -60713,7 +60473,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 1
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
@@ -60938,7 +60698,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805329772}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -62050,6 +61810,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1818991448
 GameObject:
   m_ObjectHideFlags: 0
@@ -62873,7 +62634,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849006070}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -63259,6 +63020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1853061655
 GameObject:
   m_ObjectHideFlags: 0
@@ -63883,6 +63645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &1862846797
 GameObject:
   m_ObjectHideFlags: 0
@@ -64380,6 +64143,7 @@ GameObject:
   - component: {fileID: 1874395978}
   - component: {fileID: 1874395977}
   - component: {fileID: 1874395983}
+  - component: {fileID: 1874395984}
   m_Layer: 0
   m_Name: Linde_Wahl_Alles
   m_TagString: Untagged
@@ -64576,7 +64340,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874395976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
@@ -64584,6 +64348,20 @@ MonoBehaviour:
   labelText: Tell All
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1874395984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874395976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e3efd11f59fb9489f204c711759f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
+  flow: {fileID: 1392758721}
+  visibleStep: 19
 --- !u!1 &1881279639
 GameObject:
   m_ObjectHideFlags: 0
@@ -66720,14 +66498,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1929181781}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 68.05, y: 0.48, z: -10.83}
+  m_LocalRotation: {x: 0, y: 0.27471444, z: 0, w: 0.96152586}
+  m_LocalPosition: {x: 75.042, y: 0.48, z: -4.369}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1942525884}
   m_Father: {fileID: 316137990}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 31.89, z: 0}
 --- !u!114 &1929181783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66747,8 +66525,9 @@ MonoBehaviour:
   macaroon: {fileID: 1797678465}
   hideAnchor: {fileID: 0}
   triggerCollider: {fileID: 1929181784}
-  marker: {fileID: 1942525883}
+  marker: {fileID: 85619249}
   headTransform: {fileID: 0}
+  markerTint: {r: 0.88, g: 0.32, b: 0.14, a: 1}
 --- !u!65 &1929181784
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -67001,7 +66780,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1937458839}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -67418,7 +67197,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1947549345}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -68055,7 +67834,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1972340936}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -68339,8 +68118,9 @@ MonoBehaviour:
   macaroon: {fileID: 1797678465}
   hideAnchor: {fileID: 524537554}
   triggerCollider: {fileID: 1981420966}
-  marker: {fileID: 1201030592}
+  marker: {fileID: 102124003}
   headTransform: {fileID: 0}
+  markerTint: {r: 0.3, g: 0.43, b: 0.78, a: 1}
 --- !u!65 &1981420966
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -69458,7 +69238,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018794192}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -71274,6 +71054,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
   maximumDistance: 0.5
+  allowCurrentSelectionBeyondRange: 0
 --- !u!1 &2076733267
 GameObject:
   m_ObjectHideFlags: 0
@@ -77314,6 +77095,7 @@ GameObject:
   - component: {fileID: 4083857095647687993}
   - component: {fileID: 1081741258260937372}
   - component: {fileID: 2947582559406919254}
+  - component: {fileID: 4083857095647687994}
   m_Layer: 0
   m_Name: Rectangle Table
   m_TagString: Untagged
@@ -77638,6 +77420,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8276106464673102888}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!65 &4083857095647687994
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3739983066777104259}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.2884383, y: 0.8244571, z: 1.2274306}
+  m_Center: {x: 0.0000076293945, y: 0.00000023841858, z: -0.0000019073486}
 --- !u!4 &4095609513735507256
 Transform:
   m_ObjectHideFlags: 0
@@ -80751,6 +80554,7 @@ GameObject:
   - component: {fileID: 6922699848281546665}
   - component: {fileID: 6322355962786598924}
   - component: {fileID: 8095627191702201542}
+  - component: {fileID: 8095627191702201543}
   m_Layer: 0
   m_Name: Round Table
   m_TagString: Untagged
@@ -81198,6 +81002,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8095627191702201543
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7735370489182848275}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.141022, y: 0.8599072, z: 2.141022}
+  m_Center: {x: -0.0000019073486, y: 0.00000014901161, z: 0}
 --- !u!1 &8097534425704515401
 GameObject:
   m_ObjectHideFlags: 0

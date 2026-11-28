@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum MacaroonChoice
@@ -14,7 +13,6 @@ public enum MacaroonChoice
 public sealed class Tag1MacaroonState : MonoBehaviour
 {
     [SerializeField] private Tag1FlowController flow;
-    [SerializeField] private List<GameObject> legacyChoiceObjects = new List<GameObject>();
     [SerializeField] private MacaroonChoice selectedChoice;
     [SerializeField] private string selectedChoiceId = "";
     [SerializeField] private string hideLocationId = "";
@@ -31,16 +29,6 @@ public sealed class Tag1MacaroonState : MonoBehaviour
     public int Facade => facade;
     public int Despair => despair;
     public bool IsChoiceStepActive => flow != null && flow.StepIndex == 4 && !choiceCompleted;
-
-    private void Update()
-    {
-        bool lockLegacyChoices = flow != null && flow.StepIndex == 4;
-        foreach (GameObject choice in legacyChoiceObjects)
-        {
-            if (choice != null && choice.activeSelf == lockLegacyChoices)
-                choice.SetActive(!lockLegacyChoices);
-        }
-    }
 
     public bool TryComplete(MacaroonChoice choice, string choiceId, string locationId = "")
     {

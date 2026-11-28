@@ -1,6 +1,9 @@
 using UnityEngine;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [DisallowMultipleComponent]
@@ -12,22 +15,36 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
     [SerializeField] private Tag1AudioCue audioCue;
     [SerializeField] private Transform visualRoot;
     [SerializeField] private Transform crumbsAnchor;
+    [SerializeField] private Collider tableSupportCollider;
 
     private Rigidbody body;
     private XRGrabInteractable grab;
+    private Tag1FloorSafety floorSafety;
     private Collider[] physicalColliders;
+    private readonly HashSet<Tag1MacaroonChoiceZone> currentZones = new HashSet<Tag1MacaroonChoiceZone>();
+    private Tag1MacaroonChoiceZone currentChoiceZone;
+    private IXRSelectInteractor selectingInteractor;
+    private int grabSequenceId;
     private bool resolved;
     private bool shownForTask;
+    private bool hasBeenGrabbed;
+    private bool wasHeldThisGrab;
+    private bool restoreFloorSafetyAfterRelease;
 
-    public event Action<Tag1MacaroonChoiceItem> Released;
+    public event Action<Tag1MacaroonChoiceItem, IXRSelectInteractor, bool, int> Released;
 
     public bool IsHeld => grab != null && grab.isSelected;
+    public bool WasHeldThisGrab => wasHeldThisGrab;
+    public IXRSelectInteractor SelectingInteractor => selectingInteractor;
+    public int GrabSequenceId => grabSequenceId;
+    public Tag1MacaroonChoiceZone CurrentChoiceZone => currentChoiceZone;
     public string GetActionLine() => "Choose what to do";
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         grab = GetComponent<XRGrabInteractable>();
+        floorSafety = GetComponent<Tag1FloorSafety>();
         physicalColliders = GetComponentsInChildren<Collider>(true);
         if (visualRoot == null)
         {
@@ -79,7 +96,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     public bool CompleteChoice(MacaroonChoice choice, string choiceId, Transform hideAnchor = null)
     {
-        if (resolved || state == null)
+        if (resolved || state == null || IsHeld)
             return false;
 
         string location = choice == MacaroonChoice.Hide && hideAnchor != null ? "Piano" : "";
@@ -110,21 +127,115 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     private void OnGrabbed(SelectEnterEventArgs args)
     {
+        selectingInteractor = args.interactorObject as IXRSelectInteractor;
+        wasHeldThisGrab = selectingInteractor != null;
+        grabSequenceId++;
+        currentZones.Clear();
+        currentChoiceZone = null;
+
+        if (!hasBeenGrabbed)
+        {
+            hasBeenGrabbed = true;
+            if (tableSupportCollider != null)
+                tableSupportCollider.enabled = false;
+        }
+
+        if (floorSafety != null)
+        {
+            restoreFloorSafetyAfterRelease = floorSafety.enabled;
+            floorSafety.enabled = false;
+        }
+
         if (flow != null && flow.StepIndex == 4 && Tag1InteractionPrompt.Instance != null)
             Tag1InteractionPrompt.Instance.Show("Macaroons", "Choose what to do");
     }
 
     private void OnReleased(SelectExitEventArgs args)
     {
+        IXRSelectInteractor releasedInteractor = args.interactorObject as IXRSelectInteractor;
+        bool restoreThrowSetting = args.isCanceled && grab != null;
+        bool throwOnDetachBeforeRelease = grab != null && grab.throwOnDetach;
+        if (restoreThrowSetting)
+            grab.throwOnDetach = false;
+
+        Released?.Invoke(this, releasedInteractor, args.isCanceled, grabSequenceId);
+
         if (Tag1InteractionPrompt.Instance != null)
             Tag1InteractionPrompt.Instance.Hide();
 
-        Released?.Invoke(this);
+        StartCoroutine(ResumeLooseObjectSafety(
+            grabSequenceId,
+            restoreThrowSetting,
+            throwOnDetachBeforeRelease));
+    }
+
+    private IEnumerator ResumeLooseObjectSafety(
+        int sequence,
+        bool restoreThrowSetting,
+        bool throwOnDetachBeforeRelease)
+    {
+        // Let XRI finish restoring the Rigidbody and let all release listeners inspect
+        // the overlap before floor recovery can move the object.
+        yield return null;
+
+        if (resolved || sequence != grabSequenceId)
+            yield break;
+
+        if (restoreThrowSetting && grab != null)
+            grab.throwOnDetach = throwOnDetachBeforeRelease;
+
+        if (floorSafety != null && restoreFloorSafetyAfterRelease)
+            floorSafety.enabled = true;
+
+        restoreFloorSafetyAfterRelease = false;
+        wasHeldThisGrab = false;
+        selectingInteractor = null;
+        currentZones.Clear();
+        currentChoiceZone = null;
+    }
+
+    internal void RegisterChoiceZone(Tag1MacaroonChoiceZone zone)
+    {
+        if (!wasHeldThisGrab || zone == null)
+            return;
+
+        currentZones.Add(zone);
+        currentChoiceZone = zone;
+    }
+
+    internal void UnregisterChoiceZone(Tag1MacaroonChoiceZone zone)
+    {
+        if (zone == null || zone.IsOverlappingMacaroons(this))
+            return;
+
+        currentZones.Remove(zone);
+        if (currentChoiceZone == zone)
+            currentChoiceZone = null;
+    }
+
+    public Tag1MacaroonChoiceZone ResolveCurrentChoiceZone()
+    {
+        // Trigger callbacks can arrive before or after SelectExit. Recompute overlap
+        // for cached zones and all registered zones at the moment of release.
+        foreach (Tag1MacaroonChoiceZone zone in Tag1MacaroonChoiceZone.GetRegisteredZones())
+        {
+            if (zone != null && zone.CanAcceptRelease(this))
+            {
+                currentZones.Add(zone);
+                currentChoiceZone = zone;
+                return zone;
+            }
+        }
+
+        currentZones.Clear();
+        currentChoiceZone = null;
+        return null;
     }
 
     private void ConsumeObject()
     {
         if (grab != null) grab.enabled = false;
+        if (floorSafety != null) floorSafety.enabled = false;
         if (body != null)
         {
             body.linearVelocity = Vector3.zero;
@@ -138,7 +249,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     private void HideAt(Transform anchor)
     {
-        if (anchor == null)
+        if (anchor == null || IsHeld)
         {
             resolved = false;
             return;
@@ -155,6 +266,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
             body.isKinematic = true;
         }
         if (grab != null) grab.enabled = false;
+        if (floorSafety != null) floorSafety.enabled = false;
         foreach (Collider c in physicalColliders)
             if (c != null) c.enabled = false;
     }

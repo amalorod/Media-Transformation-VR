@@ -12,6 +12,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public sealed class Tag1GrabDistanceFilter : MonoBehaviour, IXRSelectFilter
 {
     [SerializeField, Min(0f)] private float maximumDistance = 0.5f;
+    [SerializeField] private bool allowCurrentSelectionBeyondRange;
 
     private XRGrabInteractable grabInteractable;
     private bool registered;
@@ -43,7 +44,15 @@ public sealed class Tag1GrabDistanceFilter : MonoBehaviour, IXRSelectFilter
 
     public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
     {
-        if (!canProcess || interactor == null || interactable == null || interactable != grabInteractable)
+        if (!canProcess || interactor == null || interactable == null || !ReferenceEquals(interactable, grabInteractable))
+            return true;
+
+        // This filter gates a new grab only. XRI can evaluate select filters again while
+        // updating an existing selection; never revoke the interactor that already owns it.
+        if (allowCurrentSelectionBeyondRange &&
+            grabInteractable.IsSelected(interactor) &&
+            !(interactor is XRRayInteractor) &&
+            !(interactor is XRGazeInteractor))
             return true;
 
         // Aimed rays must never select physical grab objects. Their UI ray path is independent
@@ -55,6 +64,8 @@ public sealed class Tag1GrabDistanceFilter : MonoBehaviour, IXRSelectFilter
         if (interactor is XRSocketInteractor)
             return true;
 
+        // The Near-Far controller attach transform may sit well in front of the hand.
+        // The reach limit is measured from the actual hand/controller pose.
         Vector3 origin = interactor.transform.position;
         float closestDistanceSquared = float.PositiveInfinity;
         Collider[] colliders = grabInteractable.GetComponentsInChildren<Collider>(true);

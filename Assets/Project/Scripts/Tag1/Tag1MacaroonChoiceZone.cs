@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
 {
@@ -16,8 +18,14 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
     [SerializeField] private Collider triggerCollider;
     [SerializeField] private GameObject marker;
     [SerializeField] private Transform headTransform;
+    [SerializeField] private Color markerTint = Color.white;
 
-    private bool macaroonWasHeldInside;
+    private bool lastMarkerVisible;
+    private bool lastHeld;
+    private bool lastHighlighted;
+    private bool hasMarkerState;
+    private Renderer[] markerRenderers;
+    private MaterialPropertyBlock markerBlock;
 
     public string ChoiceId => choiceId;
 
@@ -25,6 +33,7 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
     {
         if (triggerCollider == null) triggerCollider = GetComponent<Collider>();
         if (triggerCollider != null) triggerCollider.isTrigger = true;
+        CacheMarkerRenderers();
     }
 
     private void OnEnable()
@@ -37,7 +46,6 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
     {
         Registry.Remove(this);
         if (macaroon != null) macaroon.Released -= OnMacaroonReleased;
-        macaroonWasHeldInside = false;
     }
 
     private void Update()
@@ -47,8 +55,7 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
         bool active = stepActive && (kind != ZoneKind.Eat || held);
 
         if (triggerCollider != null) triggerCollider.enabled = active;
-        // The eat zone rides just in front of the camera; its trigger is intentionally invisible.
-        if (marker != null) marker.SetActive(stepActive && kind != ZoneKind.Eat);
+        UpdateMarker(stepActive, held, held && macaroon != null && macaroon.CurrentChoiceZone == this);
 
         if (kind == ZoneKind.Eat && headTransform != null)
         {
@@ -59,6 +66,16 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        TrackMacaroons(other);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TrackMacaroons(other);
+    }
+
+    private void TrackMacaroons(Collider other)
+    {
         if (state == null || macaroon == null || state.ChoiceCompleted || !state.IsChoiceStepActive)
             return;
 
@@ -66,34 +83,147 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
         if (candidate == null || candidate != macaroon)
             return;
 
-        if (candidate.IsHeld)
-        {
-            macaroonWasHeldInside = true;
-            string action = kind == ZoneKind.Eat
-                ? "Release to eat"
-                : kind == ZoneKind.Burn
-                    ? "Release to burn"
-                    : "Hide in piano · Release to hide";
-            if (Tag1InteractionPrompt.Instance != null)
-                Tag1InteractionPrompt.Instance.Show("Macaroons", action);
-        }
+        if (!candidate.IsHeld || !candidate.WasHeldThisGrab)
+            return;
+
+        candidate.RegisterChoiceZone(this);
+        string action = kind == ZoneKind.Eat
+            ? "Release to eat"
+            : kind == ZoneKind.Burn
+                ? "Release to burn"
+                : "Hide in piano · Release to hide";
+        if (Tag1InteractionPrompt.Instance != null)
+            Tag1InteractionPrompt.Instance.Show("Macaroons", action);
     }
 
     private void OnTriggerExit(Collider other)
     {
         Tag1MacaroonChoiceItem candidate = other.GetComponentInParent<Tag1MacaroonChoiceItem>();
-        if (candidate == macaroon && candidate.IsHeld)
-            macaroonWasHeldInside = false;
+        if (candidate != null && candidate == macaroon)
+            candidate.UnregisterChoiceZone(this);
     }
 
-    private void OnMacaroonReleased(Tag1MacaroonChoiceItem candidate)
+    private void OnMacaroonReleased(
+        Tag1MacaroonChoiceItem candidate,
+        IXRSelectInteractor selectingInteractor,
+        bool isCanceled,
+        int sequence)
     {
-        if (!macaroonWasHeldInside || candidate != macaroon || state == null || !state.IsChoiceStepActive)
+        if (candidate != macaroon || isCanceled || state == null || !state.IsChoiceStepActive ||
+            !candidate.WasHeldThisGrab || selectingInteractor == null ||
+            selectingInteractor != candidate.SelectingInteractor || sequence != candidate.GrabSequenceId)
             return;
 
-        macaroonWasHeldInside = false;
-        if (candidate.CompleteChoice(ToChoice(kind), choiceId, hideAnchor) && Tag1InteractionPrompt.Instance != null)
+        Physics.SyncTransforms();
+        if (candidate.ResolveCurrentChoiceZone() != this)
+            return;
+
+        StartCoroutine(CompleteChoiceAfterSelectExit(candidate, sequence));
+    }
+
+    private IEnumerator CompleteChoiceAfterSelectExit(Tag1MacaroonChoiceItem candidate, int sequence)
+    {
+        // XRI must finish SelectExit before the interactable, colliders, or parent change.
+        yield return new WaitForEndOfFrame();
+
+        if (candidate == null || candidate.IsHeld || candidate.GrabSequenceId != sequence ||
+            state == null || !state.IsChoiceStepActive)
+            yield break;
+
+        Physics.SyncTransforms();
+        if (candidate.ResolveCurrentChoiceZone() != this)
+            yield break;
+
+        if (candidate.CompleteChoice(ToChoice(kind), choiceId, hideAnchor) &&
+            Tag1InteractionPrompt.Instance != null)
             Tag1InteractionPrompt.Instance.Hide();
+    }
+
+    internal bool CanAcceptRelease(Tag1MacaroonChoiceItem candidate)
+    {
+        return candidate == macaroon && isActiveAndEnabled && triggerCollider != null &&
+               triggerCollider.enabled && state != null && !state.ChoiceCompleted &&
+               state.IsChoiceStepActive && IsOverlappingMacaroons(candidate);
+    }
+
+    internal bool IsOverlappingMacaroons(Tag1MacaroonChoiceItem candidate)
+    {
+        if (candidate == null || triggerCollider == null || !triggerCollider.enabled)
+            return false;
+
+        Collider[] colliders = candidate.GetComponentsInChildren<Collider>(true);
+        foreach (Collider objectCollider in colliders)
+        {
+            if (objectCollider == null || !objectCollider.enabled ||
+                !objectCollider.gameObject.activeInHierarchy || objectCollider.isTrigger)
+                continue;
+
+            if (triggerCollider.bounds.Intersects(objectCollider.bounds))
+                return true;
+        }
+
+        return false;
+    }
+
+    internal static IEnumerable<Tag1MacaroonChoiceZone> GetRegisteredZones()
+    {
+        return Registry;
+    }
+
+    private void UpdateMarker(bool visible, bool held, bool highlighted)
+    {
+        if (marker == null)
+            return;
+
+        if (!hasMarkerState || lastMarkerVisible != visible)
+        {
+            marker.SetActive(visible);
+            lastMarkerVisible = visible;
+            hasMarkerState = true;
+        }
+
+        if (lastHeld == held && lastHighlighted == highlighted)
+            return;
+
+        lastHeld = held;
+        lastHighlighted = highlighted;
+        if (markerBlock == null)
+            markerBlock = new MaterialPropertyBlock();
+        if (markerRenderers == null || markerRenderers.Length == 0)
+            CacheMarkerRenderers();
+
+        float blend = highlighted ? 0.62f : held ? 0.38f : 0.22f;
+        foreach (Renderer target in markerRenderers)
+        {
+            if (target == null)
+                continue;
+
+            target.GetPropertyBlock(markerBlock);
+            Color original = Color.white;
+            if (target.sharedMaterial != null)
+            {
+                if (target.sharedMaterial.HasProperty("_BaseColor"))
+                    original = target.sharedMaterial.GetColor("_BaseColor");
+                else if (target.sharedMaterial.HasProperty("_Color"))
+                    original = target.sharedMaterial.GetColor("_Color");
+            }
+
+            Color tint = Color.Lerp(original, markerTint, blend);
+            if (target.sharedMaterial != null && target.sharedMaterial.HasProperty("_BaseColor"))
+                markerBlock.SetColor("_BaseColor", tint);
+            else
+                markerBlock.SetColor("_Color", tint);
+
+            if (target.sharedMaterial != null && target.sharedMaterial.HasProperty("_EmissionColor"))
+                markerBlock.SetColor("_EmissionColor", markerTint * (highlighted ? 0.32f : held ? 0.16f : 0.04f));
+
+            target.SetPropertyBlock(markerBlock);
+        }
+    }
+
+    private void CacheMarkerRenderers()
+    {
+        markerRenderers = marker != null ? marker.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
     }
 
     public static void DisableAll()
