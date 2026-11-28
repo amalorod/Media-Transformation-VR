@@ -6451,6 +6451,8 @@ GameObject:
   - component: {fileID: 169047329}
   - component: {fileID: 169047328}
   - component: {fileID: 169047334}
+  - component: {fileID: 169047336}
+  - component: {fileID: 169047335}
   m_Layer: 0
   m_Name: Linde_Puppe
   m_TagString: Untagged
@@ -6725,6 +6727,38 @@ MonoBehaviour:
   labelText: Mrs. Linde Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &169047335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169047327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &169047336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169047327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &172793271
 GameObject:
   m_ObjectHideFlags: 0
@@ -23337,6 +23371,8 @@ GameObject:
   - component: {fileID: 716557893}
   - component: {fileID: 716557892}
   - component: {fileID: 716557899}
+  - component: {fileID: 716557901}
+  - component: {fileID: 716557900}
   m_Layer: 0
   m_Name: Beine_Teil
   m_TagString: Untagged
@@ -23623,6 +23659,38 @@ MonoBehaviour:
   labelText: Leg Piece
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &716557900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716557891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &716557901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716557891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &719839682
 GameObject:
   m_ObjectHideFlags: 0
@@ -34010,6 +34078,8 @@ GameObject:
   - component: {fileID: 1065652289}
   - component: {fileID: 1065652288}
   - component: {fileID: 1065652295}
+  - component: {fileID: 1065652297}
+  - component: {fileID: 1065652296}
   m_Layer: 0
   m_Name: Schuldschein
   m_TagString: Untagged
@@ -34296,6 +34366,38 @@ MonoBehaviour:
   labelText: Promissory Note
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1065652296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065652287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1065652297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1065652287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1069972398
 GameObject:
   m_ObjectHideFlags: 0
@@ -36244,6 +36346,8 @@ GameObject:
   - component: {fileID: 1123150578}
   - component: {fileID: 1123150577}
   - component: {fileID: 1123150576}
+  - component: {fileID: 1123150583}
+  - component: {fileID: 1123150582}
   m_Layer: 0
   m_Name: Arm_Puppe_Teil
   m_TagString: Untagged
@@ -36515,6 +36619,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123150574}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1123150582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123150574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1123150583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123150574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1126251743
 GameObject:
   m_ObjectHideFlags: 0
@@ -41447,6 +41583,8 @@ GameObject:
   - component: {fileID: 1248993640}
   - component: {fileID: 1248993639}
   - component: {fileID: 1248993638}
+  - component: {fileID: 1248993645}
+  - component: {fileID: 1248993644}
   m_Layer: 0
   m_Name: Kopf_Puppe_Teil
   m_TagString: Untagged
@@ -41718,6 +41856,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1248993636}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1248993644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248993636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1248993645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248993636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1252676318
 GameObject:
   m_ObjectHideFlags: 0
@@ -46663,6 +46833,8 @@ GameObject:
   - component: {fileID: 1443112136}
   - component: {fileID: 1443112135}
   - component: {fileID: 1443112141}
+  - component: {fileID: 1443112143}
+  - component: {fileID: 1443112142}
   m_Layer: 0
   m_Name: Bob_Puppe
   m_TagString: Untagged
@@ -46937,6 +47109,38 @@ MonoBehaviour:
   labelText: Bob Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1443112142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443112134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1443112143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443112134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1446356790
 GameObject:
   m_ObjectHideFlags: 0
@@ -53142,6 +53346,8 @@ GameObject:
   - component: {fileID: 1621847544}
   - component: {fileID: 1621847545}
   - component: {fileID: 1621847546}
+  - component: {fileID: 1621847548}
+  - component: {fileID: 1621847547}
   m_Layer: 0
   m_Name: Torvald_Puppe
   m_TagString: Untagged
@@ -53416,6 +53622,38 @@ MonoBehaviour:
   labelText: Torvald Doll
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1621847547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621847539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1621847548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621847539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1626265324
 GameObject:
   m_ObjectHideFlags: 0
@@ -58376,6 +58614,8 @@ GameObject:
   - component: {fileID: 1815361136}
   - component: {fileID: 1815361137}
   - component: {fileID: 1815361138}
+  - component: {fileID: 1815361140}
+  - component: {fileID: 1815361139}
   m_Layer: 0
   m_Name: Shopping_Bag_A
   m_TagString: Untagged
@@ -58648,6 +58888,38 @@ MonoBehaviour:
   labelText: Shopping Bag
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1815361139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815361131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1815361140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815361131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1818991448
 GameObject:
   m_ObjectHideFlags: 0
@@ -59537,6 +59809,8 @@ GameObject:
   - component: {fileID: 1853050322}
   - component: {fileID: 1853050321}
   - component: {fileID: 1853050328}
+  - component: {fileID: 1853050330}
+  - component: {fileID: 1853050329}
   m_Layer: 0
   m_Name: Torso_Teil
   m_TagString: Untagged
@@ -59823,6 +60097,38 @@ MonoBehaviour:
   labelText: Torso Piece
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1853050329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853050320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1853050330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853050320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1853061655
 GameObject:
   m_ObjectHideFlags: 0
@@ -60141,6 +60447,8 @@ GameObject:
   - component: {fileID: 1861756860}
   - component: {fileID: 1861756861}
   - component: {fileID: 1861756862}
+  - component: {fileID: 1861756864}
+  - component: {fileID: 1861756863}
   m_Layer: 0
   m_Name: Shopping_Bag_B
   m_TagString: Untagged
@@ -60413,6 +60721,38 @@ MonoBehaviour:
   labelText: Shopping Bag
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1861756863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861756855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &1861756864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861756855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &1862846797
 GameObject:
   m_ObjectHideFlags: 0
@@ -66791,6 +67131,8 @@ GameObject:
   - component: {fileID: 2072991791}
   - component: {fileID: 2072991790}
   - component: {fileID: 2072991797}
+  - component: {fileID: 2072991799}
+  - component: {fileID: 2072991798}
   m_Layer: 0
   m_Name: Papas_Taschenuhr
   m_TagString: Untagged
@@ -67077,6 +67419,38 @@ MonoBehaviour:
   labelText: Pocket Watch
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &2072991798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072991789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca4c7eec74e05a499b59e4f60b6ea72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1FloorSafety
+  minimumFloorY: 0.02
+  recoveryHeight: 0.08
+  checkInterval: 0.1
+  floorLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  restoreOnRelease: 1
+--- !u!114 &2072991799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072991789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f08cbbbd299af4abef659a5efe43b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1GrabDistanceFilter
+  maximumDistance: 0.5
 --- !u!1 &2076733267
 GameObject:
   m_ObjectHideFlags: 0
