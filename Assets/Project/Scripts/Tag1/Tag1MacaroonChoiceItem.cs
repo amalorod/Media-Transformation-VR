@@ -65,7 +65,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     public bool CompleteChoice(MacaroonChoice choice, string choiceId, Transform hideAnchor = null)
     {
-        if (resolved || state == null || IsHeld && choice == MacaroonChoice.Eat)
+        if (resolved || state == null)
             return false;
 
         if (choice == MacaroonChoice.Hide && hideAnchor == null)
@@ -83,7 +83,8 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
         {
             case MacaroonChoice.Eat:
                 SpawnCrumbs();
-                ConsumeObject();
+                if (grab != null) grab.enabled = false;
+                gameObject.SetActive(false);
                 break;
             case MacaroonChoice.Burn:
                 if (audioCue != null) audioCue.Play("tag1.macaroons.burn");
@@ -209,16 +210,23 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
     private void SpawnCrumbs()
     {
         if (visualRoot == null) return;
-        Vector3 basePosition = crumbsAnchor != null ? crumbsAnchor.position : transform.position + Vector3.down * 0.12f;
+        if (!TryGetRectangleTable(out Transform table, out Bounds tableBounds))
+            return;
+
+        Vector3 basePosition = new Vector3(tableBounds.center.x, tableBounds.max.y + 0.009f, tableBounds.center.z);
         for (int i = 0; i < 4; i++)
         {
             GameObject crumb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             crumb.name = "MacaroonCrumb_Visual";
-            crumb.transform.position = basePosition + new Vector3((i - 1.5f) * 0.025f, 0.009f, (i % 2) * 0.018f);
+            crumb.transform.position = basePosition + new Vector3((i - 1.5f) * 0.025f, 0f, (i % 2) * 0.018f);
             crumb.transform.localScale = Vector3.one * 0.018f;
             Collider c = crumb.GetComponent<Collider>();
-            if (c != null) Destroy(c);
-            crumb.transform.SetParent(crumbsAnchor != null ? crumbsAnchor : visualRoot.parent, true);
+            if (c != null)
+            {
+                c.enabled = false;
+                Destroy(c);
+            }
+            crumb.transform.SetParent(table, true);
             Renderer renderer = crumb.GetComponent<Renderer>();
             if (renderer != null)
             {
@@ -226,5 +234,37 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
                 if (source.Length > 0) renderer.sharedMaterial = source[0].sharedMaterial;
             }
         }
+    }
+
+    private static bool TryGetRectangleTable(out Transform table, out Bounds tableBounds)
+    {
+        table = null;
+        tableBounds = default;
+        float largestFootprint = 0f;
+
+        GameObject[] candidates = FindObjectsByType<GameObject>(FindObjectsInactive.Exclude);
+        foreach (GameObject candidate in candidates)
+        {
+            if (candidate.name != "Rectangle Table")
+                continue;
+
+            Renderer[] renderers = candidate.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0)
+                continue;
+
+            Bounds candidateBounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                candidateBounds.Encapsulate(renderers[i].bounds);
+
+            float footprint = candidateBounds.size.x * candidateBounds.size.z;
+            if (footprint <= largestFootprint)
+                continue;
+
+            largestFootprint = footprint;
+            table = candidate.transform;
+            tableBounds = candidateBounds;
+        }
+
+        return table != null;
     }
 }

@@ -47,11 +47,23 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
             overlappingColliders.Add(macaroon, colliders);
         }
 
-        if (!colliders.Add(other.GetEntityId()) || colliders.Count != 1)
-            return;
+        bool firstContact = colliders.Add(other.GetEntityId()) && colliders.Count == 1;
+        if (firstContact)
+        {
+            string action = kind == ZoneKind.Eat ? "EAT" : kind == ZoneKind.Burn ? "BURN" : "HIDE";
+            Debug.Log("MACAROON ZONE DETECTED: " + action, this);
+        }
 
-        string action = kind == ZoneKind.Eat ? "EAT" : kind == ZoneKind.Burn ? "BURN" : "HIDE";
-        Debug.Log("MACAROON ZONE DETECTED: " + action, this);
+        if (kind == ZoneKind.Eat)
+        {
+            // A first callback can arrive before the choice step is active. Keep
+            // trying on TriggerStay while held; CompleteChoice remains one-shot.
+            macaroon.CompleteChoice(MacaroonChoice.Eat, "tag1.macaroons.eat");
+            return;
+        }
+
+        if (!firstContact)
+            return;
 
         if (kind == ZoneKind.Hide)
             macaroon.CompleteChoice(MacaroonChoice.Hide, "tag1.macaroons.hide", transform.Find("HideAnchor"));
@@ -90,7 +102,7 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
                 continue;
 
             string zoneName = zone.gameObject.name;
-            if (zoneName != "Tag1_MacaroonTableTopSupport" &&
+            if (zoneName != "Tag1_MacaroonEatZone" &&
                 zoneName != "Tag1_MacaroonBurnZone" &&
                 zoneName != "Tag1_MacaroonHideZone")
                 continue;
