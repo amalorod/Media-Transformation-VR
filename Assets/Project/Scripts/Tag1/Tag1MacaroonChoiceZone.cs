@@ -55,6 +55,8 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
 
         if (kind == ZoneKind.Hide)
             macaroon.CompleteChoice(MacaroonChoice.Hide, "tag1.macaroons.hide", transform.Find("HideAnchor"));
+        else if (kind == ZoneKind.Burn)
+            macaroon.CompleteChoice(MacaroonChoice.Burn, "tag1.macaroons.burn");
     }
 
     private void OnTriggerExit(Collider other)

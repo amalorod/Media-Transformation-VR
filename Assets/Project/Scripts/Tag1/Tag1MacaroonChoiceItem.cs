@@ -65,7 +65,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     public bool CompleteChoice(MacaroonChoice choice, string choiceId, Transform hideAnchor = null)
     {
-        if (resolved || state == null || IsHeld && choice != MacaroonChoice.Hide)
+        if (resolved || state == null || IsHeld && choice == MacaroonChoice.Eat)
             return false;
 
         if (choice == MacaroonChoice.Hide && hideAnchor == null)
@@ -88,6 +88,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
             case MacaroonChoice.Burn:
                 if (audioCue != null) audioCue.Play("tag1.macaroons.burn");
                 ConsumeObject();
+                gameObject.SetActive(false);
                 break;
             case MacaroonChoice.Hide:
                 HideAt(hideAnchor);
