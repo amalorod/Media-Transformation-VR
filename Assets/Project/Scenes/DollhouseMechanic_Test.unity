@@ -4769,6 +4769,7 @@ GameObject:
   m_Component:
   - component: {fileID: 120658320}
   - component: {fileID: 120658321}
+  - component: {fileID: 2910014451}
   m_Layer: 0
   m_Name: Tag1_MacaroonTableTopSupport
   m_TagString: Untagged
@@ -4806,7 +4807,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -7989,7 +7990,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &202969779
 Transform:
   m_ObjectHideFlags: 0
@@ -51185,6 +51186,7 @@ GameObject:
   - component: {fileID: 1486522665}
   - component: {fileID: 1486522667}
   - component: {fileID: 1486522666}
+  - component: {fileID: 1486522668}
   m_Layer: 0
   m_Name: Piano_Lid
   m_TagString: Untagged
@@ -51264,6 +51266,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1486522664}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &1486522668
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1486522664}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1492266946
 GameObject:
   m_ObjectHideFlags: 0
@@ -52925,7 +52948,7 @@ Transform:
   m_GameObject: {fileID: 1535888272}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 70.76, y: 0, z: -7.86}
+  m_LocalPosition: {x: 70.76, y: 0.971, z: -7.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -52945,15 +52968,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1MacaroonChoiceZone
   kind: 0
-  choiceId: tag1.macaroons.eat
-  state: {fileID: 452617906}
-  flow: {fileID: 1392758721}
-  macaroon: {fileID: 1797678465}
-  hideAnchor: {fileID: 0}
-  triggerCollider: {fileID: 1535888275}
-  marker: {fileID: 1219044012}
-  headTransform: {fileID: 1297243502}
-  markerTint: {r: 0.76, g: 0.68, b: 0.42, a: 1}
 --- !u!65 &1535888275
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -52973,8 +52987,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 0.22, y: 0.22, z: 0.22}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.2451096, y: 0.38801062, z: 0.99490595}
+  m_Center: {x: -0.7240486, y: -0.084005296, z: -0.29461026}
 --- !u!1 &1536304237
 GameObject:
   m_ObjectHideFlags: 0
@@ -60109,7 +60123,6 @@ MonoBehaviour:
   audioCue: {fileID: 452617903}
   visualRoot: {fileID: 202969779}
   crumbsAnchor: {fileID: 568882096}
-  tableSupportCollider: {fileID: 120658321}
 --- !u!114 &1797678466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60117,7 +60130,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797678460}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
@@ -60257,7 +60270,7 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.105
   m_Center: {x: 0, y: 0, z: 0}
@@ -66113,14 +66126,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1929181781}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 74.49, y: 1.74, z: -4.18}
+  m_LocalRotation: {x: 0, y: 0.2596619, z: 0, w: 0.9656996}
+  m_LocalPosition: {x: 74.984, y: 0.35, z: -4.334}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1942525884}
   m_Father: {fileID: 316137990}
-  m_LocalEulerAnglesHint: {x: 0, y: 31.89, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 30.1, z: 0}
 --- !u!114 &1929181783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66134,15 +66147,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1MacaroonChoiceZone
   kind: 1
-  choiceId: tag1.macaroons.burn
-  state: {fileID: 452617906}
-  flow: {fileID: 1392758721}
-  macaroon: {fileID: 1797678465}
-  hideAnchor: {fileID: 0}
-  triggerCollider: {fileID: 1929181784}
-  marker: {fileID: 85619249}
-  headTransform: {fileID: 0}
-  markerTint: {r: 0.88, g: 0.32, b: 0.14, a: 1}
 --- !u!65 &1929181784
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -66160,7 +66164,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.56, y: 0.64, z: 0.62}
   m_Center: {x: 0, y: 0, z: 0}
@@ -67706,7 +67710,7 @@ Transform:
   m_GameObject: {fileID: 1981420963}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.16999817, y: 2.01, z: -0.13000011}
+  m_LocalPosition: {x: -0.16999817, y: 0.707, z: 0.485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -67727,15 +67731,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1MacaroonChoiceZone
   kind: 2
-  choiceId: tag1.macaroons.hide
-  state: {fileID: 452617906}
-  flow: {fileID: 1392758721}
-  macaroon: {fileID: 1797678465}
-  hideAnchor: {fileID: 524537554}
-  triggerCollider: {fileID: 1981420966}
-  marker: {fileID: 102124003}
-  headTransform: {fileID: 0}
-  markerTint: {r: 0.3, g: 0.43, b: 0.78, a: 1}
 --- !u!65 &1981420966
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -67753,7 +67748,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.9, y: 1.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
@@ -73113,6 +73108,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140462466}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2910014451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120658319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e88165b3c6b9b24eabb88094c40cba4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1MacaroonChoiceZone
+  kind: 0
 --- !u!23 &50271352460481781
 MeshRenderer:
   m_ObjectHideFlags: 0

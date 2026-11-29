@@ -1,7 +1,5 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
 {
@@ -10,276 +8,107 @@ public sealed class Tag1MacaroonChoiceZone : MonoBehaviour
     private static readonly List<Tag1MacaroonChoiceZone> Registry = new List<Tag1MacaroonChoiceZone>();
 
     [SerializeField] private ZoneKind kind;
-    [SerializeField] private string choiceId;
-    [SerializeField] private Tag1MacaroonState state;
-    [SerializeField] private Tag1FlowController flow;
-    [SerializeField] private Tag1MacaroonChoiceItem macaroon;
-    [SerializeField] private Transform hideAnchor;
-    [SerializeField] private Collider triggerCollider;
-    [SerializeField] private GameObject marker;
-    [SerializeField] private Transform headTransform;
-    [SerializeField] private Color markerTint = Color.white;
-
-    private bool lastMarkerVisible;
-    private bool lastHeld;
-    private bool lastHighlighted;
-    private bool hasMarkerState;
-    private Renderer[] markerRenderers;
-    private MaterialPropertyBlock markerBlock;
-
-    public string ChoiceId => choiceId;
-
-    private void Awake()
-    {
-        if (triggerCollider == null) triggerCollider = GetComponent<Collider>();
-        if (triggerCollider != null) triggerCollider.isTrigger = true;
-        CacheMarkerRenderers();
-    }
+    private readonly Dictionary<Tag1MacaroonChoiceItem, HashSet<EntityId>> overlappingColliders =
+        new Dictionary<Tag1MacaroonChoiceItem, HashSet<EntityId>>();
 
     private void OnEnable()
     {
         if (!Registry.Contains(this)) Registry.Add(this);
-        if (macaroon != null) macaroon.Released += OnMacaroonReleased;
     }
 
     private void OnDisable()
     {
         Registry.Remove(this);
-        if (macaroon != null) macaroon.Released -= OnMacaroonReleased;
-    }
-
-    private void Update()
-    {
-        bool stepActive = state != null && state.IsChoiceStepActive;
-        bool held = macaroon != null && macaroon.IsHeld;
-        bool active = stepActive && (kind != ZoneKind.Eat || held);
-
-        if (triggerCollider != null) triggerCollider.enabled = active;
-        UpdateMarker(stepActive, held, held && macaroon != null && macaroon.CurrentChoiceZone == this);
-
-        if (kind == ZoneKind.Eat && headTransform != null)
-        {
-            transform.position = headTransform.position + headTransform.forward * 0.15f - headTransform.up * 0.12f;
-            transform.rotation = headTransform.rotation;
-        }
-    }
-
-    private void OnTriggerStay(Collider other)
-    {
-        TrackMacaroons(other);
+        overlappingColliders.Clear();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        TrackMacaroons(other);
+        TrackHeldMacaroon(other);
     }
 
-    private void TrackMacaroons(Collider other)
+    private void OnTriggerStay(Collider other)
     {
-        if (state == null || macaroon == null || state.ChoiceCompleted || !state.IsChoiceStepActive)
+        TrackHeldMacaroon(other);
+    }
+
+    private void TrackHeldMacaroon(Collider other)
+    {
+        if (!isActiveAndEnabled)
             return;
 
-        Tag1MacaroonChoiceItem candidate = other.GetComponentInParent<Tag1MacaroonChoiceItem>();
-        if (candidate == null || candidate != macaroon)
+        Tag1MacaroonChoiceItem macaroon = other.GetComponentInParent<Tag1MacaroonChoiceItem>();
+        if (macaroon == null || !macaroon.IsHeld)
             return;
 
-        if (!candidate.IsHeld || !candidate.WasHeldThisGrab)
+        if (!overlappingColliders.TryGetValue(macaroon, out HashSet<EntityId> colliders))
+        {
+            colliders = new HashSet<EntityId>();
+            overlappingColliders.Add(macaroon, colliders);
+        }
+
+        if (!colliders.Add(other.GetEntityId()) || colliders.Count != 1)
             return;
 
-        candidate.RegisterChoiceZone(this);
-        string action = kind == ZoneKind.Eat
-            ? "Release to eat"
-            : kind == ZoneKind.Burn
-                ? "Release to burn"
-                : "Hide in piano · Release to hide";
-        if (Tag1InteractionPrompt.Instance != null)
-            Tag1InteractionPrompt.Instance.Show("Macaroons", action);
+        string action = kind == ZoneKind.Eat ? "EAT" : kind == ZoneKind.Burn ? "BURN" : "HIDE";
+        Debug.Log("MACAROON ZONE DETECTED: " + action, this);
+
+        if (kind == ZoneKind.Hide)
+            macaroon.CompleteChoice(MacaroonChoice.Hide, "tag1.macaroons.hide", transform.Find("HideAnchor"));
     }
 
     private void OnTriggerExit(Collider other)
     {
-        Tag1MacaroonChoiceItem candidate = other.GetComponentInParent<Tag1MacaroonChoiceItem>();
-        if (candidate != null && candidate == macaroon)
-            candidate.UnregisterChoiceZone(this);
-    }
-
-    private void OnMacaroonReleased(
-        Tag1MacaroonChoiceItem candidate,
-        IXRSelectInteractor selectingInteractor,
-        bool isCanceled,
-        int sequence)
-    {
-        if (candidate != macaroon || isCanceled || state == null || !state.IsChoiceStepActive ||
-            !candidate.WasHeldThisGrab || selectingInteractor == null ||
-            selectingInteractor != candidate.SelectingInteractor || sequence != candidate.GrabSequenceId ||
-            !(selectingInteractor is NearFarInteractor) && !(selectingInteractor is XRDirectInteractor))
+        Tag1MacaroonChoiceItem macaroon = other.GetComponentInParent<Tag1MacaroonChoiceItem>();
+        if (macaroon == null || !overlappingColliders.TryGetValue(macaroon, out HashSet<EntityId> colliders))
             return;
 
-        Physics.SyncTransforms();
-        if (candidate.ResolveCurrentChoiceZone() != this)
-            return;
-
-        StartCoroutine(CompleteChoiceAfterSelectExit(candidate, sequence));
+        colliders.Remove(other.GetEntityId());
+        if (colliders.Count == 0)
+            overlappingColliders.Remove(macaroon);
     }
 
-    private IEnumerator CompleteChoiceAfterSelectExit(Tag1MacaroonChoiceItem candidate, int sequence)
-    {
-        // XRI must finish SelectExit before the interactable, colliders, or parent change.
-        yield return new WaitForEndOfFrame();
-
-        if (candidate == null || candidate.IsHeld || candidate.GrabSequenceId != sequence ||
-            state == null || !state.IsChoiceStepActive)
-            yield break;
-
-        Physics.SyncTransforms();
-        if (candidate.ResolveCurrentChoiceZone() != this)
-            yield break;
-
-        if (candidate.CompleteChoice(ToChoice(kind), choiceId, hideAnchor) &&
-            Tag1InteractionPrompt.Instance != null)
-            Tag1InteractionPrompt.Instance.Hide();
-    }
-
+    // These compatibility methods remain for the existing item and state scripts.
     internal bool TryGetReleaseOverlap(Tag1MacaroonChoiceItem candidate, out float penetrationDepth)
     {
         penetrationDepth = 0f;
-        if (candidate != macaroon || !isActiveAndEnabled || triggerCollider == null ||
-            !triggerCollider.enabled || state == null || state.ChoiceCompleted ||
-            !state.IsChoiceStepActive || candidate.IsHeld)
-            return false;
-
-        Physics.SyncTransforms();
-        Collider[] colliders = candidate.GetComponentsInChildren<Collider>(true);
-        bool foundOverlap = false;
-        for (int i = 0; i < colliders.Length; i++)
-        {
-            Collider objectCollider = colliders[i];
-            if (objectCollider == null || !objectCollider.enabled ||
-                !objectCollider.gameObject.activeInHierarchy || objectCollider.isTrigger)
-                continue;
-
-            if (Physics.ComputePenetration(
-                objectCollider,
-                objectCollider.transform.position,
-                objectCollider.transform.rotation,
-                triggerCollider,
-                triggerCollider.transform.position,
-                triggerCollider.transform.rotation,
-                out _,
-                out float depth))
-            {
-                penetrationDepth = Mathf.Max(penetrationDepth, depth);
-                foundOverlap = true;
-            }
-        }
-
-        return foundOverlap;
-    }
-
-    internal bool IsOverlappingMacaroons(Tag1MacaroonChoiceItem candidate)
-    {
-        if (candidate == null || triggerCollider == null || !triggerCollider.enabled)
-            return false;
-
-        Physics.SyncTransforms();
-        Collider[] colliders = candidate.GetComponentsInChildren<Collider>(true);
-        foreach (Collider objectCollider in colliders)
-        {
-            if (objectCollider == null || !objectCollider.enabled ||
-                !objectCollider.gameObject.activeInHierarchy || objectCollider.isTrigger)
-                continue;
-
-            if (Physics.ComputePenetration(
-                objectCollider,
-                objectCollider.transform.position,
-                objectCollider.transform.rotation,
-                triggerCollider,
-                triggerCollider.transform.position,
-                triggerCollider.transform.rotation,
-                out _,
-                out _))
-                return true;
-        }
-
         return false;
     }
 
-    internal static IEnumerable<Tag1MacaroonChoiceZone> GetRegisteredZones()
-    {
-        return Registry;
-    }
+    internal bool IsOverlappingMacaroons(Tag1MacaroonChoiceItem candidate) => false;
 
-    private void UpdateMarker(bool visible, bool held, bool highlighted)
-    {
-        if (marker == null)
-            return;
-
-        if (!hasMarkerState || lastMarkerVisible != visible)
-        {
-            marker.SetActive(visible);
-            lastMarkerVisible = visible;
-            hasMarkerState = true;
-        }
-
-        if (lastHeld == held && lastHighlighted == highlighted)
-            return;
-
-        lastHeld = held;
-        lastHighlighted = highlighted;
-        if (markerBlock == null)
-            markerBlock = new MaterialPropertyBlock();
-        if (markerRenderers == null || markerRenderers.Length == 0)
-            CacheMarkerRenderers();
-
-        float blend = highlighted ? 0.62f : held ? 0.38f : 0.22f;
-        foreach (Renderer target in markerRenderers)
-        {
-            if (target == null)
-                continue;
-
-            target.GetPropertyBlock(markerBlock);
-            Color original = Color.white;
-            if (target.sharedMaterial != null)
-            {
-                if (target.sharedMaterial.HasProperty("_BaseColor"))
-                    original = target.sharedMaterial.GetColor("_BaseColor");
-                else if (target.sharedMaterial.HasProperty("_Color"))
-                    original = target.sharedMaterial.GetColor("_Color");
-            }
-
-            Color tint = Color.Lerp(original, markerTint, blend);
-            if (target.sharedMaterial != null && target.sharedMaterial.HasProperty("_BaseColor"))
-                markerBlock.SetColor("_BaseColor", tint);
-            else
-                markerBlock.SetColor("_Color", tint);
-
-            if (target.sharedMaterial != null && target.sharedMaterial.HasProperty("_EmissionColor"))
-                markerBlock.SetColor("_EmissionColor", markerTint * (highlighted ? 0.32f : held ? 0.16f : 0.04f));
-
-            target.SetPropertyBlock(markerBlock);
-        }
-    }
-
-    private void CacheMarkerRenderers()
-    {
-        markerRenderers = marker != null ? marker.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
-    }
+    internal static IEnumerable<Tag1MacaroonChoiceZone> GetRegisteredZones() => Registry;
 
     public static void DisableAll()
     {
-        for (int i = Registry.Count - 1; i >= 0; --i)
+        Tag1MacaroonChoiceZone[] zones = Registry.ToArray();
+        foreach (Tag1MacaroonChoiceZone zone in zones)
         {
-            Tag1MacaroonChoiceZone zone = Registry[i];
             if (zone == null)
-            {
-                Registry.RemoveAt(i);
                 continue;
-            }
 
-            if (zone.triggerCollider != null) zone.triggerCollider.enabled = false;
-            if (zone.marker != null) zone.marker.SetActive(false);
+            string zoneName = zone.gameObject.name;
+            if (zoneName != "Tag1_MacaroonTableTopSupport" &&
+                zoneName != "Tag1_MacaroonBurnZone" &&
+                zoneName != "Tag1_MacaroonHideZone")
+                continue;
+
+            Collider zoneCollider = zone.GetComponent<Collider>();
+            if (zoneCollider != null)
+                zoneCollider.enabled = false;
             zone.enabled = false;
         }
+
+        SetMarkerInactive("Tag1_MacaroonEatZone_Marker");
+        SetMarkerInactive("Tag1_MacaroonBurnZone_Marker");
+        SetMarkerInactive("Tag1_MacaroonHideZone_Marker");
+    }
+
+    private static void SetMarkerInactive(string markerName)
+    {
+        GameObject marker = GameObject.Find(markerName);
+        if (marker != null)
+            marker.SetActive(false);
     }
 
     public static MacaroonChoice ToChoice(ZoneKind value)

@@ -14,7 +14,6 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
     [SerializeField] private Tag1AudioCue audioCue;
     [SerializeField] private Transform visualRoot;
     [SerializeField] private Transform crumbsAnchor;
-    [SerializeField] private Collider tableSupportCollider;
 
     private Rigidbody body;
     private XRGrabInteractable grab;
@@ -23,13 +22,11 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
     private IXRSelectInteractor selectingInteractor;
     private int grabSequenceId;
     private bool resolved;
-    private bool shownForTask;
-    private bool hasBeenGrabbed;
     private bool wasHeldThisGrab;
 
     public event Action<Tag1MacaroonChoiceItem, IXRSelectInteractor, bool, int> Released;
 
-    public bool IsHeld => grab != null && grab.isSelected;
+    public bool IsHeld { get; private set; }
     public bool WasHeldThisGrab => wasHeldThisGrab;
     public IXRSelectInteractor SelectingInteractor => selectingInteractor;
     public int GrabSequenceId => grabSequenceId;
@@ -66,37 +63,9 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
         }
     }
 
-    private void Update()
-    {
-        if (resolved || state == null)
-            return;
-
-        if (grab != null && grab.isSelected)
-            return;
-
-        bool visible = state.IsChoiceStepActive;
-        if (visible == shownForTask)
-            return;
-
-        shownForTask = visible;
-        if (visualRoot != null) visualRoot.gameObject.SetActive(visible);
-        if (grab != null) grab.enabled = visible;
-        Tag1InteractableLabel label = GetComponent<Tag1InteractableLabel>();
-        if (label != null) label.enabled = visible;
-        foreach (Collider c in physicalColliders)
-            if (c != null && !c.isTrigger) c.enabled = visible;
-        if (body != null)
-        {
-            // This is a task-state transition only. While held, XRI alone controls
-            // the rigidbody; the global recovery service never moves selected items.
-            body.isKinematic = !visible;
-            body.useGravity = visible;
-        }
-    }
-
     public bool CompleteChoice(MacaroonChoice choice, string choiceId, Transform hideAnchor = null)
     {
-        if (resolved || state == null || IsHeld)
+        if (resolved || state == null || IsHeld && choice != MacaroonChoice.Hide)
             return false;
 
         if (choice == MacaroonChoice.Hide && hideAnchor == null)
@@ -130,17 +99,11 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     private void OnGrabbed(SelectEnterEventArgs args)
     {
+        IsHeld = true;
         selectingInteractor = args.interactorObject as IXRSelectInteractor;
         wasHeldThisGrab = selectingInteractor != null;
         grabSequenceId++;
         currentChoiceZone = null;
-
-        if (!hasBeenGrabbed)
-        {
-            hasBeenGrabbed = true;
-            if (tableSupportCollider != null)
-                tableSupportCollider.enabled = false;
-        }
 
         if (flow != null && flow.StepIndex == 4 && Tag1InteractionPrompt.Instance != null)
             Tag1InteractionPrompt.Instance.Show("Macaroons", "Choose what to do");
@@ -148,6 +111,7 @@ public sealed class Tag1MacaroonChoiceItem : MonoBehaviour, ITag1ActionSource
 
     private void OnReleased(SelectExitEventArgs args)
     {
+        IsHeld = false;
         IXRSelectInteractor releasedInteractor = args.interactorObject as IXRSelectInteractor;
         Released?.Invoke(this, releasedInteractor, args.isCanceled, grabSequenceId);
 
