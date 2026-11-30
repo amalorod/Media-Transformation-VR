@@ -356,9 +356,9 @@ public class Tag1FlowController : MonoBehaviour
                 break;
 
             case 10:
-                if (id == "Staub" || id == "Kartoffeln" || id == "Blumen" || id == "Kinderzimmer")
+                if (id == "Staub" || id == "tag1.chore.dust" || id == "Kartoffeln" || id == "Blumen" || id == "Kinderzimmer")
                 {
-                    chores.Add(id);
+                    chores.Add(id == "tag1.chore.dust" ? "Staub" : id);
                     if (chores.Count >= 2)
                         Complete("Zwei Hausarbeiten geschafft.");
                 }
