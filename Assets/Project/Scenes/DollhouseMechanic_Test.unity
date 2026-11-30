@@ -2680,14 +2680,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73110917}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 69, y: 0.22, z: -2.64}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1223633448}
   - {fileID: 1000035768}
-  m_Father: {fileID: 1532717924}
+  - {fileID: 482083849}
+  - {fileID: 1902452531}
+  m_Father: {fileID: 1964056195}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &76244400
 GameObject:
@@ -15079,6 +15081,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 19
+  visualRoot: {fileID: 0}
 --- !u!1 &418546591
 GameObject:
   m_ObjectHideFlags: 0
@@ -15761,6 +15764,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 19
+  visualRoot: {fileID: 0}
 --- !u!1 &439190890
 GameObject:
   m_ObjectHideFlags: 0
@@ -16980,12 +16984,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 482083848}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.28, y: 0.1, z: 0.12}
-  m_LocalScale: {x: 0.12, y: 0.12, z: 0.12}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.1799974, y: -0.535, z: -36.98}
+  m_LocalScale: {x: 0.120000005, y: 0.120000005, z: 0.120000005}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1302797682}
+  m_Father: {fileID: 73110918}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &482083850
 MeshRenderer:
@@ -21948,6 +21952,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 29
+  visualRoot: {fileID: 0}
 --- !u!1 &626208002
 GameObject:
   m_ObjectHideFlags: 0
@@ -23383,6 +23388,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 25
+  visualRoot: {fileID: 0}
 --- !u!1 &657613484
 GameObject:
   m_ObjectHideFlags: 0
@@ -26589,6 +26595,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 25
+  visualRoot: {fileID: 0}
 --- !u!1 &756177712
 GameObject:
   m_ObjectHideFlags: 0
@@ -30837,6 +30844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 25
+  visualRoot: {fileID: 0}
 --- !u!1 &892161742
 GameObject:
   m_ObjectHideFlags: 0
@@ -42147,6 +42155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 29
+  visualRoot: {fileID: 0}
 --- !u!1 &1217351609
 GameObject:
   m_ObjectHideFlags: 0
@@ -44825,8 +44834,6 @@ Transform:
   m_Children:
   - {fileID: 350362705}
   - {fileID: 536823398}
-  - {fileID: 482083849}
-  - {fileID: 1902452531}
   m_Father: {fileID: 835177610}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1302797683
@@ -52777,7 +52784,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1532717918}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -52862,7 +52869,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 835177610}
-  - {fileID: 73110918}
   m_Father: {fileID: 1964056195}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1532717925
@@ -53051,6 +53057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 10
+  visualRoot: {fileID: 835177609}
 --- !u!1 &1535888272
 GameObject:
   m_ObjectHideFlags: 0
@@ -64003,6 +64010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tag1ChoiceVisualGate
   flow: {fileID: 1392758721}
   visibleStep: 19
+  visualRoot: {fileID: 0}
 --- !u!1 &1881279639
 GameObject:
   m_ObjectHideFlags: 0
@@ -64898,12 +64906,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902452530}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.24, y: 0.02, z: -0.1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.9800158, y: -0.535, z: -36.98}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1302797682}
+  m_Father: {fileID: 73110918}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &1902452532
 MeshRenderer:
@@ -67183,6 +67191,7 @@ Transform:
   - {fileID: 1656845310}
   - {fileID: 1170230060}
   - {fileID: 1532717924}
+  - {fileID: 73110918}
   m_Father: {fileID: 22532728}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1966385730

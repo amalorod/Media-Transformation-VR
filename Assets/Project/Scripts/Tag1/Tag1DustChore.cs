@@ -31,15 +31,29 @@ public sealed class Tag1DustChore : MonoBehaviour
             duster.enabled = visible;
         if (dusterCollider != null)
             dusterCollider.enabled = visible;
+        if (!completed)
+        {
+            if (dustMoteA != null) dustMoteA.SetActive(visible);
+            if (dustMoteB != null) dustMoteB.SetActive(visible);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        TryComplete(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        TryComplete(other);
+    }
+
+    private void TryComplete(Collider other)
+    {
         if (completed || flow == null || flow.StepIndex != activeStep || duster == null || !duster.isSelected)
             return;
 
-        XRGrabInteractable enteringDuster = other.GetComponentInParent<XRGrabInteractable>();
-        if (enteringDuster != duster)
+        if (dusterCollider == null || (other != dusterCollider && !other.transform.IsChildOf(dusterCollider.transform)))
             return;
 
         completed = true;
