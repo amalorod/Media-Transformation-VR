@@ -34,6 +34,7 @@ public class Tag1FlowController : MonoBehaviour
     [SerializeField] private GameObject figureAnneMarie;
     [SerializeField] private GameObject armPart;
     [SerializeField] private GameObject kopfPart;
+    [SerializeField] private GameObject pocketWatch;
 
     [Header("Paket 3")]
     [SerializeField] private Transform torvaldPunkt;
@@ -148,6 +149,7 @@ public class Tag1FlowController : MonoBehaviour
     private int pianoProgress;
     private bool keyFound;
     private bool codeHintShown;
+    private bool pocketWatchFound;
     private bool ringWorn;
     private bool pianoSolved;
     private bool heistRunning;
@@ -170,6 +172,7 @@ public class Tag1FlowController : MonoBehaviour
     public string LindeChoice => lindeChoice;
     public bool KeyFound => keyFound;
     public bool CodeHintShown => codeHintShown;
+    public bool PocketWatchFound => pocketWatchFound;
     public bool RingWorn => ringWorn;
     public bool PianoSolved => pianoSolved;
     public bool HeistCaught => heistCaught;
@@ -388,6 +391,8 @@ public class Tag1FlowController : MonoBehaviour
                     codeInput += id.Substring(7);
                     if (codeInput == SafeCode)
                     {
+                        if (pocketWatch != null)
+                            pocketWatch.SetActive(true);
                         Complete("Innenbox geöffnet.");
                     }
                     else if (!SafeCode.StartsWith(codeInput))
@@ -395,12 +400,19 @@ public class Tag1FlowController : MonoBehaviour
                         codeInput = "";
                         Confirm("Falsche Eingabe. Die Zahlen werden zurückgesetzt.");
                     }
+                    else
+                    {
+                        Confirm("Code: " + codeInput);
+                    }
                 }
                 break;
 
             case 15:
-                if (id == "Taschenuhr")
+                if (id == "Taschenuhr" && !pocketWatchFound)
+                {
+                    pocketWatchFound = true;
                     Complete("Papas Taschenuhr genommen. Ticken aus der Erinnerung.");
+                }
                 break;
 
             case 16:
@@ -574,6 +586,8 @@ public class Tag1FlowController : MonoBehaviour
 
         if (objectiveCompleteTimer > 0f)
             objectiveDisplay.SetText("OBJECTIVE COMPLETE", objectiveCompletedText);
+        else if (stepIndex == 14)
+            objectiveDisplay.SetText("CODE ENTRY", EnglishTitles[stepIndex] + "\nCode: " + codeInput.PadRight(SafeCode.Length, '_'));
         else
             objectiveDisplay.SetText("OBJECTIVE", EnglishTitles[Mathf.Min(stepIndex, EnglishTitles.Length - 1)]);
     }

@@ -6908,9 +6908,7 @@ Transform:
   - {fileID: 1095511362}
   - {fileID: 362860464}
   - {fileID: 856031036}
-  - {fileID: 821593702}
-  - {fileID: 1926852447}
-  - {fileID: 832327231}
+  - {fileID: 2072991796}
   m_Father: {fileID: 22532728}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &175660336
@@ -20674,6 +20672,7 @@ GameObject:
   - component: {fileID: 584872818}
   - component: {fileID: 584872817}
   - component: {fileID: 584872823}
+  - component: {fileID: 584872824}
   m_Layer: 0
   m_Name: Code_Ziffer_9
   m_TagString: Untagged
@@ -20878,6 +20877,20 @@ MonoBehaviour:
   labelText: 9
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &584872824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584872816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e0711c441e8f3459666b6824447eef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1CodeDigitGate
+  flow: {fileID: 1392758721}
+  activeStep: 14
 --- !u!1 &584952114
 GameObject:
   m_ObjectHideFlags: 0
@@ -21447,7 +21460,6 @@ Transform:
   - {fileID: 1815361135}
   - {fileID: 1861756859}
   - {fileID: 1065652294}
-  - {fileID: 2072991796}
   - {fileID: 1467663347}
   - {fileID: 1797678461}
   m_Father: {fileID: 22532728}
@@ -22830,6 +22842,7 @@ GameObject:
   - component: {fileID: 647984696}
   - component: {fileID: 647984695}
   - component: {fileID: 647984701}
+  - component: {fileID: 647984702}
   m_Layer: 0
   m_Name: Code_Ziffer_0
   m_TagString: Untagged
@@ -23034,6 +23047,20 @@ MonoBehaviour:
   labelText: 0
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &647984702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647984694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e0711c441e8f3459666b6824447eef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1CodeDigitGate
+  flow: {fileID: 1392758721}
+  activeStep: 14
 --- !u!1 &651607941
 GameObject:
   m_ObjectHideFlags: 0
@@ -27762,6 +27789,7 @@ GameObject:
   - component: {fileID: 821593698}
   - component: {fileID: 821593697}
   - component: {fileID: 821593703}
+  - component: {fileID: 821593704}
   m_Layer: 0
   m_Name: Schublade_Arm
   m_TagString: Untagged
@@ -27776,7 +27804,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821593696}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
   m_Name: 
@@ -27943,13 +27971,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821593696}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 55, y: 0.6, z: 1.8}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2, y: 0.92, z: -0.55}
   m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 680752564}
-  m_Father: {fileID: 172793272}
+  m_Father: {fileID: 1454541624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &821593703
 MonoBehaviour:
@@ -27966,6 +27994,23 @@ MonoBehaviour:
   labelText: Arm Drawer
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &821593704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821593696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455ee0fd7c1c7a64b90b6247a02b1ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1OfficeSearchItem
+  flow: {fileID: 1392758721}
+  activeStep: 12
+  reportId: 
+  revealOnSelect: {fileID: 1123150574}
+  remainAvailableAfterSelect: 0
 --- !u!1 &825510548
 GameObject:
   m_ObjectHideFlags: 0
@@ -28769,6 +28814,7 @@ GameObject:
   - component: {fileID: 832327227}
   - component: {fileID: 832327226}
   - component: {fileID: 832327232}
+  - component: {fileID: 832327233}
   m_Layer: 0
   m_Name: Schublade_Schluessel
   m_TagString: Untagged
@@ -28783,7 +28829,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832327225}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
   m_Name: 
@@ -28950,13 +28996,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832327225}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 55, y: 0.6, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.5, y: 0.92, z: -0.55}
   m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2044397872}
-  m_Father: {fileID: 172793272}
+  m_Father: {fileID: 1454541624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &832327232
 MonoBehaviour:
@@ -28973,6 +29019,23 @@ MonoBehaviour:
   labelText: Key Drawer
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &832327233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832327225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455ee0fd7c1c7a64b90b6247a02b1ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1OfficeSearchItem
+  flow: {fileID: 1392758721}
+  activeStep: 12
+  reportId: Schluessel
+  revealOnSelect: {fileID: 0}
+  remainAvailableAfterSelect: 0
 --- !u!1 &835177609
 GameObject:
   m_ObjectHideFlags: 0
@@ -38006,6 +38069,7 @@ GameObject:
   - component: {fileID: 1123150578}
   - component: {fileID: 1123150577}
   - component: {fileID: 1123150576}
+  - component: {fileID: 1123150582}
   m_Layer: 0
   m_Name: Arm_Puppe_Teil
   m_TagString: Untagged
@@ -38021,13 +38085,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123150574}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 54.5, y: 0.6, z: 0.5}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2, y: 0.87, z: -0.2}
   m_LocalScale: {x: 0.2, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 721568944}
-  m_Father: {fileID: 1350023243}
+  m_Father: {fileID: 1454541624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1123150576
 MonoBehaviour:
@@ -38036,7 +38100,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123150574}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15d1221b2494cb744939b2f087fc0685, type: 3}
   m_Name: 
@@ -38277,6 +38341,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123150574}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1123150582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123150574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455ee0fd7c1c7a64b90b6247a02b1ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1OfficeSearchItem
+  flow: {fileID: 1392758721}
+  activeStep: 12
+  reportId: Arm
+  revealOnSelect: {fileID: 0}
+  remainAvailableAfterSelect: 1
 --- !u!1 &1126251743
 GameObject:
   m_ObjectHideFlags: 0
@@ -44022,7 +44103,6 @@ Transform:
   - {fileID: 472566481}
   - {fileID: 109213520}
   - {fileID: 1748596526}
-  - {fileID: 1267700790}
   - {fileID: 221155006}
   - {fileID: 316137990}
   m_Father: {fileID: 22532728}
@@ -44042,6 +44122,7 @@ GameObject:
   - component: {fileID: 1267700786}
   - component: {fileID: 1267700785}
   - component: {fileID: 1267700791}
+  - component: {fileID: 1267700792}
   m_Layer: 0
   m_Name: Papier_Rueckblende_B
   m_TagString: Untagged
@@ -44056,7 +44137,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1267700784}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
   m_Name: 
@@ -44223,13 +44304,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1267700784}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 55, y: 0.6, z: 2.6}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.5, y: 0.92, z: -0.2}
   m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1036325057}
-  m_Father: {fileID: 1256894014}
+  m_Father: {fileID: 1454541624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1267700791
 MonoBehaviour:
@@ -44246,6 +44327,23 @@ MonoBehaviour:
   labelText: Paper
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1267700792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267700784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455ee0fd7c1c7a64b90b6247a02b1ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1OfficeSearchItem
+  flow: {fileID: 1392758721}
+  activeStep: 12
+  reportId: Papier
+  revealOnSelect: {fileID: 0}
+  remainAvailableAfterSelect: 0
 --- !u!20 &1268316799 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 7917674758326848207, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
@@ -45901,6 +45999,7 @@ GameObject:
   - component: {fileID: 1340372214}
   - component: {fileID: 1340372216}
   - component: {fileID: 1340372215}
+  - component: {fileID: 1340372217}
   m_Layer: 0
   m_Name: Desk_Top
   m_TagString: Untagged
@@ -45980,6 +46079,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1340372213}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &1340372217
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340372213}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1345439896
 GameObject:
   m_ObjectHideFlags: 0
@@ -46193,7 +46313,6 @@ Transform:
   - {fileID: 1443112140}
   - {fileID: 169047333}
   - {fileID: 87356497}
-  - {fileID: 1123150575}
   - {fileID: 1248993637}
   - {fileID: 1853050327}
   - {fileID: 716557898}
@@ -47464,6 +47583,7 @@ MonoBehaviour:
   figureAnneMarie: {fileID: 1425676154}
   armPart: {fileID: 1123150574}
   kopfPart: {fileID: 1248993636}
+  pocketWatch: {fileID: 2072991789}
   torvaldPunkt: {fileID: 2129583264}
   bedroomModule: {fileID: 253172520}
   assemblyParts:
@@ -49009,6 +49129,7 @@ GameObject:
   - component: {fileID: 1446356792}
   - component: {fileID: 1446356791}
   - component: {fileID: 1446356797}
+  - component: {fileID: 1446356798}
   m_Layer: 0
   m_Name: Code_Ziffer_2
   m_TagString: Untagged
@@ -49213,6 +49334,20 @@ MonoBehaviour:
   labelText: 2
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1446356798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446356790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e0711c441e8f3459666b6824447eef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1CodeDigitGate
+  flow: {fileID: 1392758721}
+  activeStep: 14
 --- !u!1 &1446675682
 GameObject:
   m_ObjectHideFlags: 0
@@ -49993,6 +50128,11 @@ Transform:
   - {fileID: 1924132785}
   - {fileID: 1304192521}
   - {fileID: 1571936590}
+  - {fileID: 1926852447}
+  - {fileID: 832327231}
+  - {fileID: 821593702}
+  - {fileID: 1267700790}
+  - {fileID: 1123150575}
   m_Father: {fileID: 157283655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1454664340
@@ -65838,6 +65978,7 @@ GameObject:
   - component: {fileID: 1926852443}
   - component: {fileID: 1926852442}
   - component: {fileID: 1926852448}
+  - component: {fileID: 1926852449}
   m_Layer: 0
   m_Name: Schublade_Bankunterlagen
   m_TagString: Untagged
@@ -65852,7 +65993,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1926852441}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17d82e2d671d8714da693a10b47b6efb, type: 3}
   m_Name: 
@@ -66019,13 +66160,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1926852441}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 55, y: 0.6, z: 0.2}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3, y: 0.92, z: -0.55}
   m_LocalScale: {x: 0.3, y: 0.2, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 303996024}
-  m_Father: {fileID: 172793272}
+  m_Father: {fileID: 1454541624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1926852448
 MonoBehaviour:
@@ -66042,6 +66183,23 @@ MonoBehaviour:
   labelText: Bank Papers
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
+--- !u!114 &1926852449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926852441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455ee0fd7c1c7a64b90b6247a02b1ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1OfficeSearchItem
+  flow: {fileID: 1392758721}
+  activeStep: 12
+  reportId: Bankunterlagen
+  revealOnSelect: {fileID: 0}
+  remainAvailableAfterSelect: 0
 --- !u!1 &1929181781
 GameObject:
   m_ObjectHideFlags: 0
@@ -70293,7 +70451,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2072991790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70551,12 +70709,12 @@ Transform:
   m_GameObject: {fileID: 2072991789}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 60, y: 0.9, z: -10.5}
+  m_LocalPosition: {x: 60.27, y: 0.1, z: -9.6}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1328388106}
-  m_Father: {fileID: 614806515}
+  m_Father: {fileID: 172793272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2072991797
 MonoBehaviour:
