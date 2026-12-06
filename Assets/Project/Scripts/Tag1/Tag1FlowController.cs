@@ -588,6 +588,8 @@ public class Tag1FlowController : MonoBehaviour
             objectiveDisplay.SetText("OBJECTIVE COMPLETE", objectiveCompletedText);
         else if (stepIndex == 14)
             objectiveDisplay.SetText("CODE ENTRY", EnglishTitles[stepIndex] + "\nCode: " + codeInput.PadRight(SafeCode.Length, '_'));
+        else if (stepIndex == 16)
+            objectiveDisplay.SetText("OBJECTIVE", EnglishTitles[stepIndex] + "\nOrder: 1 → 3 → 2\nProgress: " + pianoProgress + "/" + PianoOrder.Length);
         else
             objectiveDisplay.SetText("OBJECTIVE", EnglishTitles[Mathf.Min(stepIndex, EnglishTitles.Length - 1)]);
     }
