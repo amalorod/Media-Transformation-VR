@@ -10,6 +10,7 @@ public sealed class Tag1DustChore : MonoBehaviour
     [SerializeField] private Collider dusterCollider;
     [SerializeField] private GameObject dustMoteA;
     [SerializeField] private GameObject dustMoteB;
+    [SerializeField] private GameObject greyCube;
     [SerializeField] private string choiceId = "tag1.chore.dust";
     [SerializeField] private int activeStep = 10;
 
@@ -20,6 +21,11 @@ public sealed class Tag1DustChore : MonoBehaviour
     {
         trigger = GetComponent<BoxCollider>();
         trigger.isTrigger = true;
+
+        // Der Duster behält seinen Collider dauerhaft aktiv. Ohne aktiven Collider fällt sein
+        // Rigidbody durch den Boden, lange bevor der Chore-Schritt erreicht wird.
+        if (dusterCollider != null)
+            dusterCollider.enabled = true;
     }
 
     private void Update()
@@ -27,14 +33,14 @@ public sealed class Tag1DustChore : MonoBehaviour
         bool visible = flow != null && flow.StepIndex == activeStep;
         if (trigger != null)
             trigger.enabled = visible && !completed;
+        // Nur die Greifbarkeit hängt am Schritt, nicht die Physik des Dusters.
         if (duster != null)
             duster.enabled = visible;
-        if (dusterCollider != null)
-            dusterCollider.enabled = visible;
         if (!completed)
         {
             if (dustMoteA != null) dustMoteA.SetActive(visible);
             if (dustMoteB != null) dustMoteB.SetActive(visible);
+            if (greyCube != null) greyCube.SetActive(visible);
         }
     }
 
@@ -59,6 +65,7 @@ public sealed class Tag1DustChore : MonoBehaviour
         completed = true;
         if (dustMoteA != null) dustMoteA.SetActive(false);
         if (dustMoteB != null) dustMoteB.SetActive(false);
+        if (greyCube != null) greyCube.SetActive(false);
         flow.Report(choiceId);
     }
 }
