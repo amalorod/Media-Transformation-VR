@@ -112,3 +112,13 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# AI Agents, Prompts & lokaler Kontext
+.claude/
+.gemini/
+LocalProjectContext/
+AGENTS.md
+CLAUDE.md
+
+# VS Code Einstellungen
+.vscode/
