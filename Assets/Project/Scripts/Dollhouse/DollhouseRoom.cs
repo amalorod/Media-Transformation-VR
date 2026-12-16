@@ -27,6 +27,7 @@ public class DollhouseRoom : MonoBehaviour
     [Header("Fester Story-Slot")]
     [SerializeField] private DollhouseRoomSlotType requiredSlotType = DollhouseRoomSlotType.None;
     [SerializeField] private Transform moduleSnapAnchor;
+    [SerializeField] private bool useFixedSlotPlacement;
 
     [Header("Magnetic Snap")]
     [FormerlySerializedAs("snapDistance")]
@@ -308,21 +309,27 @@ public class DollhouseRoom : MonoBehaviour
         Vector3 anchorOffset = Vector3.Scale(moduleSnapAnchor.localPosition, transform.localScale);
         Vector3 targetRootPosition = slot.SnapTransform.position - targetRotation * anchorOffset;
         GetSnappedYRotation(targetRotation, out float yRotation);
-        if (!grid.TryGetGridCoordinates(
-                targetRootPosition,
-                width,
-                depth,
-                yRotation,
-                out int startX,
-                out int startZ) ||
-            startX != slot.GridX ||
-            startZ != slot.GridZ)
+        // Office keeps its existing fixed-slot behavior; other modules opt in per instance.
+        bool fixedSlotPlacement =
+            requiredSlotType == DollhouseRoomSlotType.Office || useFixedSlotPlacement;
+        int startX = slot.GridX;
+        int startZ = slot.GridZ;
+        if (!fixedSlotPlacement &&
+            (!grid.TryGetGridCoordinates(
+                 targetRootPosition,
+                 width,
+                 depth,
+                 yRotation,
+                 out startX,
+                 out startZ) ||
+             startX != slot.GridX ||
+             startZ != slot.GridZ))
         {
             return false;
         }
 
         grid.ClearRoom(this);
-        if (!grid.CanPlaceRoom(this, startX, startZ, yRotation) ||
+        if ((!fixedSlotPlacement && !grid.CanPlaceRoom(this, startX, startZ, yRotation)) ||
             !slot.TryOccupy(this))
         {
             return false;
@@ -336,11 +343,63 @@ public class DollhouseRoom : MonoBehaviour
         // Sockets werden auf denselben sichtbaren Türanker gelegt.
         AlignDoorSocketsToGridEdges();
         AttachToBoard();
+        if (fixedSlotPlacement)
+            AlignVisualRootToBoardSurface();
         HasValidPlacementPreview = false;
 
         CheckDoorConnections();
-        UpdateWorldRoom();
+        if (fixedSlotPlacement)
+        {
+            // The walkable room already has its authored world pose. Placement only unlocks it.
+            if (worldRoom != null)
+                worldRoom.gameObject.SetActive(true);
+        }
+        else
+        {
+            UpdateWorldRoom();
+        }
         return true;
+    }
+
+    private void AlignVisualRootToBoardSurface()
+    {
+        if (grid == null || grid.transform.parent == null)
+            return;
+
+        Transform visualRoot = transform.Find("VisualRoot");
+        Transform boardSurface = grid.transform.parent.Find("BoardVisual");
+        BoxCollider surfaceCollider = boardSurface != null
+            ? boardSurface.GetComponent<BoxCollider>()
+            : null;
+        if (visualRoot == null || surfaceCollider == null)
+            return;
+
+        float boardTop = surfaceCollider.center.y + surfaceCollider.size.y * 0.5f;
+        float lowestVisiblePoint = float.PositiveInfinity;
+        foreach (Renderer renderer in visualRoot.GetComponentsInChildren<Renderer>(true))
+        {
+            if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy)
+                continue;
+
+            Bounds bounds = renderer.localBounds;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                Vector3 localPoint = new Vector3(
+                    (corner & 1) == 0 ? bounds.min.x : bounds.max.x,
+                    (corner & 2) == 0 ? bounds.min.y : bounds.max.y,
+                    (corner & 4) == 0 ? bounds.min.z : bounds.max.z);
+                Vector3 boardPoint = boardSurface.InverseTransformPoint(
+                    renderer.transform.TransformPoint(localPoint));
+                lowestVisiblePoint = Mathf.Min(lowestVisiblePoint, boardPoint.y);
+            }
+        }
+
+        if (float.IsPositiveInfinity(lowestVisiblePoint))
+            return;
+
+        float lift = boardTop + 0.001f - lowestVisiblePoint;
+        float boardVerticalScale = boardSurface.TransformVector(Vector3.up).magnitude;
+        visualRoot.position += boardSurface.up * lift * boardVerticalScale;
     }
 
     private void SnapUprightAndQuantizeRotation()

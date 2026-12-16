@@ -173,9 +173,12 @@ public class Tag1DialoguePresenter : MonoBehaviour
             return;
         }
 
-        SetObjectiveSuppressed(true);
         SetDialogCanvasVisible(true);
-        if (!TryDisplay(speaker, line, cueId))
+        bool displayed = TryDisplay(speaker, line, cueId);
+        SetObjectiveSuppressed(displayed);
+        if (!displayed)
+            SetDialogCanvasVisible(false);
+        if (!displayed)
             Debug.Log($"[Tag1DialoguePresenter] {speaker}: {line} (cue '{cueId}')", this);
 
         if (hideRoutine != null)
@@ -203,9 +206,12 @@ public class Tag1DialoguePresenter : MonoBehaviour
                 Tag1AudioCue.PlayCue(cueId);
         }
 
-        SetObjectiveSuppressed(true);
         SetDialogCanvasVisible(true);
-        if (!TryDisplay(speaker, line, cueId))
+        bool displayed = TryDisplay(speaker, line, cueId);
+        SetObjectiveSuppressed(displayed);
+        if (!displayed)
+            SetDialogCanvasVisible(false);
+        if (!displayed)
             Debug.Log($"[Tag1DialoguePresenter] {speaker}: {line} (cue '{cueId}')", this);
     }
 

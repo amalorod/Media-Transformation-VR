@@ -60,10 +60,10 @@ public class Tag1FlowController : MonoBehaviour
         "Büro-Modul auf dem Mini-Haus einsetzen",                                // 2
         "Torvald-Puppe ins Büro-Modul stellen",                                  // 3
         "Makronen: Entscheidung treffen (Essen / Verbrennen / Verstecken)",      // 4
-        "Kinderzimmer-Modul einsetzen",                                          // 5
+        "Schlafzimmer-Modul einsetzen",                                          // 5
         "Paket 1 abgeschlossen (Zwischenstand)",                                 // 6
         "Küche freischalten: Küchen-Modul auf dem Mini-Haus einsetzen",          // 7
-        "Bob-Puppe ins Kinderzimmer-Modul stellen",                              // 8
+        "Bob-Puppe ins Schlafzimmer-Modul stellen",                              // 8
         "Beine-Teil aus dem Schaukelpferd nehmen",                               // 9
         "Zwei Hausarbeiten erledigen (Staub, Kartoffeln, Blumen, Kinderzimmer)", // 10
         "Torvald-Puppe in die Küche stellen (Büro-Heist beginnt)",               // 11
@@ -100,10 +100,10 @@ public class Tag1FlowController : MonoBehaviour
         "Place the office module on the mini house",               // 2
         "Put the Torvald doll into the office module",             // 3
         "Eat, burn, or hide the macaroons",                         // 4
-        "Place the children's room module",                        // 5
+        "Place the bedroom module",                                // 5
         "Part 1 complete: the house is ready",                     // 6
         "Place the kitchen module on the mini house",              // 7
-        "Put the Bob doll into the children's room module",        // 8
+        "Put the Bob doll into the bedroom module",                // 8
         "Take the leg piece from the rocking horse",               // 9
         "Do two chores: dust, potatoes, flowers, tidy the nursery", // 10
         "Put the Torvald doll into the kitchen (heist starts)",    // 11
@@ -236,14 +236,17 @@ public class Tag1FlowController : MonoBehaviour
 
             case 3:
                 if (officeModule != null && officeModule.IsPlacedOnGrid &&
-                    torvaldPuppetSocket != null && torvaldPuppetSocket.Occupied &&
-                    dialogueController != null)
-                    dialogueController.TryStartGreeting(this, officeModule, torvaldPuppetSocket);
+                    torvaldPuppetSocket != null && torvaldPuppetSocket.Occupied)
+                {
+                    if (dialogueController != null)
+                        dialogueController.TryStartGreeting(this, officeModule, torvaldPuppetSocket);
+                    Complete("Torvald-Puppe im Miniaturbüro platziert.");
+                }
                 break;
 
             case 5:
                 if (childrenModule != null && childrenModule.IsPlacedOnGrid)
-                    Complete("Kinderzimmer-Modul eingesetzt.");
+                    Complete("Schlafzimmer-Modul eingesetzt.");
                 break;
 
             case 6:
@@ -261,7 +264,7 @@ public class Tag1FlowController : MonoBehaviour
                 if (Near(bobPuppet, childrenModule != null ? childrenModule.transform : null, puppetDistance))
                 {
                     if (figureBob != null) figureBob.SetActive(true);
-                    Complete("Bob im Kinderzimmer: \"Mama? Anne-Marie was holding my hand... Is it already Christmas?\"");
+                    Complete("Bob im Schlafzimmer: \"Mama? Anne-Marie was holding my hand... Is it already Christmas?\"");
                 }
                 break;
 

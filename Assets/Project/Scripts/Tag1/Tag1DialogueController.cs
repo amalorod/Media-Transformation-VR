@@ -61,7 +61,8 @@ public sealed class Tag1DialogueController : MonoBehaviour
     public bool GreetingStarted => greetingStarted;
     public bool GreetingCompleted => greetingCompleted;
     public string SelectedChoiceId => selectedChoiceId;
-    public bool BlocksGameplay => greetingStarted && !greetingCompleted;
+    public bool BlocksGameplay => greetingStarted && !greetingCompleted &&
+                                  activeFlow != null && activeFlow.StepIndex == 3;
     public IReadOnlyList<Tag1DialogueNode> DialogueNodes => dialogueNodes;
 
     private void Awake()

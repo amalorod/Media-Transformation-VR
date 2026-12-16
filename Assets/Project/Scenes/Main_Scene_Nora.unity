@@ -688,7 +688,7 @@ GameObject:
   - component: {fileID: 10142305}
   - component: {fileID: 10142304}
   m_Layer: 0
-  m_Name: Children_DoorBlocker
+  m_Name: Bedroom_DoorBlocker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2989,7 +2989,7 @@ Transform:
   m_GameObject: {fileID: 88288769}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.008499, y: 0, z: -0.088739}
+  m_LocalPosition: {x: 0.008499, y: -0.146, z: -0.088739}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8878,8 +8878,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238092788}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0045, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.56799185, y: -0.00000018975697, z: -0.6679881}
   m_LocalScale: {x: 0.092, y: 0.0015, z: 0.046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9243,7 +9243,7 @@ GameObject:
   - component: {fileID: 253172520}
   - component: {fileID: 253172525}
   m_Layer: 0
-  m_Name: WC_Module
+  m_Name: Bathroom_Module
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9256,7 +9256,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253172519}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b8c232227a592b4ba1cfde188aac2b6, type: 3}
   m_Name: 
@@ -9265,8 +9265,9 @@ MonoBehaviour:
   grabInteractable: {fileID: 0}
   width: 1
   depth: 1
-  requiredSlotType: 4
+  requiredSlotType: 0
   moduleSnapAnchor: {fileID: 1480986283}
+  useFixedSlotPlacement: 0
   doorSnapDistance: 0.4
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
@@ -9291,7 +9292,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253172519}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
@@ -13037,6 +13038,7 @@ MonoBehaviour:
   depth: 1
   requiredSlotType: 1
   moduleSnapAnchor: {fileID: 57482853}
+  useFixedSlotPlacement: 0
   doorSnapDistance: 0.4
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
@@ -17025,7 +17027,7 @@ GameObject:
   - component: {fileID: 537957086}
   - component: {fileID: 537957087}
   m_Layer: 0
-  m_Name: DoorSocket_ChildrenRoom
+  m_Name: DoorSocket_Bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25264,7 +25266,7 @@ Transform:
   m_GameObject: {fileID: 777763439}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.182, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28807,7 +28809,7 @@ Transform:
   m_GameObject: {fileID: 887316796}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.016, y: -0, z: -0.042}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29955,7 +29957,7 @@ GameObject:
   - component: {fileID: 936804839}
   - component: {fileID: 936804840}
   m_Layer: 0
-  m_Name: DoorSocket_Bedroom
+  m_Name: DoorSocket_WC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31715,8 +31717,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1004548359}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0045, z: 0}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: -0.00000032036772, y: 0.00036189647, z: 0.00006443263}
   m_LocalScale: {x: 0.046, y: 0.0015, z: 0.046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34466,7 +34468,7 @@ GameObject:
   - component: {fileID: 1091669290}
   - component: {fileID: 1091669291}
   m_Layer: 0
-  m_Name: RoomSlot_ChildrenRoom
+  m_Name: RoomSlot_Bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34501,8 +34503,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 374dea5c04fdcba43902be9fd013bc8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoomSlot
-  slotId: RoomSlot_ChildrenRoom
-  slotType: 2
+  slotId: RoomSlot_Bedroom
+  slotType: 4
   floorIndex: 0
   snapRadius: 0.4
   snapTransform: {fileID: 1776597281}
@@ -36055,7 +36057,7 @@ GameObject:
   - component: {fileID: 1132150221}
   - component: {fileID: 1132150226}
   m_Layer: 0
-  m_Name: ChildrenRoom_Module
+  m_Name: Bedroom_Module
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36077,8 +36079,9 @@ MonoBehaviour:
   grabInteractable: {fileID: 0}
   width: 1
   depth: 1
-  requiredSlotType: 2
+  requiredSlotType: 4
   moduleSnapAnchor: {fileID: 486388900}
+  useFixedSlotPlacement: 1
   doorSnapDistance: 0.4
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
@@ -37764,7 +37767,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1172044796}
   m_Layer: 0
-  m_Name: Connection_ChildrenRoom
+  m_Name: Connection_Bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38772,7 +38775,7 @@ GameObject:
   - component: {fileID: 1203906810}
   - component: {fileID: 1203906811}
   m_Layer: 0
-  m_Name: Children_Access
+  m_Name: BedroomAccess
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42203,6 +42206,7 @@ MonoBehaviour:
   depth: 1
   requiredSlotType: 0
   moduleSnapAnchor: {fileID: 0}
+  useFixedSlotPlacement: 0
   doorSnapDistance: 0.4
   isPlayerCurrentRoom: 1
   lockWhenPlayerInside: 1
@@ -42571,7 +42575,7 @@ Transform:
   m_GameObject: {fileID: 1295717973}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.174, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -43429,7 +43433,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1335720737}
   m_Layer: 0
-  m_Name: ChildrenRoom
+  m_Name: Bedroom_WorldRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45101,7 +45105,7 @@ MonoBehaviour:
   kopfPart: {fileID: 1248993636}
   pocketWatch: {fileID: 2072991789}
   torvaldPunkt: {fileID: 2129583264}
-  bedroomModule: {fileID: 253172520}
+  bedroomModule: {fileID: 1132150221}
   assemblyParts:
   - {fileID: 1123150575}
   - {fileID: 1248993637}
@@ -45430,13 +45434,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1400094024}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 374dea5c04fdcba43902be9fd013bc8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoomSlot
-  slotId: RoomSlot_Bedroom
-  slotType: 4
+  slotId: RoomSlot_WC
+  slotType: 0
   floorIndex: 0
   snapRadius: 0.4
   snapTransform: {fileID: 1470171668}
@@ -47151,6 +47155,7 @@ MonoBehaviour:
   depth: 1
   requiredSlotType: 3
   moduleSnapAnchor: {fileID: 1274549411}
+  useFixedSlotPlacement: 1
   doorSnapDistance: 0.4
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
@@ -53741,7 +53746,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1642973086}
   m_Layer: 0
-  m_Name: WorldDoorSocket_Children
+  m_Name: WorldDoorSocket_Bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53787,7 +53792,7 @@ Transform:
   m_GameObject: {fileID: 1643605147}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -56663,7 +56668,7 @@ Transform:
   m_GameObject: {fileID: 1757255617}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.251984, y: 0.001639, z: 0.532}
+  m_LocalPosition: {x: 0.416, y: 0.002, z: -0.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -64190,8 +64195,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1966385730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0045, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.000018998986, y: 0.000358326, z: 0.000034332275}
   m_LocalScale: {x: 0.046, y: 0.0015, z: 0.046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -64866,7 +64871,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1987898313}
   m_Layer: 0
-  m_Name: Connection_WCUnten
+  m_Name: Connection_WC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65963,7 +65968,7 @@ Transform:
   m_GameObject: {fileID: 2039653047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.02, y: 0.116, z: 0.24}
+  m_LocalPosition: {x: -0.019788, y: 0.127785, z: 0.205226}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -65984,7 +65989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DollhousePuppetSocket
   acceptedPuppet: {fileID: 1621847543}
   targetScaleFactor: 0.25
-  snapRadius: 0.16
+  snapRadius: 0.17
   markerRenderer: {fileID: 987207293}
   idleColor: {r: 1, g: 0.68, b: 0.16, a: 1}
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
@@ -67897,7 +67902,7 @@ Transform:
   m_GameObject: {fileID: 2119665245}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0045, z: 0}
+  m_LocalPosition: {x: -0.005, y: -0.0109, z: -0}
   m_LocalScale: {x: 0.046, y: 0.0015, z: 0.046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67910,7 +67915,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2119665245}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
