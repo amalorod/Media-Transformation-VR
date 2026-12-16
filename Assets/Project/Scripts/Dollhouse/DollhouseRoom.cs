@@ -27,7 +27,7 @@ public class DollhouseRoom : MonoBehaviour
     [Header("Fester Story-Slot")]
     [SerializeField] private DollhouseRoomSlotType requiredSlotType = DollhouseRoomSlotType.None;
     [SerializeField] private Transform moduleSnapAnchor;
-    [SerializeField] private bool useFixedSlotPlacement;
+    [SerializeField] private DollhouseRoomSlot placementSlot;
 
     [Header("Magnetic Snap")]
     [FormerlySerializedAs("snapDistance")]
@@ -75,6 +75,7 @@ public class DollhouseRoom : MonoBehaviour
     private Rigidbody roomRigidbody;
     private bool isPlacedOnGrid = false;
     private bool hasWarnedMissingWorldFloorReference = false;
+    private Transform unplacedParent;
     private Vector3 placementPreviewPosition;
     private Quaternion placementPreviewRotation;
 
@@ -83,6 +84,8 @@ public class DollhouseRoom : MonoBehaviour
     public int FloorIndex => floorIndex;
     public DollhouseRoomSlotType RequiredSlotType => requiredSlotType;
     public Transform ModuleSnapAnchor => moduleSnapAnchor;
+    public DollhouseRoomSlot PlacementSlot => placementSlot;
+    public bool UsesAssignedSlotPlacement => requiredSlotType != DollhouseRoomSlotType.None;
     public Vector3 ModuleSnapAnchorPosition => moduleSnapAnchor != null ? moduleSnapAnchor.position : transform.position;
     public bool IsPlacedOnGrid => isPlacedOnGrid;
     public bool IsPlayerCurrentRoom => isPlayerCurrentRoom;
@@ -92,6 +95,7 @@ public class DollhouseRoom : MonoBehaviour
 
     private void Awake()
     {
+        unplacedParent = transform.parent;
         roomCollider = GetComponent<Collider>();
         roomRigidbody = GetComponent<Rigidbody>();
 
@@ -110,20 +114,20 @@ public class DollhouseRoom : MonoBehaviour
 
     private void Start()
     {
-        SnapUprightAndQuantizeRotation();
-        if (requiredSlotType == DollhouseRoomSlotType.None)
-        {
-            TryPlaceOnGridOrTable();
-        }
-        else
+        if (UsesAssignedSlotPlacement)
         {
             if (grid != null)
                 grid.ClearRoom(this);
+
             isPlacedOnGrid = false;
             if (worldRoom != null)
                 worldRoom.gameObject.SetActive(false);
             SetOffGridPhysics();
+            return;
         }
+
+        SnapUprightAndQuantizeRotation();
+        TryPlaceOnGridOrTable();
         CheckDoorConnections();
         UpdateWorldRoom();
     }
@@ -192,12 +196,17 @@ public class DollhouseRoom : MonoBehaviour
 
     private void OnGrabbed(SelectEnterEventArgs args)
     {
-        if (requiredSlotType != DollhouseRoomSlotType.None)
+        if (UsesAssignedSlotPlacement)
         {
-            DollhouseRoomSlot.ReleaseOccupiedSlot(this);
+            if (placementSlot != null)
+                placementSlot.Release(this);
             DollhouseRoomSlot.SetHeldModule(this);
             if (worldRoom != null)
                 worldRoom.gameObject.SetActive(false);
+
+            if (grid != null)
+                grid.ClearRoom(this);
+            isPlacedOnGrid = false;
         }
 
         // XRGrabInteractable switches the Rigidbody to its configured movement type.
@@ -210,14 +219,15 @@ public class DollhouseRoom : MonoBehaviour
             isPlacedOnGrid = false;
         }
 
-        CheckDoorConnections();
+        if (!UsesAssignedSlotPlacement)
+            CheckDoorConnections();
     }
 
     private void OnReleased(SelectExitEventArgs args)
     {
-        if (requiredSlotType != DollhouseRoomSlotType.None)
+        if (UsesAssignedSlotPlacement)
         {
-            ReleaseToRequiredSlot();
+            ReleaseToAssignedSlot();
             return;
         }
 
@@ -263,143 +273,22 @@ public class DollhouseRoom : MonoBehaviour
         UpdateWorldRoom();
     }
 
-    private void ReleaseToRequiredSlot()
+    private void ReleaseToAssignedSlot()
     {
-        DollhouseRoomSlot slot = DollhouseRoomSlot.FindCompatibleSlot(this, ModuleSnapAnchorPosition);
-        if (slot != null && TryPlaceInSlot(slot, true))
+        if (TryPlaceOnAssignedSlot())
         {
             DollhouseRoomSlot.ClearHeldModule(this);
             return;
         }
 
-        if (grid != null)
-            grid.ClearRoom(this);
-
         isPlacedOnGrid = false;
-        if (grid != null && grid.transform.parent != null &&
-            transform.parent == grid.transform.parent)
-        {
-            DetachFromBoard();
-        }
-
         if (worldRoom != null)
             worldRoom.gameObject.SetActive(false);
 
+        RestoreUnplacedParent();
         SetOffGridPhysics();
-        CheckDoorConnections();
-        DollhouseRoomSlot.ClearHeldModule(this);
-    }
-
-    private bool TryPlaceInSlot(DollhouseRoomSlot slot, bool requireSnapDistance)
-    {
-        if (slot == null ||
-            grid == null ||
-            moduleSnapAnchor == null ||
-            !slot.Matches(this) ||
-            slot.Grid != grid ||
-            !slot.IsAvailableFor(this) ||
-            (requireSnapDistance && !slot.IsWithinSnapRadius(ModuleSnapAnchorPosition)))
-        {
-            return false;
-        }
-
-        // Solve the technical root pose from the visible opening anchors.
-        Quaternion targetRotation = slot.SnapTransform.rotation *
-                                    Quaternion.Inverse(moduleSnapAnchor.localRotation);
-        Vector3 anchorOffset = Vector3.Scale(moduleSnapAnchor.localPosition, transform.localScale);
-        Vector3 targetRootPosition = slot.SnapTransform.position - targetRotation * anchorOffset;
-        GetSnappedYRotation(targetRotation, out float yRotation);
-        // Office keeps its existing fixed-slot behavior; other modules opt in per instance.
-        bool fixedSlotPlacement =
-            requiredSlotType == DollhouseRoomSlotType.Office || useFixedSlotPlacement;
-        int startX = slot.GridX;
-        int startZ = slot.GridZ;
-        if (!fixedSlotPlacement &&
-            (!grid.TryGetGridCoordinates(
-                 targetRootPosition,
-                 width,
-                 depth,
-                 yRotation,
-                 out startX,
-                 out startZ) ||
-             startX != slot.GridX ||
-             startZ != slot.GridZ))
-        {
-            return false;
-        }
-
-        grid.ClearRoom(this);
-        if ((!fixedSlotPlacement && !grid.CanPlaceRoom(this, startX, startZ, yRotation)) ||
-            !slot.TryOccupy(this))
-        {
-            return false;
-        }
-
-        transform.SetPositionAndRotation(targetRootPosition, targetRotation);
-        grid.OccupyRoom(this, startX, startZ, yRotation);
-        SetGridPhysics();
-        isPlacedOnGrid = true;
-
-        // Sockets werden auf denselben sichtbaren Türanker gelegt.
-        AlignDoorSocketsToGridEdges();
-        AttachToBoard();
-        if (fixedSlotPlacement)
-            AlignVisualRootToBoardSurface();
         HasValidPlacementPreview = false;
-
-        CheckDoorConnections();
-        if (fixedSlotPlacement)
-        {
-            // The walkable room already has its authored world pose. Placement only unlocks it.
-            if (worldRoom != null)
-                worldRoom.gameObject.SetActive(true);
-        }
-        else
-        {
-            UpdateWorldRoom();
-        }
-        return true;
-    }
-
-    private void AlignVisualRootToBoardSurface()
-    {
-        if (grid == null || grid.transform.parent == null)
-            return;
-
-        Transform visualRoot = transform.Find("VisualRoot");
-        Transform boardSurface = grid.transform.parent.Find("BoardVisual");
-        BoxCollider surfaceCollider = boardSurface != null
-            ? boardSurface.GetComponent<BoxCollider>()
-            : null;
-        if (visualRoot == null || surfaceCollider == null)
-            return;
-
-        float boardTop = surfaceCollider.center.y + surfaceCollider.size.y * 0.5f;
-        float lowestVisiblePoint = float.PositiveInfinity;
-        foreach (Renderer renderer in visualRoot.GetComponentsInChildren<Renderer>(true))
-        {
-            if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy)
-                continue;
-
-            Bounds bounds = renderer.localBounds;
-            for (int corner = 0; corner < 8; corner++)
-            {
-                Vector3 localPoint = new Vector3(
-                    (corner & 1) == 0 ? bounds.min.x : bounds.max.x,
-                    (corner & 2) == 0 ? bounds.min.y : bounds.max.y,
-                    (corner & 4) == 0 ? bounds.min.z : bounds.max.z);
-                Vector3 boardPoint = boardSurface.InverseTransformPoint(
-                    renderer.transform.TransformPoint(localPoint));
-                lowestVisiblePoint = Mathf.Min(lowestVisiblePoint, boardPoint.y);
-            }
-        }
-
-        if (float.IsPositiveInfinity(lowestVisiblePoint))
-            return;
-
-        float lift = boardTop + 0.001f - lowestVisiblePoint;
-        float boardVerticalScale = boardSurface.TransformVector(Vector3.up).magnitude;
-        visualRoot.position += boardSurface.up * lift * boardVerticalScale;
+        DollhouseRoomSlot.ClearHeldModule(this);
     }
 
     private void SnapUprightAndQuantizeRotation()
@@ -454,6 +343,16 @@ public class DollhouseRoom : MonoBehaviour
 
     private void UpdatePlacementPreview()
     {
+        if (UsesAssignedSlotPlacement)
+        {
+            HasValidPlacementPreview = CanPlaceOnAssignedSlot(placementSlot) &&
+                TryCalculateAssignedRootPose(
+                    placementSlot.SnapTransform,
+                    out placementPreviewPosition,
+                    out placementPreviewRotation);
+            return;
+        }
+
         HasValidPlacementPreview = IsInsideGrid() && TryGetPlacementTarget(
             transform.position,
             out placementPreviewPosition,
@@ -517,6 +416,88 @@ public class DollhouseRoom : MonoBehaviour
             yRotation,
             roomBottomOffset);
         return true;
+    }
+
+    /// <summary>
+    /// Shared validity test for the assigned-slot preview and release path.
+    /// A story module never searches for another slot and never falls back to grid placement.
+    /// </summary>
+    public bool CanPlaceOnAssignedSlot(DollhouseRoomSlot slot)
+    {
+        return UsesAssignedSlotPlacement &&
+               slot != null &&
+               slot == placementSlot &&
+               moduleSnapAnchor != null &&
+               slot.HasSnapTransform &&
+               slot.Matches(this) &&
+               slot.IsAvailableFor(this) &&
+               slot.IsWithinSnapRadius(moduleSnapAnchor.position);
+    }
+
+    /// <summary>Solves the module root pose that makes its ModuleSnapAnchor match the target.</summary>
+    private bool TryCalculateAssignedRootPose(
+        Transform target,
+        out Vector3 rootPosition,
+        out Quaternion rootRotation)
+    {
+        rootPosition = transform.position;
+        rootRotation = transform.rotation;
+        if (moduleSnapAnchor == null || target == null)
+            return false;
+
+        Vector3 anchorPositionInRoot = transform.InverseTransformPoint(moduleSnapAnchor.position);
+        Quaternion anchorRotationInRoot = Quaternion.Inverse(transform.rotation) * moduleSnapAnchor.rotation;
+        rootRotation = target.rotation * Quaternion.Inverse(anchorRotationInRoot);
+
+        Quaternion rootRotationInParent = transform.parent != null
+            ? Quaternion.Inverse(transform.parent.rotation) * rootRotation
+            : rootRotation;
+        Vector3 anchorOffsetInParent = rootRotationInParent *
+            Vector3.Scale(anchorPositionInRoot, transform.localScale);
+        Vector3 anchorOffsetInWorld = transform.parent != null
+            ? transform.parent.TransformVector(anchorOffsetInParent)
+            : anchorOffsetInParent;
+        rootPosition = target.position - anchorOffsetInWorld;
+        return true;
+    }
+
+    private bool TryPlaceOnAssignedSlot()
+    {
+        if (!CanPlaceOnAssignedSlot(placementSlot))
+            return false;
+
+        Transform followParent = placementSlot.transform.parent;
+        if (followParent == null)
+            return false;
+
+        transform.SetParent(followParent, true);
+        if (!TryCalculateAssignedRootPose(
+                placementSlot.SnapTransform,
+                out Vector3 targetPosition,
+                out Quaternion targetRotation) ||
+            !placementSlot.TryOccupy(this))
+        {
+            RestoreUnplacedParent();
+            return false;
+        }
+
+        transform.SetPositionAndRotation(targetPosition, targetRotation);
+        if (grid != null)
+            grid.ClearRoom(this);
+        SetGridPhysics();
+        isPlacedOnGrid = true;
+        HasValidPlacementPreview = false;
+
+        // The authored world room stays at its scene pose; placement only grants access.
+        if (worldRoom != null)
+            worldRoom.gameObject.SetActive(true);
+        return true;
+    }
+
+    private void RestoreUnplacedParent()
+    {
+        if (transform.parent != unplacedParent)
+            transform.SetParent(unplacedParent, true);
     }
 
     private bool TryPlaceOnGrid()

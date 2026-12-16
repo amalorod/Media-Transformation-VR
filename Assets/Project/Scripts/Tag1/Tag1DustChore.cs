@@ -22,8 +22,22 @@ public sealed class Tag1DustChore : MonoBehaviour
         trigger = GetComponent<BoxCollider>();
         trigger.isTrigger = true;
 
+        // This is a placed prop, not a loose physics object. Its configured
+        // root collider falls and tumbles away before the chore becomes active.
+        // XRI uses Instantaneous movement, which can move a kinematic body.
+        if (duster != null)
+        {
+            var body = duster.GetComponent<Rigidbody>();
+            if (body != null)
+            {
+                body.isKinematic = true;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+        }
+
         // Der Duster behält seinen Collider dauerhaft aktiv. Ohne aktiven Collider fällt sein
-        // Rigidbody durch den Boden, lange bevor der Chore-Schritt erreicht wird.
+        // This collider stays active so the dust trigger can detect the held duster.
         if (dusterCollider != null)
             dusterCollider.enabled = true;
     }

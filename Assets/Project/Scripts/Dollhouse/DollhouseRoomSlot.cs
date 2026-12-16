@@ -35,6 +35,7 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
     public DollhouseRoomSlotType SlotType => slotType;
     public int FloorIndex => floorIndex;
     public float SnapRadius => snapRadius;
+    public bool HasSnapTransform => snapTransform != null;
     public Transform SnapTransform => snapTransform != null ? snapTransform : transform;
     public Renderer MarkerRenderer => markerRenderer;
     public bool Occupied => occupied;
@@ -64,12 +65,13 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
 
     public bool IsWithinSnapRadius(Vector3 position)
     {
-        return Vector3.Distance(position, SnapTransform.position) <= snapRadius;
+        return snapTransform != null &&
+               Vector3.Distance(position, snapTransform.position) <= snapRadius;
     }
 
     public bool TryOccupy(DollhouseRoom room)
     {
-        if (!Matches(room) || !IsAvailableFor(room))
+        if (!HasSnapTransform || !Matches(room) || !IsAvailableFor(room))
             return false;
 
         occupied = true;
@@ -146,7 +148,7 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
         Color color = idleColor;
         if (heldModule != null && Matches(heldModule))
         {
-            color = IsWithinSnapRadius(heldModule.ModuleSnapAnchorPosition)
+            color = heldModule.CanPlaceOnAssignedSlot(this)
                 ? validColor
                 : grabbedColor;
         }
