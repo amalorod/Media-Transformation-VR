@@ -67,6 +67,8 @@ public class DollhouseRoom : MonoBehaviour
 
     [Header("Tür-Verbindungen")]
     [SerializeField] private DoorSocket[] doorSockets;
+    [Tooltip("Wenn aktiv, werden die DoorSockets beim Platzieren auf den ModuleSnapAnchor gesetzt. Deaktivieren, wenn die lokale Socket-Position dem sichtbaren Visual folgen soll.")]
+    [SerializeField] private bool alignDoorSocketsToModuleSnapAnchor = true;
 
     private Collider roomCollider;
     private Rigidbody roomRigidbody;
@@ -542,12 +544,15 @@ public class DollhouseRoom : MonoBehaviour
 
         if (moduleSnapAnchor != null)
         {
-            foreach (DoorSocket socket in doorSockets)
+            if (alignDoorSocketsToModuleSnapAnchor)
             {
-                if (socket != null)
-                    socket.transform.SetPositionAndRotation(
-                        moduleSnapAnchor.position,
-                        moduleSnapAnchor.rotation);
+                foreach (DoorSocket socket in doorSockets)
+                {
+                    if (socket != null)
+                        socket.transform.SetPositionAndRotation(
+                            moduleSnapAnchor.position,
+                            moduleSnapAnchor.rotation);
+                }
             }
             return;
         }
