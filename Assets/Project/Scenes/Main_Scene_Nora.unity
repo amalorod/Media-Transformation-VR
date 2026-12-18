@@ -9384,7 +9384,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253172519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.3420201, z: 0, w: 0.9396927}
+  m_LocalRotation: {x: -0, y: -0.3420201, z: -0, w: 0.9396927}
   m_LocalPosition: {x: 41.687, y: 0.272, z: -17.501}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
@@ -9406,7 +9406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Bathroom Module
+  labelText: WC
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
 --- !u!1 &253183363
@@ -12752,8 +12752,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.15900451, y: 0.13926488, z: 0.22853725}
-  m_Center: {x: 0.021834042, y: -0.03363068, z: -0.00700484}
+  m_Size: {x: 0.18, y: 0.38, z: 0.25}
+  m_Center: {x: 0.02, y: 0.04, z: -0.005}
 --- !u!4 &406470451
 Transform:
   m_ObjectHideFlags: 0
@@ -12762,8 +12762,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 406470448}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.23904, y: 0.9084078, z: 0.0998916, w: 0.3281415}
-  m_LocalPosition: {x: 41.6786, y: 0.5182, z: -18.2241}
+  m_LocalRotation: {x: -0.00421841, y: 0.9393227, z: 0.011558587, w: 0.3428142}
+  m_LocalPosition: {x: 42.576, y: 0.216, z: -18.43}
   m_LocalScale: {x: 0.65, y: 0.4745, z: 0.65}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -12951,7 +12951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Office Module
+  labelText: "B\xFCro"
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
 --- !u!1 &407755799
@@ -22738,7 +22738,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 711959281}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.90031874, z: 0, w: 0.4352312}
+  m_LocalRotation: {x: -0, y: -0.90031874, z: -0, w: 0.4352312}
   m_LocalPosition: {x: 42.599, y: 0.332, z: -16.126}
   m_LocalScale: {x: 0.76, y: 0.76, z: 0.76}
   m_ConstrainProportionsScale: 1
@@ -22759,9 +22759,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: 
+  labelText: Sclafzimmer (Alkoven)
   actionText: "Grab \xB7 Grip"
-  heightOffset: 0.15
+  heightOffset: 0.2
 --- !u!114 &711959284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35153,7 +35153,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091669289}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalRotation: {x: -0.000000029802305, y: -0.70710677, z: -0, w: -0.7071068}
   m_LocalPosition: {x: 0.03618929, y: -0.09110867, z: 0.29454777}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -35183,10 +35183,10 @@ MonoBehaviour:
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
   occupied: 0
   occupyingModule: {fileID: 0}
-  grid: {fileID: 8780929395137392755}
-  gridX: 19
-  gridZ: 3
-  gridYRotation: 270
+  grid: {fileID: 0}
+  gridX: 0
+  gridZ: 0
+  gridYRotation: 0
 --- !u!1 &1093058230
 GameObject:
   m_ObjectHideFlags: 0
@@ -36713,28 +36713,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoom
   grid: {fileID: 8780929395137392755}
-  grabInteractable: {fileID: 0}
+  grabInteractable: {fileID: 1132150222}
   width: 1
   depth: 1
   requiredSlotType: 4
   moduleSnapAnchor: {fileID: 486388900}
   placementSlot: {fileID: 1091669291}
-  doorSnapDistance: 0.4
+  doorSnapDistance: 0.04
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
   worldRoom: {fileID: 1335720737}
-  worldGridOrigin: {fileID: 1040119049}
+  worldGridOrigin: {fileID: 0}
   worldScaleFactor: 20
   floorIndex: 0
   worldFloorHeight: 3
   worldYawOffsetDegrees: 0
-  worldFloorReference: {fileID: 370266942}
-  worldDoorSocketMappings:
-  - miniSocket: {fileID: 1593584557}
-    worldSocket: {fileID: 1448776329}
+  worldFloorReference: {fileID: 0}
+  worldDoorSocketMappings: []
   hideWorldRoomWhenOffGrid: 1
-  doorSockets:
-  - {fileID: 1593584557}
+  doorSockets: []
   alignDoorSocketsToModuleSnapAnchor: 1
 --- !u!114 &1132150222
 MonoBehaviour:
@@ -36921,7 +36918,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1132150220}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.3310086, z: 0, w: 0.9436278}
+  m_LocalRotation: {x: -0, y: -0.3310086, z: -0, w: 0.9436278}
   m_LocalPosition: {x: 42.708, y: 0.464, z: -16.68}
   m_LocalScale: {x: 0.69, y: 0.51, z: 0.57}
   m_ConstrainProportionsScale: 0
@@ -36943,7 +36940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Children's Room Module
+  labelText: Kinderzimmer
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
 --- !u!1 &1133188543
@@ -42613,7 +42610,6 @@ GameObject:
   - component: {fileID: 1276620976}
   - component: {fileID: 1276620979}
   - component: {fileID: 1276620978}
-  - component: {fileID: 1276620977}
   - component: {fileID: 1276620980}
   m_Layer: 0
   m_Name: Wohnzimmer_Module
@@ -42638,136 +42634,6 @@ Transform:
   - {fileID: 1069972399}
   m_Father: {fileID: 2220242003925499632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1276620977
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276620975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
-  m_InteractionManager: {fileID: 0}
-  m_Colliders:
-  - {fileID: 1276620979}
-  m_InteractionLayers:
-    m_Bits: 1
-  m_DistanceCalculationMode: 1
-  m_SelectMode: 0
-  m_FocusMode: 1
-  m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 0
-  m_AllowGazeSelect: 0
-  m_OverrideGazeTimeToSelect: 0
-  m_GazeTimeToSelect: 0.5
-  m_OverrideTimeToAutoDeselectGaze: 0
-  m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
-  m_FirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstFocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastFocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Activated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Deactivated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_StartingInteractionStrengthFilters: []
-  m_AutoFindParentInteractableInHierarchy: 0
-  m_ParentInteractableObject: {fileID: 0}
-  m_AttachTransform: {fileID: 0}
-  m_SecondaryAttachTransform: {fileID: 0}
-  m_UseDynamicAttach: 1
-  m_MatchAttachPosition: 0
-  m_MatchAttachRotation: 0
-  m_SnapToColliderVolume: 1
-  m_ReinitializeDynamicAttachEverySingleGrab: 1
-  m_AttachEaseInTime: 0.15
-  m_MovementType: 1
-  m_PredictedVisualsTransform: {fileID: 0}
-  m_VelocityDamping: 1
-  m_VelocityScale: 1
-  m_AngularVelocityDamping: 1
-  m_AngularVelocityScale: 1
-  m_TrackPosition: 1
-  m_SmoothPosition: 0
-  m_SmoothPositionAmount: 8
-  m_TightenPosition: 0.1
-  m_TrackRotation: 1
-  m_SmoothRotation: 0
-  m_SmoothRotationAmount: 8
-  m_TightenRotation: 0.1
-  m_TrackScale: 1
-  m_SmoothScale: 0
-  m_SmoothScaleAmount: 8
-  m_TightenScale: 0.1
-  m_ThrowOnDetach: 1
-  m_ThrowSmoothingDuration: 0.25
-  m_ThrowSmoothingCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  m_ThrowVelocityScale: 1.5
-  m_ThrowAngularVelocityScale: 1
-  m_ForceGravityOnDetach: 1
-  m_RetainTransformParent: 0
-  m_StartingSingleGrabTransformers: []
-  m_StartingMultipleGrabTransformers: []
-  m_AddDefaultGrabTransformers: 1
-  m_FarAttachMode: 0
-  m_LimitLinearVelocity: 0
-  m_LimitAngularVelocity: 0
-  m_MaxLinearVelocityDelta: 10
-  m_MaxAngularVelocityDelta: 20
 --- !u!54 &1276620978
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -42842,7 +42708,7 @@ MonoBehaviour:
   worldGridOrigin: {fileID: 1040119049}
   worldScaleFactor: 20
   floorIndex: 0
-  worldFloorHeight: 3
+  worldFloorHeight: 0
   worldYawOffsetDegrees: 0
   worldFloorReference: {fileID: 0}
   worldDoorSocketMappings:
@@ -46449,7 +46315,7 @@ Transform:
   m_GameObject: {fileID: 1400094024}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.17526937, y: -0.0911098, z: 0.3775096}
+  m_LocalPosition: {x: 0.16001055, y: -0.18809813, z: 0.39519686}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -46478,10 +46344,10 @@ MonoBehaviour:
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
   occupied: 0
   occupyingModule: {fileID: 0}
-  grid: {fileID: 8780929395137392755}
+  grid: {fileID: 0}
   gridX: 0
-  gridZ: 3
-  gridYRotation: 90
+  gridZ: 0
+  gridYRotation: 0
 --- !u!1 &1400181795 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 831369289744084169, guid: b123c240408883342b5c5dcad11a8142, type: 3}
@@ -48334,8 +48200,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1448325719}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08745925, y: -0.32640243, z: -0.24359424, w: 0.90910625}
-  m_LocalPosition: {x: 41.6235, y: 0.5412, z: -18.3591}
+  m_LocalRotation: {x: -0, y: -0.33791664, z: -0, w: 0.94117606}
+  m_LocalPosition: {x: 42.195, y: 0.27, z: -17.355}
   m_LocalScale: {x: 0.58, y: 0.58, z: 0.58}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -48356,7 +48222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Kitchen Module
+  labelText: "K\xFCche"
   actionText: "Grab \xB7 Grip"
   heightOffset: 0.2
 --- !u!1 &1448776328
@@ -57502,7 +57368,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757255617}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: 0.000000029802305, w: -0.70710677}
   m_LocalPosition: {x: 0.1775353, y: -0.09111103, z: 0.036704816}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -57532,10 +57398,10 @@ MonoBehaviour:
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
   occupied: 0
   occupyingModule: {fileID: 0}
-  grid: {fileID: 8780929395137392755}
+  grid: {fileID: 0}
   gridX: 0
-  gridZ: 15
-  gridYRotation: 270
+  gridZ: 0
+  gridYRotation: 0
 --- !u!1 &1757825667 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b123c240408883342b5c5dcad11a8142, type: 3}
@@ -64950,7 +64816,7 @@ Transform:
   m_GameObject: {fileID: 1966557972}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.1783173, y: -0.09110863, z: 0.22012773}
+  m_LocalPosition: {x: -0.004681401, y: -0.096601754, z: 0.20610306}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -64979,10 +64845,10 @@ MonoBehaviour:
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
   occupied: 0
   occupyingModule: {fileID: 0}
-  grid: {fileID: 8780929395137392755}
+  grid: {fileID: 0}
   gridX: 0
-  gridZ: 9
-  gridYRotation: 90
+  gridZ: 0
+  gridYRotation: 0
 --- !u!1 &1967764366 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 33847b611521df644a94690a9e2fbe38, type: 3}
