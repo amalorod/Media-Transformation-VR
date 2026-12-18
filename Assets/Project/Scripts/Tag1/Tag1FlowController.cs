@@ -23,7 +23,9 @@ public class Tag1FlowController : MonoBehaviour
     [Header("Paket 2")]
     [SerializeField] private DollhouseRoom kitchenModule;
     [SerializeField] private Transform bobPuppet;
+    [SerializeField] private DollhousePuppetSocket bobPuppetSocket;
     [SerializeField] private Transform lindePuppet;
+    [SerializeField] private DollhousePuppetSocket lindePuppetSocket;
     [SerializeField] private Transform roomAMini;
     [SerializeField] private float heistDuration = 30f;
     [SerializeField] private float krogstadDelay = 2f;
@@ -271,7 +273,9 @@ public class Tag1FlowController : MonoBehaviour
                 break;
 
             case 8:
-                if (Near(bobPuppet, childrenModule != null ? childrenModule.transform : null, puppetDistance))
+                if (bobPuppetSocket != null &&
+                    bobPuppetSocket.Occupied &&
+                    bobPuppetSocket.AcceptedPuppet == bobPuppet)
                 {
                     if (figureBob != null) figureBob.SetActive(true);
                     Complete("Bob im Schlafzimmer: \"Mama? Anne-Marie was holding my hand... Is it already Christmas?\"");
@@ -296,7 +300,9 @@ public class Tag1FlowController : MonoBehaviour
                 break;
 
             case 18:
-                if (Near(lindePuppet, roomAMini, puppetDistance))
+                if (lindePuppetSocket != null &&
+                    lindePuppetSocket.Occupied &&
+                    lindePuppetSocket.AcceptedPuppet == lindePuppet)
                 {
                     if (figureLinde != null) figureLinde.SetActive(true);
                     Complete("Linde erscheint im Flur.");
