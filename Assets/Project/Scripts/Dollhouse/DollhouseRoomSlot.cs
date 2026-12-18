@@ -146,7 +146,12 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
             return;
 
         Color color = idleColor;
-        if (heldModule != null && Matches(heldModule))
+        bool isAssignedFreeSlotForHeldModule =
+            heldModule != null &&
+            heldModule.PlacementSlot == this &&
+            IsAvailableFor(heldModule);
+
+        if (isAssignedFreeSlotForHeldModule)
         {
             color = heldModule.CanPlaceOnAssignedSlot(this)
                 ? validColor
