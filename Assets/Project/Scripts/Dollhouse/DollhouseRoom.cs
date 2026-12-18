@@ -122,7 +122,9 @@ public class DollhouseRoom : MonoBehaviour
             isPlacedOnGrid = false;
             if (worldRoom != null)
                 worldRoom.gameObject.SetActive(false);
-            SetOffGridPhysics();
+            // Assigned story modules wait at their authored find position until
+            // grabbed; gravity must not move them before the player finds them.
+            SetGridPhysics();
             return;
         }
 
@@ -347,7 +349,7 @@ public class DollhouseRoom : MonoBehaviour
         {
             HasValidPlacementPreview = CanPlaceOnAssignedSlot(placementSlot) &&
                 TryCalculateAssignedRootPose(
-                    placementSlot.SnapTransform,
+                    placementSlot.MarkerTransform,
                     out placementPreviewPosition,
                     out placementPreviewRotation);
             return;
@@ -428,7 +430,6 @@ public class DollhouseRoom : MonoBehaviour
                slot != null &&
                slot == placementSlot &&
                moduleSnapAnchor != null &&
-               slot.HasSnapTransform &&
                slot.Matches(this) &&
                slot.IsAvailableFor(this) &&
                slot.IsWithinSnapRadius(moduleSnapAnchor.position);
@@ -445,19 +446,18 @@ public class DollhouseRoom : MonoBehaviour
         if (moduleSnapAnchor == null || target == null)
             return false;
 
-        Vector3 anchorPositionInRoot = transform.InverseTransformPoint(moduleSnapAnchor.position);
-        Quaternion anchorRotationInRoot = Quaternion.Inverse(transform.rotation) * moduleSnapAnchor.rotation;
+        Quaternion originalRootRotation = transform.rotation;
+        Quaternion anchorRotationInRoot = Quaternion.Inverse(originalRootRotation) * moduleSnapAnchor.rotation;
         rootRotation = target.rotation * Quaternion.Inverse(anchorRotationInRoot);
 
-        Quaternion rootRotationInParent = transform.parent != null
-            ? Quaternion.Inverse(transform.parent.rotation) * rootRotation
-            : rootRotation;
-        Vector3 anchorOffsetInParent = rootRotationInParent *
-            Vector3.Scale(anchorPositionInRoot, transform.localScale);
-        Vector3 anchorOffsetInWorld = transform.parent != null
-            ? transform.parent.TransformVector(anchorOffsetInParent)
-            : anchorOffsetInParent;
+        // Measure the anchor's actual world offset after rotating the root.
+        // This remains correct when the board hierarchy has non-uniform scale
+        // or nested rotations, where composing scale and quaternion offsets
+        // manually can leave a visible position gap.
+        transform.rotation = rootRotation;
+        Vector3 anchorOffsetInWorld = moduleSnapAnchor.position - transform.position;
         rootPosition = target.position - anchorOffsetInWorld;
+        transform.rotation = originalRootRotation;
         return true;
     }
 
@@ -472,7 +472,7 @@ public class DollhouseRoom : MonoBehaviour
 
         transform.SetParent(followParent, true);
         if (!TryCalculateAssignedRootPose(
-                placementSlot.SnapTransform,
+                placementSlot.MarkerTransform,
                 out Vector3 targetPosition,
                 out Quaternion targetRotation) ||
             !placementSlot.TryOccupy(this))

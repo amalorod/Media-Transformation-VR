@@ -39,6 +39,9 @@ public class Tag1FlowController : MonoBehaviour
     [Header("Paket 3")]
     [SerializeField] private Transform torvaldPunkt;
     [SerializeField] private DollhouseRoom bedroomModule;
+    [SerializeField] private GameObject alcoveWorldRoom;
+    [SerializeField] private GameObject alcoveAccessBlocker;
+    [SerializeField] private GameObject alcoveDoorFrame;
     [SerializeField] private Transform[] assemblyParts;
     [SerializeField] private Transform[] assemblyZones;
     [SerializeField] private GameObject puppetNoraComplete;
@@ -167,6 +170,11 @@ public class Tag1FlowController : MonoBehaviour
     private bool tag1Complete;
     private float fadeTimer;
 
+    private void Awake()
+    {
+        UpdateAlcoveAccess();
+    }
+
     public int StepIndex => stepIndex;
     public string MakronenChoice => makronenChoice;
     public string LindeChoice => lindeChoice;
@@ -190,6 +198,8 @@ public class Tag1FlowController : MonoBehaviour
 
     private void Update()
     {
+        UpdateAlcoveAccess();
+
         if (confirmTimer > 0f)
             confirmTimer -= Time.deltaTime;
 
@@ -321,6 +331,29 @@ public class Tag1FlowController : MonoBehaviour
                 if (bedroomModule != null && bedroomModule.IsPlacedOnGrid)
                     Complete("Schlafzimmer-Modul eingesetzt. Der Alkoven ist zugänglich.");
                 break;
+        }
+    }
+
+    private void UpdateAlcoveAccess()
+    {
+        // Keep the walkable room at its authored scene pose. Access depends on
+        // both the bedroom objective and a valid snap of the assigned module.
+        if (alcoveWorldRoom != null && !alcoveWorldRoom.activeSelf)
+            alcoveWorldRoom.SetActive(true);
+
+        bool alcovePlacedForObjective = stepIndex >= 33 &&
+            bedroomModule != null && bedroomModule.IsPlacedOnGrid;
+
+        if (alcoveAccessBlocker != null &&
+            alcoveAccessBlocker.activeSelf == alcovePlacedForObjective)
+        {
+            alcoveAccessBlocker.SetActive(!alcovePlacedForObjective);
+        }
+
+        if (alcoveDoorFrame != null &&
+            alcoveDoorFrame.activeSelf != alcovePlacedForObjective)
+        {
+            alcoveDoorFrame.SetActive(alcovePlacedForObjective);
         }
     }
 

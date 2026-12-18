@@ -2487,7 +2487,7 @@ Transform:
   m_GameObject: {fileID: 86439042}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.003, y: -0.015, z: -0.051}
+  m_LocalPosition: {x: 0.003, y: -0, z: -0.06}
   m_LocalScale: {x: 0.099999994, y: 0.0015081966, z: 0.045999996}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3180,37 +3180,6 @@ Transform:
   - {fileID: 164003393}
   - {fileID: 2133881628}
   m_Father: {fileID: 2044397872}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &93267004
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 93267005}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &93267005
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 93267004}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 645063766}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &97117648
 GameObject:
@@ -9206,10 +9175,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoom
   grid: {fileID: 8780929395137392755}
-  grabInteractable: {fileID: 0}
+  grabInteractable: {fileID: 253172521}
   width: 1
   depth: 1
-  requiredSlotType: 0
+  requiredSlotType: 5
   moduleSnapAnchor: {fileID: 1480986283}
   placementSlot: {fileID: 1400094026}
   doorSnapDistance: 0.4
@@ -9242,7 +9211,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 253172523}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -9414,8 +9384,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253172519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.073152296, y: -0.33410552, z: -0.20098431, w: 0.91794753}
-  m_LocalPosition: {x: 41.5165, y: 0.5825, z: -18.3478}
+  m_LocalRotation: {x: 0, y: -0.3420201, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 41.687, y: 0.272, z: -17.501}
   m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -9423,7 +9393,7 @@ Transform:
   - {fileID: 1295717974}
   - {fileID: 1480986283}
   m_Father: {fileID: 873253881}
-  m_LocalEulerAnglesHint: {x: 0, y: -40, z: -24.7}
+  m_LocalEulerAnglesHint: {x: 0, y: -40, z: 0}
 --- !u!114 &253172525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12802,7 +12772,7 @@ Transform:
   - {fileID: 57482853}
   - {fileID: 1917121572}
   m_Father: {fileID: 873253881}
-  m_LocalEulerAnglesHint: {x: -1.41, y: 139.9, z: 30}
+  m_LocalEulerAnglesHint: {x: -1.41, y: 139.9, z: 0}
 --- !u!114 &406470452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12852,7 +12822,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 406470450}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -16870,7 +16841,7 @@ GameObject:
   - component: {fileID: 537957086}
   - component: {fileID: 537957087}
   m_Layer: 0
-  m_Name: DoorSocket_Kinderzimmer
+  m_Name: "Eingangst\xFCr"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19591,6 +19562,11 @@ MonoBehaviour:
   onDisconnected:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &601034490 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6352207595771693715, guid: de303833c95322449a357709133524d1, type: 3}
+  m_PrefabInstance: {fileID: 5751493266976485064}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &605231106
 GameObject:
   m_ObjectHideFlags: 0
@@ -21042,11 +21018,10 @@ Transform:
   m_GameObject: {fileID: 645063765}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.126, y: 0.019, z: -0.257}
+  m_LocalPosition: {x: 0.1287, y: 0.019, z: -0.2615}
   m_LocalScale: {x: 1.0000005, y: 1, z: 1.0000005}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 93267005}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &647984694
@@ -22763,15 +22738,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 711959281}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.11264611, y: -0.8696411, z: -0.23301959, w: 0.42040107}
-  m_LocalPosition: {x: 41.8087, y: 0.4124, z: -18.2437}
+  m_LocalRotation: {x: 0, y: -0.90031874, z: 0, w: 0.4352312}
+  m_LocalPosition: {x: 42.599, y: 0.332, z: -16.126}
   m_LocalScale: {x: 0.76, y: 0.76, z: 0.76}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 13429225}
   - {fileID: 1991907775}
   m_Father: {fileID: 873253881}
-  m_LocalEulerAnglesHint: {x: -30, y: -128.4, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -128.4, z: 0}
 --- !u!114 &711959283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22800,16 +22775,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoom
   grid: {fileID: 8780929395137392755}
-  grabInteractable: {fileID: 0}
+  grabInteractable: {fileID: 711959285}
   width: 1
   depth: 1
-  requiredSlotType: 0
-  moduleSnapAnchor: {fileID: 0}
-  placementSlot: {fileID: 0}
+  requiredSlotType: 4
+  moduleSnapAnchor: {fileID: 1991907775}
+  placementSlot: {fileID: 836732827}
   doorSnapDistance: 0.04
   isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
-  worldRoom: {fileID: 0}
+  worldRoom: {fileID: 1393354527}
   worldGridOrigin: {fileID: 0}
   worldScaleFactor: 20
   floorIndex: 0
@@ -22833,7 +22808,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 711959287}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -24207,37 +24183,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 725256745}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &728988191
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 728988192}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &728988192
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728988191}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.002, y: 0, z: 0.01}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1013761025}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &731745558
 GameObject:
   m_ObjectHideFlags: 0
@@ -27146,12 +27091,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 836732825}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.101, y: -0.0849, z: -0.0487}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.099013545, y: -0.10269657, z: -0.027535867}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1025322085}
   - {fileID: 86439043}
   m_Father: {fileID: 621295419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -27168,11 +27112,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoomSlot
   slotId: 
-  slotType: 0
+  slotType: 4
   floorIndex: 0
   snapRadius: 0.4
-  snapTransform: {fileID: 0}
-  markerRenderer: {fileID: 0}
+  markerRenderer: {fileID: 86439044}
   idleColor: {r: 0.26, g: 0.3, b: 0.34, a: 1}
   grabbedColor: {r: 1, g: 0.66, b: 0.16, a: 1}
   validColor: {r: 0.18, g: 0.82, b: 0.3, a: 1}
@@ -28842,37 +28785,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.25, y: 1.516861, z: 4.0014124}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &887316796
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 887316797}
-  m_Layer: 0
-  m_Name: SnapTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &887316797
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887316796}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.003, y: -0.0153, z: 0.0012}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1757255618}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &891631081
 GameObject:
   m_ObjectHideFlags: 0
@@ -30064,37 +29976,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927162355}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &932429783
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 932429784}
-  m_Layer: 0
-  m_Name: SnapTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &932429784
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 932429783}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1966557973}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &932787491
 GameObject:
   m_ObjectHideFlags: 0
@@ -30185,37 +30066,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 932787491}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &933038376
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 933038377}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &933038377
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 933038376}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1717569909}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &936804838
 GameObject:
   m_ObjectHideFlags: 0
@@ -32079,8 +31929,7 @@ Transform:
   m_LocalPosition: {x: 0.12, y: 0.019, z: 0.031}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 728988192}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1018587461
@@ -32173,37 +32022,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1018587461}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1020571091
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1020571092}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1020571092
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1020571091}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1375986932}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1022632989
 GameObject:
   m_ObjectHideFlags: 0
@@ -32235,37 +32053,6 @@ Transform:
   m_Children:
   - {fileID: 2017233664}
   m_Father: {fileID: 856031036}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1025322084
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1025322085}
-  m_Layer: 0
-  m_Name: SnapTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1025322085
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025322084}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0028, y: 0, z: -0.0003}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 836732826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1027174786
 GameObject:
@@ -33060,6 +32847,225 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1046375245}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1051982271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1051982272}
+  - component: {fileID: 1051982275}
+  - component: {fileID: 1051982274}
+  - component: {fileID: 1051982273}
+  - component: {fileID: 1051982276}
+  - component: {fileID: 1051982277}
+  - component: {fileID: 1051982278}
+  m_Layer: 0
+  m_Name: BoardRotationKnob
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1051982272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 62.5355, y: 1.0422, z: -1.9047}
+  m_LocalScale: {x: 0.09, y: 0.09, z: 0.09}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 2002302703}
+  m_Father: {fileID: 1990860755}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1051982273
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1051982274
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6252b551806ea8940a1613d21e68a460, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1051982275
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1051982276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders:
+  - {fileID: 1051982273}
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!114 &1051982277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb0ecf9d649b4424fbcb92f856d214ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XRBoardYaw
+  rotationRoot: {fileID: 2002302703}
+--- !u!114 &1051982278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051982271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
+  labelText: '"Board drehen"'
+  actionText: '"Mit Grip drehen"'
+  heightOffset: 0.15
 --- !u!1 &1053571883
 GameObject:
   m_ObjectHideFlags: 0
@@ -34809,9 +34815,6 @@ GameObject:
   - component: {fileID: 1089300942}
   - component: {fileID: 1089300941}
   - component: {fileID: 1089300940}
-  - component: {fileID: 1089300944}
-  - component: {fileID: 1089300943}
-  - component: {fileID: 1089300945}
   m_Layer: 0
   m_Name: BoardVisual
   m_TagString: Untagged
@@ -34914,109 +34917,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1089300938}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1089300943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1089300938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48a014c8e9cc2534b9750f57cd44faf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tag1InteractableLabel
-  labelText: Puppenhaus
-  actionText: "Grab \xB7 Grip"
-  heightOffset: 0.15
---- !u!114 &1089300944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1089300938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
-  m_InteractionManager: {fileID: 0}
-  m_Colliders:
-  - {fileID: 1089300940}
-  m_InteractionLayers:
-    m_Bits: 1
-  m_DistanceCalculationMode: 1
-  m_SelectMode: 0
-  m_FocusMode: 1
-  m_CustomReticle: {fileID: 0}
-  m_AllowGazeInteraction: 0
-  m_AllowGazeSelect: 0
-  m_OverrideGazeTimeToSelect: 0
-  m_GazeTimeToSelect: 0.5
-  m_OverrideTimeToAutoDeselectGaze: 0
-  m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
-  m_FirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FirstFocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LastFocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FocusExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Activated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Deactivated:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_StartingInteractionStrengthFilters: []
-  m_AutoFindParentInteractableInHierarchy: 0
-  m_ParentInteractableObject: {fileID: 0}
---- !u!114 &1089300945
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1089300938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb0ecf9d649b4424fbcb92f856d214ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::XRBoardYaw
-  rotationRoot: {fileID: 2002302703}
 --- !u!1 &1089691991 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4876406689035620721, guid: 4c58eb9d6d4c15447afbcaf9409ed770, type: 3}
@@ -35254,11 +35154,10 @@ Transform:
   m_GameObject: {fileID: 1091669289}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 0.0119, y: -0.0921, z: 0.2789}
+  m_LocalPosition: {x: 0.03618929, y: -0.09110867, z: 0.29454777}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1809250948}
   - {fileID: 1004548360}
   m_Father: {fileID: 621295419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -35278,7 +35177,6 @@ MonoBehaviour:
   slotType: 4
   floorIndex: 0
   snapRadius: 0.4
-  snapTransform: {fileID: 1776597281}
   markerRenderer: {fileID: 1004548361}
   idleColor: {r: 0.26, g: 0.3, b: 0.34, a: 1}
   grabbedColor: {r: 1, g: 0.66, b: 0.16, a: 1}
@@ -37023,8 +36921,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1132150220}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08567131, y: -0.31972975, z: -0.2442288, w: 0.9114744}
-  m_LocalPosition: {x: 41.7923, y: 0.6483, z: -18.5782}
+  m_LocalRotation: {x: 0, y: -0.3310086, z: 0, w: 0.9436278}
+  m_LocalPosition: {x: 42.708, y: 0.464, z: -16.68}
   m_LocalScale: {x: 0.69, y: 0.51, z: 0.57}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37032,7 +36930,7 @@ Transform:
   - {fileID: 777763440}
   - {fileID: 486388900}
   m_Father: {fileID: 873253881}
-  m_LocalEulerAnglesHint: {x: 0, y: -38.66, z: -30}
+  m_LocalEulerAnglesHint: {x: 0, y: -38.66, z: 0}
 --- !u!114 &1132150226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38525,8 +38423,7 @@ Transform:
   m_LocalPosition: {x: -0.103, y: 0.019, z: 0.155}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1776597281}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1176517600
@@ -42748,13 +42645,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1276620975}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1276620979}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -42938,7 +42836,7 @@ MonoBehaviour:
   moduleSnapAnchor: {fileID: 0}
   placementSlot: {fileID: 0}
   doorSnapDistance: 0.4
-  isPlayerCurrentRoom: 1
+  isPlayerCurrentRoom: 0
   lockWhenPlayerInside: 1
   worldRoom: {fileID: 0}
   worldGridOrigin: {fileID: 1040119049}
@@ -45679,8 +45577,7 @@ Transform:
   m_LocalPosition: {x: -0.067, y: 0.019, z: -0.219}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1020571092}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1376263513
@@ -46133,7 +46030,10 @@ MonoBehaviour:
   kopfPart: {fileID: 1248993636}
   pocketWatch: {fileID: 2072991789}
   torvaldPunkt: {fileID: 2129583264}
-  bedroomModule: {fileID: 1132150221}
+  bedroomModule: {fileID: 711959284}
+  alcoveWorldRoom: {fileID: 1393354526}
+  alcoveAccessBlocker: {fileID: 7924943034520439627}
+  alcoveDoorFrame: {fileID: 601034490}
   assemblyParts:
   - {fileID: 1123150575}
   - {fileID: 1248993637}
@@ -46151,6 +46051,11 @@ MonoBehaviour:
   confirmDuration: 2.5
   objectiveDisplay: {fileID: 1203922941}
   objectiveVisible: 1
+--- !u!1 &1393354526 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4370117971487169146, guid: de303833c95322449a357709133524d1, type: 3}
+  m_PrefabInstance: {fileID: 5751493266976485064}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1393354527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7051469525344706993, guid: de303833c95322449a357709133524d1, type: 3}
@@ -46544,11 +46449,10 @@ Transform:
   m_GameObject: {fileID: 1400094024}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.1869, y: -0.0886, z: 0.3609}
+  m_LocalPosition: {x: 0.17526937, y: -0.0911098, z: 0.3775096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1602469030}
   - {fileID: 2119665246}
   m_Father: {fileID: 621295419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -46565,10 +46469,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollhouseRoomSlot
   slotId: RoomSlot_WC
-  slotType: 0
+  slotType: 5
   floorIndex: 0
   snapRadius: 0.4
-  snapTransform: {fileID: 1470171668}
   markerRenderer: {fileID: 2119665247}
   idleColor: {r: 0.26, g: 0.3, b: 0.34, a: 1}
   grabbedColor: {r: 1, g: 0.66, b: 0.16, a: 1}
@@ -48258,7 +48161,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 1448325723}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -48439,7 +48343,7 @@ Transform:
   - {fileID: 1643605148}
   - {fileID: 1274549411}
   m_Father: {fileID: 873253881}
-  m_LocalEulerAnglesHint: {x: 0, y: -39.5, z: -30}
+  m_LocalEulerAnglesHint: {x: 0, y: -39.5, z: 0}
 --- !u!114 &1448325725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49550,37 +49454,6 @@ Transform:
   - {fileID: 1059783159}
   - {fileID: 1499991241}
   m_Father: {fileID: 1318696977}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1470171667
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1470171668}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1470171668
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1470171667}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1987898313}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1472120981
 GameObject:
@@ -53803,37 +53676,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9000006, y: 0.25, z: 1.7308717}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1602469029
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1602469030}
-  m_Layer: 0
-  m_Name: SnapTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1602469030
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1602469029}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1400094025}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1605776829
 GameObject:
   m_ObjectHideFlags: 0
@@ -56735,8 +56577,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: -0.373}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 933038377}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1718113261
@@ -57662,11 +57503,10 @@ Transform:
   m_GameObject: {fileID: 1757255617}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.196, y: -0.085, z: 0.0416}
+  m_LocalPosition: {x: 0.1775353, y: -0.09111103, z: 0.036704816}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 887316797}
   - {fileID: 238092789}
   m_Father: {fileID: 621295419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -57686,7 +57526,6 @@ MonoBehaviour:
   slotType: 1
   floorIndex: 0
   snapRadius: 0.4
-  snapTransform: {fileID: 93267005}
   markerRenderer: {fileID: 238092790}
   idleColor: {r: 0.26, g: 0.3, b: 0.34, a: 1}
   grabbedColor: {r: 1, g: 0.66, b: 0.16, a: 1}
@@ -57696,7 +57535,7 @@ MonoBehaviour:
   grid: {fileID: 8780929395137392755}
   gridX: 0
   gridZ: 15
-  gridYRotation: 90
+  gridYRotation: 270
 --- !u!1 &1757825667 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b123c240408883342b5c5dcad11a8142, type: 3}
@@ -57839,37 +57678,6 @@ Transform:
   m_Children:
   - {fileID: 1027638129}
   m_Father: {fileID: 102124007}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1776597280
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1776597281}
-  m_Layer: 0
-  m_Name: SlotSnapAnchor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1776597281
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1776597280}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1172044796}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1779210714
 PrefabInstance:
@@ -59107,37 +58915,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1809171309}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1809250947
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1809250948}
-  m_Layer: 0
-  m_Name: SnapTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1809250948
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1809250947}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1091669290}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1810444652
 GameObject:
   m_ObjectHideFlags: 0
@@ -65084,7 +64861,7 @@ Transform:
   m_GameObject: {fileID: 1966385730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.000018998986, y: 0.000358326, z: 0.000034332275}
+  m_LocalPosition: {x: -0, y: 0, z: 0.054}
   m_LocalScale: {x: 0.1, y: 0.0015, z: 0.046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -65173,11 +64950,10 @@ Transform:
   m_GameObject: {fileID: 1966557972}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.2327, y: -0.1021, z: 0.2252}
+  m_LocalPosition: {x: 0.1783173, y: -0.09110863, z: 0.22012773}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 932429784}
   - {fileID: 1966385731}
   m_Father: {fileID: 621295419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -65197,7 +64973,6 @@ MonoBehaviour:
   slotType: 3
   floorIndex: 0
   snapRadius: 0.4
-  snapTransform: {fileID: 728988192}
   markerRenderer: {fileID: 1966385732}
   idleColor: {r: 0.26, g: 0.3, b: 0.34, a: 1}
   grabbedColor: {r: 1, g: 0.66, b: 0.16, a: 1}
@@ -65803,8 +65578,7 @@ Transform:
   m_LocalPosition: {x: 0.125, y: 0.019, z: 0.291}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1470171668}
+  m_Children: []
   m_Father: {fileID: 1796978709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1990860754
@@ -65837,7 +65611,7 @@ Transform:
   m_LocalScale: {x: 0.61, y: 0.61, z: 0.61}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 2002302703}
+  - {fileID: 1051982272}
   m_Father: {fileID: 873253881}
   m_LocalEulerAnglesHint: {x: 0, y: -129.4, z: 0}
 --- !u!114 &1990860756
@@ -66202,15 +65976,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002302702}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 63, y: 1.11, z: -2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.16137, y: 0.7533338, z: -1.0588408}
+  m_LocalScale: {x: 11.111111, y: 11.111112, z: 11.111111}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1292102488}
   - {fileID: 1089300939}
   - {fileID: 561965740}
-  m_Father: {fileID: 1990860755}
+  m_Father: {fileID: 1051982272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2005378914
 GameObject:
@@ -66471,7 +66245,7 @@ Transform:
   m_GameObject: {fileID: 2011854373}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071067, z: -0, w: -0.7071069}
-  m_LocalPosition: {x: 0.128, y: 0.019, z: -0.262}
+  m_LocalPosition: {x: 0.128, y: 0.019, z: -0.2473}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -73178,6 +72952,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8762494082000218718, guid: de303833c95322449a357709133524d1, type: 3}
+      propertyPath: lockBlocker
+      value: 
+      objectReference: {fileID: 7924943034520439627}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -76222,7 +76000,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 9120146316220456869}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1

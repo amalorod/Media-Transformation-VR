@@ -6,7 +6,8 @@ public enum DollhouseRoomSlotType
     Office = 1,
     ChildrenRoom = 2,
     Kitchen = 3,
-    Bedroom = 4
+    Bedroom = 4,
+    Bathroom = 5
 }
 
 [DisallowMultipleComponent]
@@ -16,7 +17,6 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
     [SerializeField] private DollhouseRoomSlotType slotType;
     [SerializeField] private int floorIndex;
     [SerializeField] private float snapRadius = 0.4f;
-    [SerializeField] private Transform snapTransform;
     [SerializeField] private Renderer markerRenderer;
     [SerializeField] private Color idleColor = new Color(0.26f, 0.30f, 0.34f, 1f);
     [SerializeField] private Color grabbedColor = new Color(1f, 0.66f, 0.16f, 1f);
@@ -35,8 +35,9 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
     public DollhouseRoomSlotType SlotType => slotType;
     public int FloorIndex => floorIndex;
     public float SnapRadius => snapRadius;
-    public bool HasSnapTransform => snapTransform != null;
-    public Transform SnapTransform => snapTransform != null ? snapTransform : transform;
+    // The slot marker itself is the single source for the target pose. Its
+    // renderer can keep an independent local offset/rotation for presentation.
+    public Transform MarkerTransform => transform;
     public Renderer MarkerRenderer => markerRenderer;
     public bool Occupied => occupied;
     public DollhouseRoom OccupyingModule => occupyingModule;
@@ -65,13 +66,12 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
 
     public bool IsWithinSnapRadius(Vector3 position)
     {
-        return snapTransform != null &&
-               Vector3.Distance(position, snapTransform.position) <= snapRadius;
+        return Vector3.Distance(position, transform.position) <= snapRadius;
     }
 
     public bool TryOccupy(DollhouseRoom room)
     {
-        if (!HasSnapTransform || !Matches(room) || !IsAvailableFor(room))
+        if (!Matches(room) || !IsAvailableFor(room))
             return false;
 
         occupied = true;
@@ -100,7 +100,7 @@ public sealed class DollhouseRoomSlot : MonoBehaviour
             if (slot == null || !slot.Matches(room) || !slot.IsAvailableFor(room))
                 continue;
 
-            float distance = Vector3.Distance(position, slot.SnapTransform.position);
+            float distance = Vector3.Distance(position, slot.MarkerTransform.position);
             if (distance > slot.snapRadius || distance >= bestDistance)
                 continue;
 

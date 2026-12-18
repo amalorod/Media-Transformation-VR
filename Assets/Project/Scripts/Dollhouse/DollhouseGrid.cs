@@ -30,6 +30,18 @@ public class DollhouseGrid : MonoBehaviour
 
     private void Awake()
     {
+        EnsureInitialized();
+    }
+
+    private void EnsureInitialized()
+    {
+        if (occupiedCells != null &&
+            occupiedCells.GetLength(0) == gridWidth &&
+            occupiedCells.GetLength(1) == gridDepth)
+        {
+            return;
+        }
+
         occupiedCells = new DollhouseRoom[gridWidth, gridDepth];
     }
 
@@ -117,6 +129,7 @@ public class DollhouseGrid : MonoBehaviour
     /// </summary>
     public bool CanPlaceRoom(DollhouseRoom room, int startX, int startZ, float yRotation)
     {
+        EnsureInitialized();
         GetEffectiveDimensions(room.Width, room.Depth, yRotation, out int effW, out int effD);
 
         // Außerhalb des Boards?
@@ -146,6 +159,7 @@ public class DollhouseGrid : MonoBehaviour
     /// </summary>
     public void OccupyRoom(DollhouseRoom room, int startX, int startZ, float yRotation)
     {
+        EnsureInitialized();
         // Vorherige Zellen des Raums immer zuerst bereinigen
         ClearRoom(room);
 
@@ -168,6 +182,7 @@ public class DollhouseGrid : MonoBehaviour
     /// </summary>
     public void ClearRoom(DollhouseRoom room)
     {
+        EnsureInitialized();
         for (int x = 0; x < gridWidth; x++)
         {
             for (int z = 0; z < gridDepth; z++)
