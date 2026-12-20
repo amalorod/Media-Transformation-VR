@@ -21,6 +21,7 @@ public class DollhouseRoom : MonoBehaviour
     [SerializeField] private XRGrabInteractable grabInteractable;
 
     [Header("Raumgröße (in Grid-Zellen)")]
+    [Header("Raumgröße (in Grid-Zellen)")]
     [SerializeField] private int width = 1;
     [SerializeField] private int depth = 1;
 
