@@ -14,14 +14,17 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     private Vector3 worldFloorCenterInRoom;
 
     private const float CellSize = 0.25f;
-    private static readonly Vector2Int StartCell = new Vector2Int(2, 0);
-    [SerializeField] private Vector2Int[] blockedCells = new Vector2Int[0];
+
+    [SerializeField] private Vector2Int startCell = new Vector2Int(2, 0);
+
+    private Vector2Int lastCell;
+    private DollhouseGridOccupancy occupancy;
 
     private XRGrabInteractable grab;
     private Rigidbody body;
     private Quaternion rightRotationInGrid;
     private Vector3 floorCenterInRoom;
-    private Vector2Int lastCell = StartCell;
+
 
     private void Awake()
     {
@@ -39,7 +42,7 @@ public class DollhouseOfficeGridTest : MonoBehaviour
         rightRotationInGrid = Quaternion.Inverse(gridOrigin.rotation)
                               * transform.rotation;
         floorCenterInRoom = transform.InverseTransformPoint(
-            gridOrigin.TransformPoint(CellCenter(StartCell)));
+            gridOrigin.TransformPoint(CellCenter(startCell)));
 
         if (worldGridOrigin != null && worldRoom != null)
         {
@@ -47,9 +50,21 @@ public class DollhouseOfficeGridTest : MonoBehaviour
                 Quaternion.Inverse(worldGridOrigin.rotation) * worldRoom.rotation;
 
             worldFloorCenterInRoom = worldRoom.InverseTransformPoint(
-                worldGridOrigin.TransformPoint(WorldCellCenter(StartCell)));
+                worldGridOrigin.TransformPoint(WorldCellCenter(startCell)));
+
+            Debug.Log($"{name}: Startzelle {startCell}, Weltmitte im Raster {WorldCellCenter(startCell)}, Ursprung {worldGridOrigin.name}", this);
+        }
+
+        lastCell = startCell;
+        occupancy = gridOrigin.GetComponent<DollhouseGridOccupancy>();
+
+        if (occupancy == null || !occupancy.TryMove(this, startCell, startCell))
+        {
+            Debug.LogError($"Grid-Belegung fehlt oder Startzelle {startCell} ist blockiert.", this);
+            enabled = false;
         }
     }
+
 
     private void OnEnable() => grab.selectExited.AddListener(OnReleased);
     private void OnDisable() => grab.selectExited.RemoveListener(OnReleased);
@@ -63,19 +78,7 @@ public class DollhouseOfficeGridTest : MonoBehaviour
             Mathf.FloorToInt(floor.x / CellSize),
             Mathf.FloorToInt(floor.z / CellSize));
 
-        
-        bool insideGrid = requestedCell.x >= 0 && requestedCell.x < 3
-               && requestedCell.y >= 0 && requestedCell.y < 3;
-
-        bool isBlocked = System.Array.IndexOf(blockedCells, requestedCell) >= 0;
-
-        Vector2Int targetCell = insideGrid && !isBlocked
-            ? requestedCell
-            : lastCell;
-
-       
-
-        StartCoroutine(SnapAfterRelease(targetCell));
+        StartCoroutine(SnapAfterRelease(requestedCell));
     }
 
     private IEnumerator SnapAfterRelease(Vector2Int cell)
@@ -85,7 +88,10 @@ public class DollhouseOfficeGridTest : MonoBehaviour
         if (grab.isSelected)
             yield break;
 
-        Quaternion turn = cell.x == 0
+        if (!occupancy.TryMove(this, lastCell, cell))
+            cell = lastCell;
+
+        Quaternion turn = cell.x != startCell.x
             ? Quaternion.AngleAxis(180f, Vector3.up)
             : Quaternion.identity;
 
@@ -96,7 +102,7 @@ public class DollhouseOfficeGridTest : MonoBehaviour
         Vector3 targetCenter = gridOrigin.TransformPoint(CellCenter(cell));
         transform.position += targetCenter - transform.TransformPoint(floorCenterInRoom);
         if (cell != lastCell)
-            SyncWorldRoom(cell, turn);
+            SyncWorldRoom(cell, Quaternion.identity);
         lastCell = cell;
     }
 
@@ -138,7 +144,10 @@ public class DollhouseOfficeGridTest : MonoBehaviour
 
     private static Vector3 WorldCellCenter(Vector2Int cell)
     {
-        // In deinem gemessenen Weltraster: +X nach rechts, -Z nach oben.
-        return new Vector3(-2.5f + 5f * cell.x, 0f, -2.5f - 5f * cell.y);
+        return new Vector3(
+            -2.5f + 5f * cell.x,
+            0f,
+            -12.5f + 5f * cell.y
+        );
     }
 }
