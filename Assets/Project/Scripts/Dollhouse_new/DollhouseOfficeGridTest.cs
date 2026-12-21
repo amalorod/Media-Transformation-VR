@@ -10,6 +10,22 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     [SerializeField] private Transform worldGridOrigin;
     [SerializeField] private Transform worldRoom;
 
+    [SerializeField] private Transform worldFloorCenterReference;
+
+    [SerializeField] private bool startsOnBoard = true;
+    [SerializeField] private Quaternion savedRotationInGrid = Quaternion.identity;
+    [SerializeField] private Vector3 savedFloorCenterInRoom;
+
+    [ContextMenu("Save Grid Reference")]
+    private void SaveGridReference()
+    {
+        savedRotationInGrid =
+            Quaternion.Inverse(gridOrigin.rotation) * transform.rotation;
+
+        savedFloorCenterInRoom = transform.InverseTransformPoint(
+            gridOrigin.TransformPoint(CellCenter(startCell)));
+    }
+
     private Quaternion worldStartRotationInGrid;
     private Vector3 worldFloorCenterInRoom;
 
@@ -18,7 +34,32 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     [SerializeField] private Vector2Int startCell = new Vector2Int(2, 0);
 
     private Vector2Int lastCell;
+    private int lastQuarterTurn;
     private DollhouseGridOccupancy occupancy;
+
+    private int GetNearestQuarterTurn()
+    {
+        Quaternion heldInGrid =
+            Quaternion.Inverse(gridOrigin.rotation) * transform.rotation;
+
+        int bestTurn = 0;
+        float bestAngle = float.PositiveInfinity;
+
+        for (int i = 0; i < 4; i++)
+        {
+            Quaternion candidate =
+                Quaternion.AngleAxis(i * 90f, Vector3.up) * rightRotationInGrid;
+
+            float angle = Quaternion.Angle(heldInGrid, candidate);
+            if (angle < bestAngle)
+            {
+                bestAngle = angle;
+                bestTurn = i;
+            }
+        }
+
+        return bestTurn;
+    }
 
     private XRGrabInteractable grab;
     private Rigidbody body;
@@ -44,21 +85,31 @@ public class DollhouseOfficeGridTest : MonoBehaviour
         floorCenterInRoom = transform.InverseTransformPoint(
             gridOrigin.TransformPoint(CellCenter(startCell)));
 
+        if (!startsOnBoard)
+        {
+            rightRotationInGrid = savedRotationInGrid;
+            floorCenterInRoom = savedFloorCenterInRoom;
+        }
+
         if (worldGridOrigin != null && worldRoom != null)
         {
             worldStartRotationInGrid =
                 Quaternion.Inverse(worldGridOrigin.rotation) * worldRoom.rotation;
 
-            worldFloorCenterInRoom = worldRoom.InverseTransformPoint(
-                worldGridOrigin.TransformPoint(WorldCellCenter(startCell)));
+            Vector3 floorCenter = worldFloorCenterReference != null
+            ? worldFloorCenterReference.position
+            : worldGridOrigin.TransformPoint(WorldCellCenter(startCell));
+
+            worldFloorCenterInRoom = worldRoom.InverseTransformPoint(floorCenter);
 
             Debug.Log($"{name}: Startzelle {startCell}, Weltmitte im Raster {WorldCellCenter(startCell)}, Ursprung {worldGridOrigin.name}", this);
         }
 
-        lastCell = startCell;
+        lastCell = startsOnBoard ? startCell : new Vector2Int(-1, -1);
         occupancy = gridOrigin.GetComponent<DollhouseGridOccupancy>();
 
-        if (occupancy == null || !occupancy.TryMove(this, startCell, startCell))
+        if (occupancy == null ||
+            (startsOnBoard && !occupancy.TryMove(this, startCell, startCell)))
         {
             Debug.LogError($"Grid-Belegung fehlt oder Startzelle {startCell} ist blockiert.", this);
             enabled = false;
@@ -78,10 +129,10 @@ public class DollhouseOfficeGridTest : MonoBehaviour
             Mathf.FloorToInt(floor.x / CellSize),
             Mathf.FloorToInt(floor.z / CellSize));
 
-        StartCoroutine(SnapAfterRelease(requestedCell));
+        StartCoroutine(SnapAfterRelease(requestedCell, GetNearestQuarterTurn()));
     }
 
-    private IEnumerator SnapAfterRelease(Vector2Int cell)
+    private IEnumerator SnapAfterRelease(Vector2Int cell, int quarterTurn)
     {
         // XR zuerst das Loslassen abschließen lassen.
         yield return null;
@@ -89,11 +140,15 @@ public class DollhouseOfficeGridTest : MonoBehaviour
             yield break;
 
         if (!occupancy.TryMove(this, lastCell, cell))
-            cell = lastCell;
+        {
+            if (lastCell.x < 0)
+                yield break; // Noch nie eingerastet: keine Zelle und keine Weltänderung.
 
-        Quaternion turn = cell.x != startCell.x
-            ? Quaternion.AngleAxis(180f, Vector3.up)
-            : Quaternion.identity;
+            cell = lastCell;
+            quarterTurn = lastQuarterTurn;
+        }
+
+        Quaternion turn = Quaternion.AngleAxis(quarterTurn * 90f, Vector3.up);
 
         body.useGravity = false;
         body.isKinematic = true;
@@ -101,9 +156,11 @@ public class DollhouseOfficeGridTest : MonoBehaviour
 
         Vector3 targetCenter = gridOrigin.TransformPoint(CellCenter(cell));
         transform.position += targetCenter - transform.TransformPoint(floorCenterInRoom);
-        if (cell != lastCell)
-            SyncWorldRoom(cell, Quaternion.identity);
+        if (cell != lastCell || quarterTurn != lastQuarterTurn)
+            SyncWorldRoom(cell, turn);
+
         lastCell = cell;
+        lastQuarterTurn = quarterTurn;
     }
 
     private static Vector3 CellCenter(Vector2Int cell)
@@ -140,14 +197,23 @@ public class DollhouseOfficeGridTest : MonoBehaviour
 
         Vector3 targetCenter = worldGridOrigin.TransformPoint(WorldCellCenter(cell));
         worldRoom.position += targetCenter - worldRoom.TransformPoint(worldFloorCenterInRoom);
+        worldRoom.gameObject.SetActive(true);
+        Debug.Log(
+    $"{name}: Zielzelle {cell}, " +
+    $"Sollmitte lokal {WorldCellCenter(cell).ToString("F3")}, " +
+    $"berechnete Bodenmitte lokal " +
+    $"{worldGridOrigin.InverseTransformPoint(worldRoom.TransformPoint(worldFloorCenterInRoom)).ToString("F3")}, " +
+    $"Pivot lokal {worldGridOrigin.InverseTransformPoint(worldRoom.position).ToString("F3")}",
+    this);
     }
 
     private static Vector3 WorldCellCenter(Vector2Int cell)
     {
+        const float cellSize = 5f;
         return new Vector3(
-            -2.5f + 5f * cell.x,
+            (cell.x + 0.5f) * cellSize,
             0f,
-            -12.5f + 5f * cell.y
+            (cell.y + 0.5f) * cellSize
         );
     }
 }

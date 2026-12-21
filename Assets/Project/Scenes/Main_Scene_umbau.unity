@@ -717,6 +717,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.049999993, y: 0.050000012, z: 0.00079470576}
   m_Center: {x: -0.024999997, y: 0.025000004, z: 0.0003973531}
+--- !u!1 &812565016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 812565017}
+  m_Layer: 0
+  m_Name: FloorCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &812565017
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812565016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0265, y: 0.0207, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 329803731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &837867642 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3134080932054910263, guid: 1fd61e4ef7d181f468449adcb7f40645, type: 3}
@@ -1541,6 +1572,7 @@ MonoBehaviour:
   gridOrigin: {fileID: 1180021928}
   worldGridOrigin: {fileID: 1487190302}
   worldRoom: {fileID: 1729316199}
+  worldFloorCenterReference: {fileID: 0}
   startCell: {x: 2, y: 2}
 --- !u!1 &1453746009
 GameObject:
@@ -1738,7 +1770,7 @@ Transform:
   m_GameObject: {fileID: 1479781549}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.87, y: 0.01, z: -12.71}
+  m_LocalPosition: {x: 17.26, y: 0.01, z: -12.71}
   m_LocalScale: {x: 5, y: 0.01, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3991,6 +4023,7 @@ MonoBehaviour:
   gridOrigin: {fileID: 1180021928}
   worldGridOrigin: {fileID: 1487190302}
   worldRoom: {fileID: 329803731}
+  worldFloorCenterReference: {fileID: 812565017}
   startCell: {x: 2, y: 0}
 --- !u!1001 &7857860246610322812
 PrefabInstance:
@@ -4107,6 +4140,9 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7483132494669270761, guid: 4fc0002a01d3d1349ad8893bf26c9313, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 812565017}
     - targetCorrespondingSourceObject: {fileID: 7483132494669270761, guid: 4fc0002a01d3d1349ad8893bf26c9313, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1281835650}
