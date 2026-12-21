@@ -157,7 +157,16 @@ public class DollhouseOfficeGridTest : MonoBehaviour
         Vector3 targetCenter = gridOrigin.TransformPoint(CellCenter(cell));
         transform.position += targetCenter - transform.TransformPoint(floorCenterInRoom);
         if (cell != lastCell || quarterTurn != lastQuarterTurn)
+        {
             SyncWorldRoom(cell, turn);
+
+            // In der Referenzpose zeigt die Tür auf der Startseite zum Flur.
+            // Auf der gegenüberliegenden Seite braucht sie eine halbe Drehung.
+            int requiredTurn = cell.x == startCell.x ? 0 : 2;
+            bool accessOpen = quarterTurn == requiredTurn;
+
+            occupancy.UpdateDoorBlockers(lastCell, cell, accessOpen);
+        }
 
         lastCell = cell;
         lastQuarterTurn = quarterTurn;
