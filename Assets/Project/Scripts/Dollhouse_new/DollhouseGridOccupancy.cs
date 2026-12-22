@@ -29,6 +29,14 @@ public class DollhouseGridOccupancy : MonoBehaviour
         }
     }
 
+    public bool TryRelease(Component room, Vector2Int cell)
+    {
+        if (!occupied.TryGetValue(cell, out Component occupant) || occupant != room)
+            return false;
+
+        return occupied.Remove(cell);
+    }
+
     public void UpdateDoorBlockers(
         Vector2Int previousCell, Vector2Int currentCell, bool accessOpen)
     {

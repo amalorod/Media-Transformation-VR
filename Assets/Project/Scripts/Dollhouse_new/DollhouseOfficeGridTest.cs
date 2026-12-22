@@ -117,8 +117,37 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     }
 
 
-    private void OnEnable() => grab.selectExited.AddListener(OnReleased);
-    private void OnDisable() => grab.selectExited.RemoveListener(OnReleased);
+    private void OnEnable()
+    {
+        grab.selectEntered.AddListener(OnGrabbed);
+        grab.selectExited.AddListener(OnReleased);
+    }
+
+    private void OnDisable()
+    {
+        if (grab == null)
+            return;
+
+        grab.selectEntered.RemoveListener(OnGrabbed);
+        grab.selectExited.RemoveListener(OnReleased);
+    }
+
+
+    private void OnGrabbed(SelectEnterEventArgs args)
+    {
+        if (lastCell.x < 0 || !occupancy.TryRelease(this, lastCell))
+            return;
+
+        Vector2Int previousCell = lastCell;
+        lastCell = new Vector2Int(-1, -1);
+        lastQuarterTurn = 0;
+
+        // Die bisherige Öffnung schließen, sobald die Zelle frei ist.
+        occupancy.UpdateDoorBlockers(previousCell, previousCell, false);
+
+        if (worldRoom != null)
+            worldRoom.gameObject.SetActive(false);
+    }
 
     private void OnReleased(SelectExitEventArgs args)
     {
@@ -136,40 +165,39 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     {
         // XR zuerst das Loslassen abschließen lassen.
         yield return null;
+
         if (grab.isSelected)
             yield break;
 
         if (!occupancy.TryMove(this, lastCell, cell))
         {
-            if (lastCell.x < 0)
-                yield break; // Noch nie eingerastet: keine Zelle und keine Weltänderung.
-
-            cell = lastCell;
-            quarterTurn = lastQuarterTurn;
+            // Kein Snap: Das Modul bleibt greifbar und kann auf der Ablage landen.
+            body.isKinematic = false;
+            body.useGravity = true;
+            yield break;
         }
 
+        Vector2Int previousCell = lastCell;
         Quaternion turn = Quaternion.AngleAxis(quarterTurn * 90f, Vector3.up);
 
         body.useGravity = false;
         body.isKinematic = true;
+
         transform.rotation = gridOrigin.rotation * turn * rightRotationInGrid;
 
         Vector3 targetCenter = gridOrigin.TransformPoint(CellCenter(cell));
-        transform.position += targetCenter - transform.TransformPoint(floorCenterInRoom);
-        if (cell != lastCell || quarterTurn != lastQuarterTurn)
-        {
-            SyncWorldRoom(cell, turn);
-
-            // In der Referenzpose zeigt die Tür auf der Startseite zum Flur.
-            // Auf der gegenüberliegenden Seite braucht sie eine halbe Drehung.
-            int requiredTurn = cell.x == startCell.x ? 0 : 2;
-            bool accessOpen = quarterTurn == requiredTurn;
-
-            occupancy.UpdateDoorBlockers(lastCell, cell, accessOpen);
-        }
+        transform.position +=
+            targetCenter - transform.TransformPoint(floorCenterInRoom);
 
         lastCell = cell;
         lastQuarterTurn = quarterTurn;
+
+        // Immer synchronisieren, auch beim erneuten Einsetzen in dieselbe Zelle.
+        SyncWorldRoom(cell, turn);
+
+        int requiredTurn = cell.x == startCell.x ? 0 : 2;
+        bool accessOpen = quarterTurn == requiredTurn;
+        occupancy.UpdateDoorBlockers(previousCell, cell, accessOpen);
     }
 
     private static Vector3 CellCenter(Vector2Int cell)
