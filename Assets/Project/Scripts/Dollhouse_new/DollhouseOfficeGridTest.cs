@@ -16,6 +16,9 @@ public class DollhouseOfficeGridTest : MonoBehaviour
     [SerializeField] private Quaternion savedRotationInGrid = Quaternion.identity;
     [SerializeField] private Vector3 savedFloorCenterInRoom;
 
+    [SerializeField] private Transform placedRoomsParent;
+    private Transform looseParent;
+
     [ContextMenu("Save Grid Reference")]
     private void SaveGridReference()
     {
@@ -176,6 +179,9 @@ public class DollhouseOfficeGridTest : MonoBehaviour
             body.useGravity = true;
             yield break;
         }
+
+        if (placedRoomsParent != null)
+            transform.SetParent(placedRoomsParent, true);
 
         Vector2Int previousCell = lastCell;
         Quaternion turn = Quaternion.AngleAxis(quarterTurn * 90f, Vector3.up);
