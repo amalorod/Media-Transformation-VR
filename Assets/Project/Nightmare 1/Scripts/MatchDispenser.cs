@@ -13,6 +13,8 @@ public class MatchDispenser : MonoBehaviour
     [Tooltip("Easy Mode: Streichholz brennt schon beim Rausnehmen")]
     public bool easyMode;
 
+    public AudioClip takeSound;           // optional
+
     XRSimpleInteractable interactable;
 
     void Awake() => interactable = GetComponent<XRSimpleInteractable>();
@@ -33,6 +35,7 @@ public class MatchDispenser : MonoBehaviour
         var attach = hand.GetAttachTransform(interactable);
         Match match = Instantiate(matchPrefab, attach.position, attach.rotation);
         Match.Stock--;
+        Sfx.Play(takeSound, attach.position);
 
         manager.SelectExit(hand, interactable);
         manager.SelectEnter(hand, match.GetComponent<XRGrabInteractable>());

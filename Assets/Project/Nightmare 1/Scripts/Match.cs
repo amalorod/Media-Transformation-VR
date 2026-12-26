@@ -31,6 +31,14 @@ public class Match : MonoBehaviour
     public Material burntMaterial;
     public int headMaterialSlot;          // Nummer des Kopf-Materials im Renderer
 
+    [Header("Sounds (optional)")]
+    public AudioClip strikeSound;         // jeder Versuch
+    public AudioClip igniteSound;
+    public AudioClip burnLoopSound;
+    public AudioClip extinguishSound;
+    public AudioClip collectSound;        // wandert ins Inventar
+
+    AudioSource burnLoop;
     XRGrabInteractable grab;
     bool lit, burnt, hasLast, armed;
     int strikesLeft;
@@ -135,6 +143,7 @@ public class Match : MonoBehaviour
     {
         armed = false;
         rubbed = 0f;
+        Sfx.Play(strikeSound, position);
 
         if (striker.sparks != null)
         {
@@ -152,6 +161,9 @@ public class Match : MonoBehaviour
         stress = 0f;
         lastShakePosition = PlayerRelativeHead();
         flame.SetActive(true);
+        Sfx.Play(igniteSound, head.position);
+        if (burnLoop == null) burnLoop = Sfx.CreateLoop(burnLoopSound, head);
+        if (burnLoop != null) burnLoop.Play();
         StartCoroutine(Burn());
     }
 
@@ -163,6 +175,8 @@ public class Match : MonoBehaviour
 
     void Extinguish()
     {
+        if (lit) Sfx.Play(extinguishSound, head.position);
+        if (burnLoop != null) burnLoop.Stop();
         lit = false;
         burnt = true;
         flame.SetActive(false);
@@ -232,6 +246,7 @@ public class Match : MonoBehaviour
         if (!lit && !burnt)
         {
             Stock++;                        // ins Inventar
+            Sfx.Play(collectSound, transform.position);
             Destroy(gameObject);
         }
         else

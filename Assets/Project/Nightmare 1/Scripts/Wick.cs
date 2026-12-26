@@ -22,7 +22,22 @@ public class Wick : MonoBehaviour
     public float shakeTime = 0.15f;        // so lange muss geschüttelt werden (s)
     public float fallSpeed = 2.2f;         // m/s nach unten
 
+    [Header("Sounds (optional)")]
+    public AudioClip igniteSound;
+    public AudioClip burnLoopSound;
+    public AudioClip extinguishSound;
+
+    AudioSource burnLoop;
+
     public bool IsLit { get; private set; }
+
+    void SetLoop(bool on)
+    {
+        if (burnLoop == null) burnLoop = Sfx.CreateLoop(burnLoopSound, transform);
+        if (burnLoop == null) return;
+        if (on) burnLoop.Play();
+        else burnLoop.Stop();
+    }
 
     Quaternion doorClosed;
     Vector3 localUp, lastPosition, velocity;
@@ -46,6 +61,7 @@ public class Wick : MonoBehaviour
             IsLit = true;
             litTime = Time.time;
             flame.SetActive(true);
+            SetLoop(true);
         }
     }
 
@@ -64,10 +80,14 @@ public class Wick : MonoBehaviour
         litTime = Time.time;
         stress = 0f;
         flame.SetActive(true);
+        Sfx.Play(igniteSound, transform.position);
+        SetLoop(true);
     }
 
     public void Extinguish()
     {
+        if (IsLit) Sfx.Play(extinguishSound, transform.position);
+        SetLoop(false);
         IsLit = false;
         flame.SetActive(false);
     }

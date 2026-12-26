@@ -19,6 +19,17 @@ public class LanternLever : MonoBehaviour
     public float minRange = 2f;
     public float maxRange = 8f;
 
+    [Header("Spotlight-Winkel")]
+    public float minSpotAngle = 30f;       // Hebel auf Minimum
+    public float maxSpotAngle = 70f;       // Hebel auf Maximum
+    [Range(0f, 1f)]
+    public float innerAngleRatio = 0.6f;   // kleiner = weicherer Rand
+
+    [Header("Sounds (optional)")]
+    public MoveSound moveSound;
+    public AudioClip clickSound;
+    public float clickEvery = 15f;                     // Grad
+
     XRSimpleInteractable interactable;
     IXRSelectInteractor hand;
     Quaternion startRotation;
@@ -69,10 +80,14 @@ public class LanternLever : MonoBehaviour
 
     void LateUpdate()
     {
-        if (hand == null) return;
+        if (hand == null) { moveSound.Tick(false, transform); return; }
 
         float delta = Vector3.SignedAngle(grabDirection, HandDirection(), AxisInParent());
+        float previous = angle;
         angle = Mathf.Clamp(angleAtGrab + delta, minAngle, maxAngle);
+        moveSound.Tick(Mathf.Abs(angle - previous) > 0.2f, transform);
+        if (clickEvery > 0f && Mathf.FloorToInt(angle / clickEvery) != Mathf.FloorToInt(previous / clickEvery))
+            Sfx.Play(clickSound, transform.position);
         transform.localRotation = Quaternion.AngleAxis(angle, AxisInParent()) * startRotation;
         ApplyLight();
     }
@@ -84,5 +99,12 @@ public class LanternLever : MonoBehaviour
         float t = Mathf.InverseLerp(minAngle, maxAngle, angle);
         lanternLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
         lanternLight.range = Mathf.Lerp(minRange, maxRange, t);
+
+        if (lanternLight.type == LightType.Spot)
+        {
+            float spot = Mathf.Lerp(minSpotAngle, maxSpotAngle, t);
+            lanternLight.spotAngle = spot;
+            lanternLight.innerSpotAngle = spot * innerAngleRatio;
+        }
     }
 }

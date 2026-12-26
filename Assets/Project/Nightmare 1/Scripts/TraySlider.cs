@@ -26,6 +26,11 @@ public class TraySlider : MonoBehaviour
 
     public void Close() => closing = true;
 
+    [Header("Sounds (optional)")]
+    public MoveSound moveSound;
+    public AudioClip openedSound;
+    public AudioClip closedSound;
+
     void Awake()
     {
         interactable = GetComponent<XRSimpleInteractable>();
@@ -68,6 +73,8 @@ public class TraySlider : MonoBehaviour
     void LateUpdate()
     {
         Vector3 worldAxis = transform.parent.TransformDirection(slideAxis).normalized;
+        float previous = offset;
+
         // Ziehen geht nur, solange die Schachtel gehalten wird
         if (hand != null && box != null && box.isSelected)
         {
@@ -79,7 +86,12 @@ public class TraySlider : MonoBehaviour
             offset = Mathf.MoveTowards(offset, 0f, closeSpeed * Time.deltaTime);
             if (offset <= 0f) closing = false;
         }
-        else return;
+        else { moveSound.Tick(false, transform); return; }
+
+        moveSound.Tick(Mathf.Abs(offset - previous) > 0.0002f, transform);
+        float end = openDistance * 0.98f;
+        if (previous < end && offset >= end) Sfx.Play(openedSound, transform.position);
+        if (previous > 0.001f && offset <= 0.001f) Sfx.Play(closedSound, transform.position);
 
         transform.localPosition = closedPosition + transform.parent.InverseTransformVector(worldAxis * offset);
     }

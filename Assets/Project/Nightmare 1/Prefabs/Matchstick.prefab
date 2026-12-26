@@ -2762,6 +2762,11 @@ MonoBehaviour:
   matchRenderer: {fileID: 562195499765861534}
   burntMaterial: {fileID: 2100000, guid: 47144f95a0489404986a9a02c74b596a, type: 2}
   headMaterialSlot: 1
+  strikeSound: {fileID: 8300000, guid: e236f82c7f19ebf49bd29b3a8fbafc29, type: 3}
+  igniteSound: {fileID: 8300000, guid: f375defac6c45514cb83effcc3368a15, type: 3}
+  burnLoopSound: {fileID: 8300000, guid: 640839e4a91d7034a95fa56b99298de2, type: 3}
+  extinguishSound: {fileID: 0}
+  collectSound: {fileID: 0}
 --- !u!65 &3463443370314579526
 BoxCollider:
   m_ObjectHideFlags: 0

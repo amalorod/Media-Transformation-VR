@@ -3,17 +3,23 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
+// Kommt auf den DoorHandle. Dreht die Tür, solange der Griff gehalten wird.
 [RequireComponent(typeof(XRSimpleInteractable))]
 public class DoorHandleOpener : MonoBehaviour
 {
-    [Tooltip("The door for the handle. Empty = parent object")]
+    [Tooltip("Die Tür (BullsEyeLaternDoor). Leer = direktes Parent-Objekt.")]
     public Transform door;
 
-    [Tooltip("Axis to rotate and how much")]
+    [Tooltip("Drehachse im lokalen Raum der Tür")]
     public Vector3 hingeAxis = new Vector3(0, 0, 1);
 
     public float minAngle = 0f;
     public float maxAngle = 80f;
+
+    [Header("Sounds (optional)")]
+    public MoveSound moveSound;
+    public AudioClip openSound;
+    public AudioClip closeSound;
 
     XRSimpleInteractable interactable;
     IXRSelectInteractor hand;
@@ -56,10 +62,17 @@ public class DoorHandleOpener : MonoBehaviour
 
     void LateUpdate()
     {
-        if (hand == null) return;
+        if (hand == null) { moveSound.Tick(false, transform); return; }
 
         float delta = Vector3.SignedAngle(grabDirection, HandDirection(), AxisInParent());
+        float previous = angle;
         angle = Mathf.Clamp(angleAtGrab + delta, minAngle, maxAngle);
+
+        moveSound.Tick(Mathf.Abs(angle - previous) > 0.2f, transform);
+        bool wasClosed = Mathf.Abs(previous) < 3f;
+        bool isClosed = Mathf.Abs(angle) < 3f;
+        if (wasClosed && !isClosed) Sfx.Play(openSound, transform.position);
+        if (!wasClosed && isClosed) Sfx.Play(closeSound, transform.position);
         door.localRotation = Quaternion.AngleAxis(angle, AxisInParent()) * closedRotation;
     }
 
@@ -67,7 +80,9 @@ public class DoorHandleOpener : MonoBehaviour
     {
         return closedRotation * hingeAxis.normalized;
     }
-    
+
+    // Richtung vom Scharnier zur Hand, gerechnet relativ zur Laterne.
+    // Deshalb funktioniert es auch, während die Laterne bewegt wird.
     Vector3 HandDirection()
     {
         Vector3 handPosition = hand.GetAttachTransform(interactable).position;

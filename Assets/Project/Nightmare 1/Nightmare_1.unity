@@ -143,13 +143,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 88779811}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
   m_LocalPosition: {x: -0.000027, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1147542724}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
 --- !u!1 &125279670
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,6 +381,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 62999bf1e33e17443a68be938c4c19b7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1147542728}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 62999bf1e33e17443a68be938c4c19b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1147542729}
     - targetCorrespondingSourceObject: {fileID: -9199367874163080249, guid: 62999bf1e33e17443a68be938c4c19b7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 814292853}
@@ -10591,7 +10594,6 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 827299628}
-  - {fileID: 836522999}
   m_Father: {fileID: 1935571371}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!1001 &770522122
@@ -10743,6 +10745,11 @@ MonoBehaviour:
   slideAxis: {x: 1, y: 0, z: 0}
   openDistance: 0.04
   closeSpeed: 0.15
+  moveSound:
+    clip: {fileID: 0}
+    volume: 1
+  openedSound: {fileID: 8300000, guid: b7364f457632d46439d8eff8633ec7e0, type: 3}
+  closedSound: {fileID: 8300000, guid: 41870eb011eca87479cb559e007062d1, type: 3}
 --- !u!114 &814292853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10948,133 +10955,6 @@ Light:
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.1
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShapeRadius: 0.025
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!1 &836522998
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 836522999}
-  - component: {fileID: 836523001}
-  - component: {fileID: 836523000}
-  m_Layer: 0
-  m_Name: Spot Light
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &836522999
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 836522998}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.013924978, z: 0.005949989}
-  m_LocalScale: {x: 25, y: 25, z: 25}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 764310027}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &836523000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 836522998}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_CustomShadowLayers: 0
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 0
-  m_RenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_ShadowRenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_Version: 4
-  m_LightLayerMask: 1
-  m_ShadowLayerMask: 1
-  m_RenderingLayers: 1
-  m_ShadowRenderingLayers: 1
---- !u!108 &836523001
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 836522998}
-  m_Enabled: 1
-  serializedVersion: 13
-  m_Type: 0
-  m_Color: {r: 0.8207547, g: 0.5940316, b: 0.26713243, a: 1}
-  m_Intensity: 12
-  m_Range: 12
-  m_SpotAngle: 113.18829
-  m_InnerSpotAngle: 0
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -14686,6 +14566,9 @@ MonoBehaviour:
   shakeAcceleration: 30
   shakeTime: 0.15
   fallSpeed: 2.2
+  igniteSound: {fileID: 8300000, guid: f1e0940f46b45934cb2680cb0f803ed9, type: 3}
+  burnLoopSound: {fileID: 8300000, guid: 640839e4a91d7034a95fa56b99298de2, type: 3}
+  extinguishSound: {fileID: 0}
 --- !u!4 &1147542724 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 62999bf1e33e17443a68be938c4c19b7, type: 3}
@@ -14716,6 +14599,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AntiSoftlock
   fallLimit: 5
+--- !u!114 &1147542729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257991900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1352d8a6b31c5b340ad2a678cae90637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSounds
+  grabSound: {fileID: 0}
+  impactSound: {fileID: 8300000, guid: d215a0212b1274d4a83b9b4293b90810, type: 3}
+  minImpactSpeed: 0.5
 --- !u!1 &1200253186
 GameObject:
   m_ObjectHideFlags: 0
@@ -14970,6 +14868,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c7669c91f6999a42b91bd99f5656300, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1240044049}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c7669c91f6999a42b91bd99f5656300, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1240044050}
     - targetCorrespondingSourceObject: {fileID: 5485248932900840073, guid: 6c7669c91f6999a42b91bd99f5656300, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1240044032}
@@ -15294,6 +15195,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AntiSoftlock
   fallLimit: 5
+--- !u!114 &1240044050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240044023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1352d8a6b31c5b340ad2a678cae90637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSounds
+  grabSound: {fileID: 0}
+  impactSound: {fileID: 8300000, guid: 61297c256fb2fa344ac28d6e03f51839, type: 3}
+  minImpactSpeed: 0.5
 --- !u!65 &1240044051
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15406,6 +15322,11 @@ MonoBehaviour:
   hingeAxis: {x: 0, y: 0, z: 1}
   minAngle: 0
   maxAngle: 80
+  moveSound:
+    clip: {fileID: 0}
+    volume: 1
+  openSound: {fileID: 8300000, guid: cda24a5675d30a546bf6633c547e0cb3, type: 3}
+  closeSound: {fileID: 8300000, guid: 16e90dec0921ce84684d3084739b5881, type: 3}
 --- !u!114 &1258512617 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8629926924687228403, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
@@ -15608,6 +15529,135 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fe7657a35763b404b86f5166079ada7d, type: 3}
   m_PrefabInstance: {fileID: 1432638242}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1500912722
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1500912724}
+  - component: {fileID: 1500912723}
+  m_Layer: 0
+  m_Name: AmbientSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1500912723
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500912722}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: a5e83a9d45231d440911f62d4ba550cb, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.27
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1500912724
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500912722}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.45245, y: 1.11655, z: -1.48395}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1572902371
 GameObject:
   m_ObjectHideFlags: 0
@@ -15942,6 +15992,9 @@ MonoBehaviour:
   shakeAcceleration: 30
   shakeTime: 0.15
   fallSpeed: 2.2
+  igniteSound: {fileID: 8300000, guid: f1e0940f46b45934cb2680cb0f803ed9, type: 3}
+  burnLoopSound: {fileID: 8300000, guid: 640839e4a91d7034a95fa56b99298de2, type: 3}
+  extinguishSound: {fileID: 0}
 --- !u!1 &1851434217
 GameObject:
   m_ObjectHideFlags: 0
@@ -16088,6 +16141,7 @@ MonoBehaviour:
   matchbox: {fileID: 257991903}
   tray: {fileID: 814292852}
   easyMode: 0
+  takeSound: {fileID: 0}
 --- !u!1 &1876536657
 GameObject:
   m_ObjectHideFlags: 0
@@ -16753,6 +16807,9 @@ MonoBehaviour:
   shakeAcceleration: 30
   shakeTime: 0.15
   fallSpeed: 2.2
+  igniteSound: {fileID: 8300000, guid: f1e0940f46b45934cb2680cb0f803ed9, type: 3}
+  burnLoopSound: {fileID: 8300000, guid: 640839e4a91d7034a95fa56b99298de2, type: 3}
+  extinguishSound: {fileID: 0}
 --- !u!1 &1802512911432929837
 GameObject:
   m_ObjectHideFlags: 0
@@ -16962,6 +17019,14 @@ MonoBehaviour:
   maxIntensity: 12
   minRange: 3
   maxRange: 15
+  minSpotAngle: 30
+  maxSpotAngle: 70
+  innerAngleRatio: 0.6
+  moveSound:
+    clip: {fileID: 0}
+    volume: 1
+  clickSound: {fileID: 8300000, guid: 1f51ee5d46c15044cb3b5ee1a31b199f, type: 3}
+  clickEvery: 15
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -16977,3 +17042,4 @@ SceneRoots:
   - {fileID: 398032965}
   - {fileID: 489372147}
   - {fileID: 1935571371}
+  - {fileID: 1500912724}
