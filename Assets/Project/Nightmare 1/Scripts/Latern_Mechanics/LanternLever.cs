@@ -12,6 +12,13 @@ public class LanternLever : MonoBehaviour
     public float minAngle = -45f;                      // relativ zur Startstellung
     public float maxAngle = 45f;
 
+    [Header("Blende (Hebel unten = dunkel)")]
+    public float closedTolerance = 8f;                 // so viele Grad vor dem Anschlag gelten noch
+    public bool closedAtMax;                           // anhaken, falls "unten" bei Max Angle ist
+
+    public bool IsClosed => closedAtMax ? angle >= maxAngle - closedTolerance
+                                        : angle <= minAngle + closedTolerance;
+
     [Header("Licht")]
     public Light lanternLight;
     public float minIntensity = 0.2f;
@@ -95,6 +102,8 @@ public class LanternLever : MonoBehaviour
     void ApplyLight()
     {
         if (lanternLight == null) return;
+
+        lanternLight.enabled = !IsClosed;
 
         float t = Mathf.InverseLerp(minAngle, maxAngle, angle);
         lanternLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
